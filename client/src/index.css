@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+:root {
+  --dp-canvas: #F7F8F5;
+  --dp-card: #FFFFFF;
+  --dp-card-alt: #EFF2EE;
+  --dp-border: #E2E7E3;
+  --dp-text: #141B17;
+  --dp-text-secondary: #5A6960;
+  --dp-emerald: #3B8266;
+  --dp-sage: #52A683;
+  --dp-amber: #D99B42;
+  --dp-terracotta: #D46A5E;
+  --dp-header-bg: rgba(247, 248, 245, 0.82);
+  --dp-code-bg: #EEF2EE;
+}
+
+html.dark {
+  --dp-canvas: #0E1210;
+  --dp-card: #151B18;
+  --dp-card-alt: #1A221E;
+  --dp-border: #1E2622;
+  --dp-text: #ECEFE9;
+  --dp-text-secondary: #94A39B;
+  --dp-emerald: #3B8266;
+  --dp-sage: #52A683;
+  --dp-amber: #D99B42;
+  --dp-terracotta: #D46A5E;
+  --dp-header-bg: rgba(14, 18, 16, 0.82);
+  --dp-code-bg: #101613;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--dp-canvas);
+    color: var(--dp-text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.dp-card {
+  background-color: var(--dp-card);
+  border: 1px solid var(--dp-border);
+}
+
+.dp-card-alt {
+  background-color: var(--dp-card-alt);
+  border: 1px solid var(--dp-border);
+}
+
+.dp-header-glass {
+  background-color: var(--dp-header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--dp-border);
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Markdown & PrismJS Preview Styling */
+.dp-markdown {
+  color: var(--dp-text);
+  line-height: 1.7;
+  font-size: 0.9375rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dp-markdown h1,
+.dp-markdown h2,
+.dp-markdown h3,
+.dp-markdown h4 {
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.6rem;
+  color: var(--dp-text);
+}
+
+.dp-markdown h1 { font-size: 1.5rem; }
+.dp-markdown h2 { font-size: 1.25rem; border-bottom: 1px solid var(--dp-border); padding-bottom: 0.35rem; }
+.dp-markdown h3 { font-size: 1.075rem; }
+
+.dp-markdown p {
+  margin-bottom: 0.85rem;
+}
+
+.dp-markdown ul,
+.dp-markdown ol {
+  margin: 0.5rem 0 0.9rem 1.4rem;
+}
+
+.dp-markdown ul { list-style-type: disc; }
+.dp-markdown ol { list-style-type: decimal; }
+
+.dp-markdown li {
+  margin-bottom: 0.3rem;
+}
+
+.dp-markdown blockquote {
+  border-left: 3px solid var(--dp-emerald);
+  padding-left: 0.9rem;
+  color: var(--dp-text-secondary);
+  margin: 0.9rem 0;
+  font-style: italic;
+}
+
+.dp-markdown code:not(pre code) {
+  background-color: var(--dp-code-bg);
+  border: 1px solid var(--dp-border);
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.84em;
+  color: var(--dp-sage);
+}
+
+.dp-markdown pre {
+  background-color: var(--dp-code-bg);
+  border: 1px solid var(--dp-border);
+  border-radius: 0.65rem;
+  padding: 0.9rem 1rem;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.9rem 0;
+  font-size: 0.84rem;
+}
+
+.dp-markdown table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.875rem;
+}
+
+.dp-markdown th,
+.dp-markdown td {
+  border: 1px solid var(--dp-border);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+
+.dp-markdown th {
+  background-color: var(--dp-card-alt);
+  font-weight: 600;
+}
+
+/* Prism Token Colors tailored for Organic Forest & Sage */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6B7C73;
+}
+
+.token.punctuation {
+  color: var(--dp-text-secondary);
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #D99B42;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #52A683;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.token.variable {
+  color: #D46A5E;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #7DB89E;
+}
+
+.token.function,
+.token.class-name {
+  color: #E2B875;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dp-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dp-text-secondary);
+}

@@ -1,0 +1,350 @@
+{
+  "title": "Operating Systems",
+  "categoryName": "Computer Science Fundamentals",
+  "description": "Weeks 1–5 (35 Days): OS fundamentals, processes & threads, CPU scheduling, synchronization & deadlocks, memory management, and storage & file systems.",
+  "durationDays": 35,
+  "dailyTargetMinutes": 45,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Week 1 — Fundamentals, processes and threads",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "What an OS does, kernel, user mode, system calls",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: What an OS does, kernel, user mode, system calls", "taskType": "study" },
+            { "title": "Identify OS/kernel information on your computer", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "OS architectures, monolithic vs microkernel",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: OS architectures, monolithic vs microkernel", "taskType": "study" },
+            { "title": "Compare Linux and Windows architecture", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "Program vs process, process states, PCB",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Program vs process, process states, PCB", "taskType": "study" },
+            { "title": "Draw process-state transition diagrams", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "Process creation and termination",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Process creation and termination", "taskType": "study" },
+            { "title": "Inspect processes using Task Manager or ps", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "Threads, multithreading, concurrency vs parallelism",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Threads, multithreading, concurrency vs parallelism", "taskType": "study" },
+            { "title": "Write a small Java multithreading example", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Context switching, process vs thread",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Context switching, process vs thread", "taskType": "study" },
+            { "title": "Trace a sample process lifecycle", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Week 1 Assessment & Process-Thread Notebook",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "25 MCQs, 10 interview questions, process/thread comparison", "taskType": "practice" },
+            { "title": "Weekly practical task: Create a process-and-thread concept notebook with diagrams, OS observations, and a Java multithreading demo.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 — CPU scheduling",
+      "days": [
+        {
+          "dayNumber": 8,
+          "title": "Scheduling goals, preemptive vs non-preemptive",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Scheduling goals, preemptive vs non-preemptive", "taskType": "study" },
+            { "title": "Compare scheduling policies", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "FCFS scheduling",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: FCFS scheduling", "taskType": "study" },
+            { "title": "Calculate waiting and turnaround times", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "SJF and SRTF",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: SJF and SRTF", "taskType": "study" },
+            { "title": "Solve scheduling examples", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Priority scheduling and starvation",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Priority scheduling and starvation", "taskType": "study" },
+            { "title": "Calculate schedules with priorities", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "Round Robin and time quantum",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Round Robin and time quantum", "taskType": "study" },
+            { "title": "Calculate a Round Robin schedule", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "Response time, throughput, CPU utilization",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Response time, throughput, CPU utilization", "taskType": "study" },
+            { "title": "Compare algorithms on the same process set", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Week 2 Assessment & CPU Scheduling Simulator",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Solve five scheduling problems and complete a quiz", "taskType": "practice" },
+            { "title": "Weekly practical task: Implement FCFS, SJF, Priority, and Round Robin scheduling in Java or Python. Display waiting time and turnaround time for each process.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 3 — Synchronization and deadlocks",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Race conditions, critical sections",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Race conditions, critical sections", "taskType": "study" },
+            { "title": "Demonstrate a race condition in Java", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "Mutexes and semaphores",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Mutexes and semaphores", "taskType": "study" },
+            { "title": "Implement a producer-consumer example", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "Monitors and condition variables",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Monitors and condition variables", "taskType": "study" },
+            { "title": "Compare locks and synchronized blocks", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Classical synchronization problems",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Classical synchronization problems", "taskType": "study" },
+            { "title": "Study producer-consumer and readers-writers", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "Deadlock conditions and resource allocation graphs",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Deadlock conditions and resource allocation graphs", "taskType": "study" },
+            { "title": "Draw resource allocation graphs", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Deadlock prevention, avoidance, detection",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Deadlock prevention, avoidance, detection", "taskType": "study" },
+            { "title": "Solve Banker's algorithm examples", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Week 3 Assessment & Bounded Producer-Consumer",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Synchronization quiz and deadlock exercises", "taskType": "practice" },
+            { "title": "Weekly practical task: Implement a bounded producer-consumer buffer using Java threads and synchronization.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 — Memory management",
+      "days": [
+        {
+          "dayNumber": 22,
+          "title": "Logical vs physical addresses, address binding",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Logical vs physical addresses, address binding", "taskType": "study" },
+            { "title": "Draw address-translation examples", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Contiguous allocation, fragmentation",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Contiguous allocation, fragmentation", "taskType": "study" },
+            { "title": "Solve internal/external fragmentation exercises", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Paging and page tables",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Paging and page tables", "taskType": "study" },
+            { "title": "Translate logical addresses into physical addresses", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Segmentation and paging comparison",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Segmentation and paging comparison", "taskType": "study" },
+            { "title": "Solve address-translation examples", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Virtual memory, demand paging, page faults",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Virtual memory, demand paging, page faults", "taskType": "study" },
+            { "title": "Trace a page-fault sequence", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "FIFO, LRU, Optimal page replacement",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: FIFO, LRU, Optimal page replacement", "taskType": "study" },
+            { "title": "Calculate page faults for a reference string", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Week 4 Assessment & Page-Replacement Simulator",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Solve paging and page-replacement problems", "taskType": "practice" },
+            { "title": "Weekly practical task: Build a page-replacement simulator supporting FIFO, LRU, and Optimal algorithms.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 5 — Storage, file systems and OS consolidation",
+      "days": [
+        {
+          "dayNumber": 29,
+          "title": "File systems, files, directories, metadata",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: File systems, files, directories, metadata", "taskType": "study" },
+            { "title": "Explore file properties and directory structures", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "File allocation: contiguous, linked, indexed",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: File allocation: contiguous, linked, indexed", "taskType": "study" },
+            { "title": "Compare allocation methods with diagrams", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 31,
+          "title": "Disk scheduling: FCFS, SSTF, SCAN, C-SCAN",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Disk scheduling: FCFS, SSTF, SCAN, C-SCAN", "taskType": "study" },
+            { "title": "Calculate head movement", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "I/O systems, interrupts, DMA, device drivers",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: I/O systems, interrupts, DMA, device drivers", "taskType": "study" },
+            { "title": "Trace a basic I/O operation", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "Protection, permissions, user/kernel mode",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Protection, permissions, user/kernel mode", "taskType": "study" },
+            { "title": "Inspect file permissions on your OS", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "Linux process, memory and disk commands",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Linux process, memory and disk commands", "taskType": "study" },
+            { "title": "Practise ps, top, free, df, du where available", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "OS Consolidation Assessment & Simulator Docs",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Timed MCQs, scheduling, paging, and deadlock problems", "taskType": "practice" },
+            { "title": "Weekly practical task: Finish the page-replacement simulator, add sample inputs and outputs, and document its algorithms.", "taskType": "project" }
+          ]
+        }
+      ]
+    }
+  ]
+}

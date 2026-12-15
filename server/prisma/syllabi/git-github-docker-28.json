@@ -1,0 +1,254 @@
+{
+  "title": "Git + GitHub + Docker",
+  "categoryName": "Developer Tools",
+  "description": "28-day practical checklist covering Git fundamentals beyond basics, GitHub collaboration & Actions, Docker fundamentals, and Docker Compose full-stack containerization.",
+  "durationDays": 28,
+  "dailyTargetMinutes": 45,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Week 1 — Git fundamentals beyond the basics",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "Inspect commits, git status, git log, diff, and .gitignore",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Inspect commits, git status, git log, diff, and .gitignore", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "Create feature branches; merge them into main",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Create feature branches; merge them into main", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "Interactive rebase & shared history discipline",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Practice interactive rebase and understand when to avoid rewriting shared history", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "Merge conflict resolution",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Create and resolve a real merge conflict", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "Stash, cherry-pick, reset, and revert",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Practice stash, cherry-pick, reset, and revert", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Pull requests and code review",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Open a PR, review changes, request changes, and merge it", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Complete feature-branch workflow & notes",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Reproduce a complete feature-branch workflow and write notes", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 — GitHub collaboration",
+      "days": [
+        {
+          "dayNumber": 8,
+          "title": "Issues, linked branches and PRs",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Create issues and link branches and PRs to them", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "PR review & requested changes",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Review a PR, leave comments, and push requested changes", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Resolving PR conflicts",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Practice resolving conflicts during a PR", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Branch protection rules",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Add branch rules and learn protected-branch workflows", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "Version tags and GitHub Releases",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Create version tags and a GitHub Release", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "GitHub Actions CI workflow",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Create a basic GitHub Actions workflow for linting or tests", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Simulated team contribution (Issue to Merged PR)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Complete a simulated team contribution from issue to merged PR", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 3 — Docker fundamentals",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Docker setup, images, containers, registries",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Install/check Docker; understand images, containers, and registries", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "Dockerfile for Node.js application",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Write a Dockerfile for a simple Node.js application", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "Container lifecycle & port mapping",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Build, run, inspect, stop, and remove containers; map ports", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Environment variables and .dockerignore",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Configure environment variables and .dockerignore", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "MongoDB named volumes & persistence",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Run MongoDB with a named volume; restart it and verify persistence", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Custom Docker networks",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Create a custom Docker network and connect application containers", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Containerize Express API + MongoDB",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Containerize your Express API and connect it to MongoDB", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 — Docker Compose and real projects",
+      "days": [
+        {
+          "dayNumber": 22,
+          "title": "Docker Compose for API and database",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Write a Compose file for the API and database", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Volumes, env vars & service networking in Compose",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Add named volumes, environment variables, and service networking", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Health checks & startup dependencies",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Add health checks and understand startup dependencies", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Containerize React frontend + backend",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Containerize your React frontend and connect it to the backend", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Multi-stage builds & image optimization",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Use multi-stage builds where appropriate; reduce unnecessary image contents", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "Clean-setup Compose run of full project",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Run a complete existing project from a clean setup using Compose", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "README, persistence check & demo",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Write the README, verify persistence, troubleshoot failures, and record a demo", "taskType": "project" }
+          ]
+        }
+      ]
+    }
+  ]
+}

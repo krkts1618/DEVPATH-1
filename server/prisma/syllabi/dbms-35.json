@@ -1,0 +1,350 @@
+{
+  "title": "Database Management Systems (DBMS)",
+  "categoryName": "Database Engineering",
+  "description": "Weeks 6–10 (35 Days): Database foundations & ER modelling, SQL fundamentals to window functions, normalization (1NF–BCNF), transactions & concurrency, and indexing, recovery & optimization.",
+  "durationDays": 35,
+  "dailyTargetMinutes": 45,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Week 6 — Database foundations and ER modelling",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "DBMS vs file systems, database architecture",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: DBMS vs file systems, database architecture", "taskType": "study" },
+            { "title": "Compare data storage approaches", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "Schemas, instances, data independence",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Schemas, instances, data independence", "taskType": "study" },
+            { "title": "Draw a three-schema architecture", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "Relational model, tuples, attributes, domains",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Relational model, tuples, attributes, domains", "taskType": "study" },
+            { "title": "Design relational tables", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "Keys: super, candidate, primary, foreign",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Keys: super, candidate, primary, foreign", "taskType": "study" },
+            { "title": "Identify keys in a sample schema", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "ER diagrams, entities, attributes, relationships",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: ER diagrams, entities, attributes, relationships", "taskType": "study" },
+            { "title": "Draw a library-system ER diagram", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Cardinality, participation, weak entities",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Cardinality, participation, weak entities", "taskType": "study" },
+            { "title": "Model an academic database", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Week 6 Assessment & University ER Design",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Convert an ER diagram into relational tables", "taskType": "practice" },
+            { "title": "Weekly practical task: Design a university database with students, courses, faculty, and enrollments.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 7 — SQL fundamentals to advanced queries",
+      "days": [
+        {
+          "dayNumber": 8,
+          "title": "DDL, DML, DCL, TCL",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: DDL, DML, DCL, TCL", "taskType": "study" },
+            { "title": "Create tables and modify their structure", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "SELECT, WHERE, ORDER BY, DISTINCT",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: SELECT, WHERE, ORDER BY, DISTINCT", "taskType": "study" },
+            { "title": "Write filtering and sorting queries", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Aggregate functions, GROUP BY, HAVING",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Aggregate functions, GROUP BY, HAVING", "taskType": "study" },
+            { "title": "Generate grouped reports", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Joins: inner, left, right, cross",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Joins: inner, left, right, cross", "taskType": "study" },
+            { "title": "Query related university tables", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "Subqueries, correlated subqueries, EXISTS",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Subqueries, correlated subqueries, EXISTS", "taskType": "study" },
+            { "title": "Solve nested-query exercises", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "CTEs, views, CASE, window functions",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: CTEs, views, CASE, window functions", "taskType": "study" },
+            { "title": "Rank students and calculate running totals", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Week 7 Assessment & SQL Reporting Pack",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Complete 20 SQL challenges", "taskType": "practice" },
+            { "title": "Weekly practical task: Build a SQL reporting pack containing at least 20 queries, from basic retrieval to window functions.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 8 — Functional dependencies and normalization",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Data anomalies and functional dependencies",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Data anomalies and functional dependencies", "taskType": "study" },
+            { "title": "Identify update, insert, and delete anomalies", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "Attribute closure and candidate keys",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Attribute closure and candidate keys", "taskType": "study" },
+            { "title": "Calculate closures for sample relations", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "First Normal Form (1NF)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: First Normal Form (1NF)", "taskType": "study" },
+            { "title": "Normalize a repeating-group table", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Second Normal Form (2NF)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Second Normal Form (2NF)", "taskType": "study" },
+            { "title": "Remove partial dependencies", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "Third Normal Form (3NF)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Third Normal Form (3NF)", "taskType": "study" },
+            { "title": "Remove transitive dependencies", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "BCNF and lossless decomposition",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: BCNF and lossless decomposition", "taskType": "study" },
+            { "title": "Decompose relations and verify losslessness", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Week 8 Assessment & Enrollment Normalization",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Solve normalization and key-identification problems", "taskType": "practice" },
+            { "title": "Weekly practical task: Normalize a deliberately flawed enrollment database and explain each decomposition.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 9 — Transactions and concurrency",
+      "days": [
+        {
+          "dayNumber": 22,
+          "title": "ACID properties",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: ACID properties", "taskType": "study" },
+            { "title": "Map ACID properties to a banking example", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Transactions, commit, rollback",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Transactions, commit, rollback", "taskType": "study" },
+            { "title": "Execute transaction examples in SQL", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Serial and concurrent schedules",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Serial and concurrent schedules", "taskType": "study" },
+            { "title": "Identify conflicting operations", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Conflict serializability and precedence graphs",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Conflict serializability and precedence graphs", "taskType": "study" },
+            { "title": "Test schedule serializability", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Locks, shared/exclusive locks, two-phase locking",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Locks, shared/exclusive locks, two-phase locking", "taskType": "study" },
+            { "title": "Trace lock acquisition and release", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "Isolation levels and anomalies",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Isolation levels and anomalies", "taskType": "study" },
+            { "title": "Demonstrate dirty/non-repeatable reads where supported", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Week 9 Assessment & Bank-Transfer Transaction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Analyze schedules and transaction anomalies", "taskType": "practice" },
+            { "title": "Weekly practical task: Implement a bank-transfer transaction in your database and test rollback and consistency behavior.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 10 — Indexing, recovery and query optimization",
+      "days": [
+        {
+          "dayNumber": 29,
+          "title": "Indexes, clustered/nonclustered concepts, B-trees and B+ trees",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Indexes, clustered/nonclustered concepts, B-trees and B+ trees", "taskType": "study" },
+            { "title": "Inspect index definitions", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "Hash indexing and index trade-offs",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Hash indexing and index trade-offs", "taskType": "study" },
+            { "title": "Compare lookup use cases", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 31,
+          "title": "Query execution plans and optimization",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Query execution plans and optimization", "taskType": "study" },
+            { "title": "Use EXPLAIN on real queries", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "Recovery, logs, checkpoints, crash recovery",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Recovery, logs, checkpoints, crash recovery", "taskType": "study" },
+            { "title": "Trace a transaction recovery scenario", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "Distributed databases and replication basics",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Distributed databases and replication basics", "taskType": "study" },
+            { "title": "Compare primary-replica architectures", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "NoSQL concepts and relational vs document databases",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: NoSQL concepts and relational vs document databases", "taskType": "study" },
+            { "title": "Compare PostgreSQL and MongoDB data models", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "DBMS Assessment & Slow Query Optimization",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "SQL challenge, normalization test, and transaction interview", "taskType": "practice" },
+            { "title": "Weekly practical task: Optimize a slow query using indexes and query plans. Document the original and improved execution plans.", "taskType": "project" }
+          ]
+        }
+      ]
+    }
+  ]
+}

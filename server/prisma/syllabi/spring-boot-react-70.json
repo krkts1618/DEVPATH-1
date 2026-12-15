@@ -1,0 +1,620 @@
+{
+  "title": "70-Day Spring Boot + React Roadmap",
+  "categoryName": "Full Stack Development",
+  "description": "70-day 10-week Spring Boot + React checklist covering IoC/DI, Layered CRUD, JPA/Hibernate, Reliable APIs, Testing, Spring Security, Docker, React Integration, and the PaperScope Open Research Collaboration Platform.",
+  "durationDays": 70,
+  "dailyTargetMinutes": 75,
+  "status": "active",
+  "modules": [
+    {
+      "title": "Week 1 — Spring Boot Foundations",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "Setup and revision",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Java/Spring revision audit, Maven, Spring Initializr, project structure", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "IoC and DI",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Inversion of Control, Dependency Injection, beans, component scanning, bean lifecycle", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "Spring annotations",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "@Component, @Service, @Repository, constructor injection", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "REST fundamentals",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "REST principles, HTTP methods, status codes, JSON", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "REST controllers",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "@RestController, @GetMapping, @PostMapping, @PathVariable, @RequestParam", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Request and response",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Request bodies, response objects, Postman testing", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Task 1: Campus Event Discovery API",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Build Campus Event Discovery API with in-memory data: event listing, search, event details", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 — Layered Architecture and CRUD",
+      "days": [
+        {
+          "dayNumber": 8,
+          "title": "Layered architecture",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Controller, service, repository layers, separation of concerns", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "DTOs",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "DTOs, request/response models, entity-to-DTO mapping", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Business logic",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "CRUD service methods, business rules, service implementation", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Repository pattern",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Repository abstraction, interfaces, dependency inversion", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "API responses",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "HTTP status codes, ResponseEntity, proper API responses", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "API validation",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "API testing, edge cases, input validation basics", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Task 2: Personal Finance Rules API",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Build Personal Finance Rules API: expense categorization and monthly spending summaries", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 3 — SQL, JPA and Hibernate",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Persistence fundamentals",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "JDBC vs JPA vs Hibernate, persistence concepts", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "Spring Data JPA",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Dependencies, datasource configuration, database connection", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "Entity mapping",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Entities, IDs, generated values, column mappings", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Database CRUD",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "CRUD repositories, database persistence", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "Query operations",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Derived queries, JPQL, pagination, sorting", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Entity relationships",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "One-to-one, one-to-many, many-to-one relationships", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Task 3: Research Paper & Citation API",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Build Research Paper & Citation API with researchers, papers and citations stored in MySQL/PostgreSQL", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 — Reliable APIs",
+      "days": [
+        {
+          "dayNumber": 22,
+          "title": "Bean Validation",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "@Valid, @NotNull, @NotBlank, @Size, validation constraints", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Exception handling",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Global exception handling with @ControllerAdvice", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Custom exceptions",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Custom exception classes, consistent error response structures", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Transaction management",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Transactions, @Transactional, commit, rollback", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Advanced queries",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Filtering, search, pagination, sorting", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "Database optimization",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Database constraints, indexes, N+1 query awareness", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Task 4: Scholarship Eligibility & Application API",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Build Scholarship Eligibility & Application API with eligibility rules, application submission, validation and status tracking", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 5 — Testing and Maintainability",
+      "days": [
+        {
+          "dayNumber": 29,
+          "title": "JUnit 5",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Unit testing fundamentals, assertions, test lifecycle", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "Mockito",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Mocking dependencies, @Mock, @InjectMocks, service-layer tests", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 31,
+          "title": "Controller testing",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "MockMvc, testing REST endpoints, request and response assertions", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "Integration testing",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Integration tests, test database configuration", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "Application configuration",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Logging, profiles, environment-based configuration", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "API documentation",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "OpenAPI, Swagger UI, API documentation", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "Task 5: Automated Tests & Swagger Docs",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Add automated tests and documentation to an existing API", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 6 — Spring Security",
+      "days": [
+        {
+          "dayNumber": 36,
+          "title": "Security architecture",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Spring Security architecture, filter chain, authentication flow", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 37,
+          "title": "Password security",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Password hashing, BCrypt, PasswordEncoder", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 38,
+          "title": "Authentication",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Registration, login flows, user authentication", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 39,
+          "title": "JWT",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "JWT structure, token generation, validation, expiration", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 40,
+          "title": "Authorization",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Roles, authorities, endpoint authorization", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 41,
+          "title": "Security configuration",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "CORS, security error responses, protected endpoints", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 42,
+          "title": "Task 6: Skill-Swap Community API",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Build Skill-Swap Community API with secure user accounts, skill offers and exchange requests", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 7 — Advanced Backend and Docker",
+      "days": [
+        {
+          "dayNumber": 43,
+          "title": "File handling",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "File uploads, downloads, multipart requests, file storage", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 44,
+          "title": "Email and asynchronous tasks",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Email integration, Java asynchronous fundamentals, @Async", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 45,
+          "title": "Caching",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Caching concepts, cache eviction, Spring Cache, @Cacheable", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 46,
+          "title": "Docker fundamentals",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Docker images, containers, volumes, networks", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 47,
+          "title": "Dockerizing Spring Boot",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Dockerfile, image building, running containers", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 48,
+          "title": "Docker Compose",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Docker Compose, backend and database services, environment variables", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 49,
+          "title": "Task 7: Containerize Skill-Swap API",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Containerize Skill-Swap API and verify database persistence", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 8 — React + Spring Boot Integration",
+      "days": [
+        {
+          "dayNumber": 50,
+          "title": "React setup",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "React project setup, folder structure, API service layer", "taskType": "study" }
+          ]
+        },
+        {
+          "dayNumber": 51,
+          "title": "API integration",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Axios/fetch, loading states, API errors", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 52,
+          "title": "Forms and validation",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "React forms, validation, backend error display", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 53,
+          "title": "Authentication integration",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Authentication flow, token handling, protected routes", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 54,
+          "title": "CRUD frontend",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Search, filters, pagination, CRUD screens", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 55,
+          "title": "Full-stack integration",
+          "estimatedMinutes": 75,
+          "tasks": [
+            { "title": "Frontend/backend integration testing, CORS", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 56,
+          "title": "Task 8: React Dashboard for Scholarship API",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Build React dashboard for Scholarship API with complete backend integration", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 9 — Major Project: Backend Development (PaperScope)",
+      "days": [
+        {
+          "dayNumber": 57,
+          "title": "Requirements and architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Finalize requirements, define modules, architecture diagram, database ER diagram", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 58,
+          "title": "Project initialization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Create repositories, project structure, package organization, Docker Compose", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 59,
+          "title": "User management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement accounts, researcher profiles, registration, login and security", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 60,
+          "title": "Paper management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement paper CRUD, metadata management and citation modules", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 61,
+          "title": "Research groups",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement research group creation, membership and access management", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 62,
+          "title": "Experiment management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement experiment runs, datasets and result records", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 63,
+          "title": "Collaboration modules",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement versioned notes, attachments and discussion threads", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 10 — Major Project: Frontend and Deployment (PaperScope)",
+      "days": [
+        {
+          "dayNumber": 64,
+          "title": "React authentication and layout",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement login, registration, layout, navigation and protected routes", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 65,
+          "title": "Paper discovery interface",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement paper discovery, search, filtering and paper-detail pages", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 66,
+          "title": "Research dashboards",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Implement research group dashboards and experiment dashboards", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 67,
+          "title": "Complete API integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Connect remaining APIs, implement notifications and frontend/backend integration", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 68,
+          "title": "Testing and security",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Backend tests, validation, security checks, bug fixes and integration testing", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 69,
+          "title": "Deployment",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Docker Compose, deployment, environment configuration and production setup", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 70,
+          "title": "Project finalization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "README, architecture diagram, API documentation, demo video, GitHub cleanup and resume bullets", "taskType": "project" }
+          ]
+        }
+      ]
+    }
+  ]
+}

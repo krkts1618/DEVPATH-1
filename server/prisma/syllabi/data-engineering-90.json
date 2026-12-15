@@ -1,0 +1,940 @@
+{
+  "title": "Data Engineering Mastery (90-Day)",
+  "categoryName": "Advanced Engineering",
+  "description": "90-day 6-phase Data Engineering track: Foundations, Python & Data Processing, ETL/ELT Engineering, Data Warehousing/dbt/Airflow/Docker, Apache Spark & PySpark + Cloud, and Production-Grade Flight Data Pipeline Capstone.",
+  "durationDays": 90,
+  "dailyTargetMinutes": 90,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Phase 1 – Data Engineering Foundations (Days 1–15)",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "Introduction to Data Engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Introduction to Data Engineering", "description": "Data Engineering, data lifecycle, data engineer responsibilities, OLTP vs OLAP, batch vs streaming.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Draw a data engineering architecture for an e-commerce application", "description": "Map end-to-end ingestion, processing, storage, and serving layers for an e-commerce platform.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify OLTP vs OLAP & batch vs streaming trade-offs", "description": "Summarize key architectural responsibilities and add glossary notes.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "Data Architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Architecture", "description": "Data sources, ingestion, processing, storage, serving layers.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Design a basic data flow diagram", "description": "Sketch source-to-serving data flow boundaries and layer contracts.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify architecture failure boundaries & storage choices", "description": "Review where raw, curated, and analytical stores sit in the flow.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "Linux Fundamentals I",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Linux Fundamentals I", "description": "Linux commands, directories, files, permissions, paths.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Create directories and manage files using terminal", "description": "Practice navigating paths, creating nested project trees, and setting file permissions.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify permission flags & relative vs absolute path rules", "description": "Document essential shell commands for daily data engineering work.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "Linux Fundamentals II",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Linux Fundamentals II", "description": "Pipes, redirection, grep, find, sort, processes, environment variables.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Analyze CSV/text files using Linux commands", "description": "Combine pipes, grep, find, sort, and redirection to inspect and profile sample CSV/text files.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify process inspection & env var scoping", "description": "Confirm safe command pipelines without overwriting source files.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "Python Revision I",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Python Revision I", "description": "Functions, modules, loops, comprehensions, data structures.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Build reusable Python utility functions", "description": "Write modular parsing and record-normalization helpers using clean comprehensions and types.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify edge cases on empty/malformed inputs", "description": "Test utility functions with unexpected types and missing keys.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Python Revision II",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Python Revision II", "description": "File handling, pathlib, CSV, JSON, context managers.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Read CSV and JSON files and convert between formats", "description": "Use pathlib and with-context managers to transform CSV <-> JSON reliably.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify UTF-8 encoding & newline handling across OSes", "description": "Check newline='' in CSV readers/writers and malformed JSON guards.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Python Error Handling",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Python Error Handling", "description": "Exceptions, logging, configuration, debugging.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Build a Python script with logging and error handling", "description": "Replace print statements with structured Python logging and explicit try/except boundaries.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify failure diagnostics & clean exit codes", "description": "Ensure errors log context clearly without masking stack traces.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 8,
+          "title": "SQL Revision I",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: SQL Revision I", "description": "SELECT, WHERE, GROUP BY, HAVING, CASE, NULL handling.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Solve 15 SQL queries using a sales dataset", "description": "Write filtering, conditional CASE, and grouped aggregate reports in PostgreSQL.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify NULL propagation & WHERE vs HAVING semantics", "description": "Double-check COALESCE usage and aggregate edge cases.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "SQL Revision II",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: SQL Revision II", "description": "Joins, subqueries, CTEs, UNION, INTERSECT.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Perform multi-table business analysis", "description": "Answer multi-table business questions using INNER/LEFT joins, CTEs, and set operations.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify join cardinality & duplicate row traps", "description": "Confirm joins do not silently multiply fact metrics.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Advanced SQL",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Advanced SQL", "description": "Window functions, ROW_NUMBER, RANK, LAG, LEAD.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Calculate customer rankings and monthly sales", "description": "Build SQL queries for top-N per group, MoM deltas with LAG, and running totals.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify PARTITION BY vs ORDER BY frame behavior", "description": "Compare ROW_NUMBER, RANK, and DENSE_RANK on tied values.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "SQL Optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: SQL Optimization", "description": "Indexes, EXPLAIN, query plans, query performance.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Compare query performance before and after indexing", "description": "Inspect Seq Scan vs Index Scan with EXPLAIN (ANALYZE, BUFFERS).", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify selectivity & non-sargable predicate pitfalls", "description": "Document why wrapping indexed columns in functions defeats indexes.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "Database Design",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Database Design", "description": "Primary keys, foreign keys, normalization, constraints, transactions.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Design an e-commerce relational database", "description": "Write normalized PostgreSQL DDL for users, products, orders, order_items, and payments.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify referential integrity & transactional boundaries", "description": "Test constraint violations and transaction rollbacks.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "Data Modeling",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Modeling", "description": "Fact tables, dimension tables, star schema, snowflake schema.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Create a dimensional model for sales analytics", "description": "Model fact_sales surrounded by dim_date, dim_customer, and dim_product.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify fact grain & star vs snowflake trade-offs", "description": "Document why star schemas simplify BI queries and joins.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Data Formats",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Formats", "description": "CSV, JSON, JSONL, Parquet, schema, compression.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Convert CSV data into Parquet and compare file sizes", "description": "Benchmark row-oriented CSV/JSON against columnar Parquet with Snappy compression.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify schema preservation & column pruning benefits", "description": "Note when JSONL vs Parquet fits ingestion vs analytics.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 15,
+          "title": "Mini Project 1: Cleaning & PostgreSQL Loading App",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Plan Mini Project 1 architecture", "description": "Python + SQL + data cleaning + validation workflow design.", "taskType": "study", "estimatedMinutes": 20 },
+            { "title": "Build a dataset cleaning and PostgreSQL loading application", "description": "Profile raw dataset, clean anomalies, validate rules, and load into PostgreSQL.", "taskType": "code", "estimatedMinutes": 50 },
+            { "title": "Verify analytical SQL queries & write Mini Project 1 README", "description": "Run validation SQL checks against loaded tables and document setup.", "taskType": "project", "estimatedMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 2 – Python & Data Processing (Days 16–30)",
+      "days": [
+        {
+          "dayNumber": 16,
+          "title": "Pandas Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Pandas Fundamentals", "description": "Series, DataFrames, reading CSV/JSON, data types.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Load a dataset and inspect its structure", "description": "Inspect shape, dtypes, memory usage, and summary stats on CSV/JSON datasets.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify dtype inference pitfalls & explicit dtype maps", "description": "Check leading-zero IDs and mixed-type columns.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "Data Cleaning",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Cleaning", "description": "Missing values, duplicates, type conversion, string operations.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Clean a messy customer dataset", "description": "Normalize whitespace/casing, deduplicate keys, cast types, and handle nulls explicitly.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify row counts before/after cleaning rules", "description": "Ensure no valid records are silently dropped.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Data Transformation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Transformation", "description": "GroupBy, aggregation, merge, pivot, filtering.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Generate sales and customer summary reports", "description": "Combine datasets via merge and compute grouped aggregations and pivots.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify merge key uniqueness & missing-match handling", "description": "Use validate='many_to_one' to catch unexpected duplicate keys.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "NumPy for Data Engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: NumPy for Data Engineering", "description": "Arrays, vectorization, mathematical operations.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Compare vectorized operations with normal Python loops", "description": "Benchmark NumPy/Pandas vectorized transforms vs iterrows/for-loops.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify memory layout & SIMD speedups", "description": "Record benchmark numbers and when vectorization matters most.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Date & Time Processing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Date & Time Processing", "description": "Datetime parsing, UTC, timezone conversion.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Normalize timestamps and generate daily reports", "description": "Parse mixed date formats into tz-aware UTC and convert to IST daily buckets.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify DST/offset edge cases & naive vs aware datetimes", "description": "Ensure all pipeline timestamps remain timezone-aware.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "API Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: API Fundamentals", "description": "HTTP methods, status codes, headers, parameters, JSON.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Extract data from a public REST API", "description": "Fetch JSON from a public REST API using requests/httpx with explicit query params.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify HTTP status checks & response schema assumptions", "description": "Inspect status codes, headers, and nested JSON payloads.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 22,
+          "title": "API Pagination",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: API Pagination", "description": "Pagination, rate limits, timeouts, retries.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Collect multiple pages of API data", "description": "Iterate page/cursor pagination loops with explicit timeouts and rate-limit pauses.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify termination conditions & duplicate page boundary checks", "description": "Ensure loop terminates cleanly on empty/last page.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Reliable API Extraction",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Reliable API Extraction", "description": "Backoff, checkpoints, API error handling.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Build a reusable API extraction module", "description": "Implement exponential backoff with jitter, 429 Retry-After handling, and page checkpoints.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify transient 5xx recovery & checkpoint resumption", "description": "Simulate mid-pagination interruption and confirm clean resume.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Python Database Connectivity",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Python Database Connectivity", "description": "psycopg, PostgreSQL connections, parameterized queries.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Connect Python to PostgreSQL and insert records", "description": "Use psycopg connection context managers and parameterized SQL safely.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify SQL injection safety & connection cleanup", "description": "Confirm connections close cleanly even when inserts fail.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Bulk Data Loading",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Bulk Data Loading", "description": "Batch inserts, COPY, transactions.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Compare bulk loading with individual inserts", "description": "Benchmark row-by-row inserts vs executemany/COPY inside a transaction.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify batch commit atomicity & memory footprint", "description": "Document throughput gains from PostgreSQL COPY.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Data Validation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Validation", "description": "Null checks, uniqueness, schema validation, range checks.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Build a data validation module", "description": "Validate incoming batches against schema, null, uniqueness, and numeric range rules.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify invalid record reporting & fail-fast thresholds", "description": "Test boundary values and unexpected null columns.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "Pipeline Configuration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Pipeline Configuration", "description": "Environment variables, dotenv, YAML, secrets management.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Create a configurable Python data processing application", "description": "Externalize DB URLs, API keys, and batch paths into .env and YAML config.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify startup config validation & .env.example hygiene", "description": "Confirm zero hardcoded secrets exist in source files.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Incremental Loading",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Incremental Loading", "description": "Watermarks, upserts, timestamps, deduplication.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Load only newly added or modified records", "description": "Track last-processed watermark and execute PostgreSQL ON CONFLICT DO UPDATE upserts.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify late-arriving data & duplicate prevention", "description": "Re-run the same window and confirm row counts stay idempotent.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 29,
+          "title": "Data Lineage Basics",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Lineage Basics", "description": "Source metadata, ingestion timestamp, batch ID, audit columns.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Track where each record originated", "description": "Attach batch_id, source_system, and ingested_at metadata columns to every loaded row.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify auditability from target row back to raw payload", "description": "Query records by batch_id to simulate tracing an upstream bug.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "Mini Project 2: API-to-PostgreSQL Ingestion Pipeline",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Plan Mini Project 2 pipeline boundaries", "description": "API + Python + Pandas + PostgreSQL integration flow.", "taskType": "study", "estimatedMinutes": 20 },
+            { "title": "Build an API-to-PostgreSQL data ingestion pipeline", "description": "Combine resilient paginated API extraction, Pandas cleaning, validation, and incremental Postgres loading.", "taskType": "code", "estimatedMinutes": 50 },
+            { "title": "Verify fresh-run reproducibility & tag Mini Project 2", "description": "Run from scratch, verify lineage columns, and update README.", "taskType": "project", "estimatedMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 3 – ETL/ELT & Data Pipeline Engineering (Days 31–45)",
+      "days": [
+        {
+          "dayNumber": 31,
+          "title": "ETL Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: ETL Fundamentals", "description": "Extract, Transform, Load, ETL architecture.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Draw and implement a basic ETL workflow", "description": "Transform data in Python prior to loading curated tables into PostgreSQL.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify memory/compute trade-offs of in-flight transforms", "description": "Note when transforming before load reduces warehouse load.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "ELT Architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: ELT Architecture", "description": "ETL vs ELT, staging layers, transformation inside warehouses.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Build a simple ELT workflow using PostgreSQL", "description": "Load raw payloads into a staging table first, then transform via SQL.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify ETL vs ELT reprocessing flexibility", "description": "Compare re-running SQL transforms on raw staging vs re-extracting.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "Pipeline Architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Pipeline Architecture", "description": "Modular design, extractors, transformers, loaders.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Separate pipeline code into reusable modules", "description": "Refactor monolithic script into extract/, transform/, load/, and validate/ packages.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify clean interfaces & unit-testability of transforms", "description": "Ensure transformation functions remain pure and DB-independent.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "Idempotency",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Idempotency", "description": "Idempotent pipelines, duplicate prevention, safe reruns.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Run the same pipeline multiple times without duplicate data", "description": "Implement delete-and-insert partition or deterministic upsert logic.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify deterministic outputs across repeated runs", "description": "Assert identical table state after 1, 2, and 3 reruns.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "Incremental Pipelines",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Incremental Pipelines", "description": "Watermarks, CDC concepts, insert/update/delete handling.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Simulate incremental database synchronization", "description": "Process simulated CDC event logs (I/U/D) into target PostgreSQL state.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify delete propagation & out-of-order event guards", "description": "Check sequence/timestamp comparisons before overwriting newer rows.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 36,
+          "title": "Data Partitioning",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Partitioning", "description": "Date-based partitioning, partition pruning, file organization.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Store Parquet files partitioned by date", "description": "Write Hive-style partitioned Parquet (year=.../month=.../day=...) and query one slice.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify small-file problem & partition granularity", "description": "Document why over-partitioning degrades scan performance.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 37,
+          "title": "Data Quality Engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Quality Engineering", "description": "Quality rules, quarantine records, validation thresholds.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Separate invalid records into a quarantine table", "description": "Route bad rows with failure reasons to quarantine while letting valid rows proceed.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify fail-pipeline thresholds on critical error rates", "description": "Abort load if bad-row percentage exceeds configured threshold.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 38,
+          "title": "Schema Evolution",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Schema Evolution", "description": "Schema changes, compatibility, schema validation.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Handle additional columns without breaking the pipeline", "description": "Test backward-compatible schema checks when a source adds an optional field.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify breaking vs non-breaking schema change policies", "description": "Confirm missing required columns trigger clear contract alerts.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 39,
+          "title": "Pipeline Testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Pipeline Testing", "description": "Unit testing, integration testing, pytest, fixtures.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Write automated tests for transformation functions", "description": "Build pytest suites with fixtures covering transforms, quality rules, and DB loads.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify isolated test execution & clean fixture teardown", "description": "Run full pytest suite and confirm deterministic passes.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 40,
+          "title": "Pipeline Monitoring",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Pipeline Monitoring", "description": "Logging, metrics, execution duration, record counts.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Generate a pipeline execution report", "description": "Record run_id, start/end time, extracted/quarantined/loaded counts, and status.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify observability on zero-row & partial-failure runs", "description": "Confirm silent empty extracts trigger warning logs.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 41,
+          "title": "Failure Recovery",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Failure Recovery", "description": "Retries, checkpoints, dead-letter handling, recovery.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Simulate pipeline failures and recover safely", "description": "Inject mid-pipeline failure and resume from saved checkpoint without duplicates.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify dead-letter replay workflow", "description": "Document runbook steps to replay fixed dead-letter records.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 42,
+          "title": "Scheduling Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Scheduling Fundamentals", "description": "Cron, scheduling, dependencies, backfills.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Schedule a local Python pipeline", "description": "Configure parameterized date-range CLI args and cron/task scheduler execution.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify backfill parameterization & overlapping run locks", "description": "Note why Airflow solves cron's dependency and backfill gaps.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 43,
+          "title": "Batch vs Streaming",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Batch vs Streaming", "description": "Batch processing, streaming concepts, event time, latency.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Design batch and streaming architectures for one use case", "description": "Compare hourly batch vs real-time streaming (event-time windows & late events).", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify cost, operational complexity & latency trade-offs", "description": "Document when micro-batch or batch beats full streaming.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 44,
+          "title": "Pipeline Security",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Pipeline Security", "description": "Secrets, access control, PII masking, secure logging.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Secure database credentials and mask sensitive fields", "description": "Implement hashing/redaction for PII fields and verify least-privilege DB roles.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify log sanitization & secret scanning", "description": "Check all pipeline logs to confirm zero leaked credentials or raw PII.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 45,
+          "title": "Mini Project 3: Production-Style ETL Pipeline",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Plan Mini Project 3 consolidation", "description": "Production-style tested, incremental, reusable ETL pipeline.", "taskType": "study", "estimatedMinutes": 20 },
+            { "title": "Build a tested, incremental, reusable ETL pipeline", "description": "Integrate modular ETL, quarantine table, execution metrics, pytest suite, and PII masking.", "taskType": "code", "estimatedMinutes": 50 },
+            { "title": "Verify end-to-end test pass & document operational README", "description": "Tag release and verify clean execution from scratch.", "taskType": "project", "estimatedMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 4 – Data Warehousing, dbt, Airflow & Docker (Days 46–60)",
+      "days": [
+        {
+          "dayNumber": 46,
+          "title": "Data Warehousing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Warehousing", "description": "Data warehouse, data marts, staging, analytical storage.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Create raw, staging, and analytics schemas in PostgreSQL", "description": "Provision raw, staging, and mart schemas with explicit role/schema separation.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify warehouse layer responsibilities & naming conventions", "description": "Document rules for what belongs in raw vs staging vs marts.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 47,
+          "title": "Dimensional Modeling",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Dimensional Modeling", "description": "Star schema, snowflake schema, fact and dimension tables.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Design a sales data warehouse", "description": "Create surrogate keys, dim_date, dim_customer, dim_product, and fact_orders.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify grain consistency & conformed dimension rules", "description": "Check that every measure in fact_orders shares the exact declared grain.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 48,
+          "title": "Slowly Changing Dimensions",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Slowly Changing Dimensions", "description": "SCD Type 1, SCD Type 2, historical tracking.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Implement SCD Type 2 for customer information", "description": "Build SQL/Python SCD2 update logic maintaining valid_from, valid_to, and is_current.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify point-in-time historical join queries", "description": "Query historical orders joined to customer attributes at order date.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 49,
+          "title": "Introduction to dbt",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Introduction to dbt", "description": "dbt architecture, installation, project setup, profiles.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Initialize a dbt project connected to PostgreSQL", "description": "Install dbt-postgres, run dbt init, configure profiles.yml, and verify dbt debug.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify dbt project folder structure & target schemas", "description": "Understand models/, tests/, snapshots/, and dbt_project.yml.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 50,
+          "title": "dbt Models",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: dbt Models", "description": "Sources, staging, intermediate, marts, ref, materializations.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Create staging and analytical models", "description": "Define sources.yml, stg_* views, and mart_* tables using ref() and materializations.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify compiled SQL & view vs table materializations", "description": "Inspect target/compiled SQL after running dbt run.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 51,
+          "title": "dbt Testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: dbt Testing", "description": "Not null, unique, relationships, accepted values.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Add automated tests to dbt models", "description": "Configure schema tests and custom singular SQL tests, then execute dbt test.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify failing-test behavior & referential check coverage", "description": "Inject a bad test row to confirm dbt test catches it cleanly.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 52,
+          "title": "dbt Documentation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: dbt Documentation", "description": "Model descriptions, lineage, documentation generation.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Generate and inspect dbt documentation", "description": "Write model/column descriptions and run dbt docs generate & dbt docs serve.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify full lineage DAG from raw source to mart", "description": "Inspect upstream/downstream graph dependencies in dbt docs UI.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 53,
+          "title": "dbt Snapshots",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: dbt Snapshots", "description": "Snapshot strategies, historical data tracking.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Track historical customer changes", "description": "Define a timestamp/check dbt snapshot and run dbt snapshot across source updates.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify dbt_valid_from / dbt_valid_to SCD2 columns", "description": "Confirm updated source rows close old records and open new versions.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 54,
+          "title": "Apache Airflow Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Apache Airflow Fundamentals", "description": "DAGs, tasks, operators, scheduler, dependencies.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Design a DAG for a data pipeline", "description": "Map task nodes, dependencies, failure retries, and SLA alerts for an ELT workflow.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify DAG idempotency & TaskFlow vs Operator patterns", "description": "Review why Airflow tasks should avoid storing large payloads in XCom.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 55,
+          "title": "Airflow Setup",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Airflow Setup", "description": "Installation, Docker Compose, UI, connections, variables.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Run Airflow locally", "description": "Start Airflow with Docker Compose, log into the web UI, and configure Postgres connections.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify Airflow Variables & Connections security", "description": "Ensure secrets use Airflow connections/env rather than hardcoded strings.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 56,
+          "title": "Airflow DAG Development I",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Airflow DAG Development I", "description": "PythonOperator, task dependencies, retries.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Create your first working DAG", "description": "Implement a multi-task DAG using PythonOperator/TaskFlow with retries and >> dependencies.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify manual DAG trigger & task log inspection", "description": "Confirm retry behavior on a deliberately failing task.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 57,
+          "title": "Airflow DAG Development II",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Airflow DAG Development II", "description": "Scheduling, catchup, backfills, parameters.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Schedule a daily ingestion pipeline", "description": "Configure cron schedule_interval, logical_date templating, and backfill behavior.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify catchup=False vs controlled historical backfill", "description": "Test passing logical date context into extraction tasks.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 58,
+          "title": "Airflow Pipeline Integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Airflow Pipeline Integration", "description": "DAG orchestration, task monitoring, logging.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Connect your existing ETL pipeline to Airflow", "description": "Orchestrate Python extract/load plus dbt run and dbt test inside one Airflow DAG.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify end-to-end DAG graph & failure notifications", "description": "Confirm downstream dbt tasks skip/halt when upstream extract fails.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 59,
+          "title": "Docker Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Docker Fundamentals", "description": "Images, containers, volumes, networks, Dockerfile.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Containerize a Python ETL application", "description": "Write a clean Dockerfile and .dockerignore for your Python pipeline and run it.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify layer caching & volume persistence", "description": "Confirm outputs survive container removal via mounted volumes.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 60,
+          "title": "Docker Compose",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Docker Compose", "description": "Multiple services, environment variables, health checks.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Run PostgreSQL and your pipeline using Docker Compose", "description": "Wire Postgres, pipeline runner, dbt, and Airflow cleanly with healthchecks.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify clean-slate docker compose up reproducibility", "description": "Tear down and bring up stack to confirm zero manual setup drift.", "taskType": "project", "estimatedMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 5 – Big Data, Apache Spark, PySpark & Cloud (Days 61–75)",
+      "days": [
+        {
+          "dayNumber": 61,
+          "title": "Big Data Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Big Data Fundamentals", "description": "Big Data, 3Vs/5Vs, distributed computing, scalability, distributed storage.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Analyze a large dataset and identify limitations of normal processing", "description": "Profile memory/CPU limits of single-node Pandas on larger datasets.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify when single-node tools (DuckDB/Polars) vs Spark apply", "description": "Summarize distributed compute trade-offs and shuffle costs.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 62,
+          "title": "Apache Spark Architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Apache Spark Architecture", "description": "Spark driver, executors, cluster manager, jobs, stages, tasks, lazy evaluation.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Install Spark locally and run your first Spark application", "description": "Set up local PySpark, run transformations vs actions, and inspect Spark Web UI.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify narrow vs wide transformations & stage boundaries", "description": "Identify which operations trigger shuffles across partitions.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 63,
+          "title": "PySpark Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark Fundamentals", "description": "PySpark installation, SparkSession, DataFrames, schemas, StructType, StructField.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Read CSV and JSON datasets using PySpark", "description": "Define explicit StructType schemas rather than relying on inferSchema in production.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify schema enforcement & corrupt-record handling", "description": "Test PERMISSIVE vs FAILFAST read modes on dirty records.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 64,
+          "title": "PySpark DataFrame Operations",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark DataFrame Operations", "description": "select, filter, withColumn, drop, distinct, sort, cast.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Clean and transform a customer dataset", "description": "Chain immutable PySpark DataFrame operations to clean and cast columns.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify Catalyst logical/physical plan generation", "description": "Avoid calling .withColumn inside large loops to prevent plan bloat.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 65,
+          "title": "PySpark Data Transformations",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark Data Transformations", "description": "groupBy, agg, joins, union, built-in functions.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Join customer and transaction datasets and calculate sales", "description": "Perform multi-DataFrame joins, window aggregations, and broadcast joins in PySpark.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify null-safe joins & broadcast join thresholds", "description": "Check Spark UI to confirm broadcast hash join vs sort-merge join.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 66,
+          "title": "PySpark SQL",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark SQL", "description": "Temporary views, SQL queries, Spark SQL functions, execution plans.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Perform analytical SQL queries using Spark", "description": "Register createOrReplaceTempView and run CTEs + window functions via spark.sql().", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify DataFrame API vs Spark SQL plan equivalence", "description": "Inspect .explain(True) to see Catalyst optimization in action.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 67,
+          "title": "PySpark Performance Optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark Performance Optimization", "description": "Partitions, repartition, coalesce, shuffle, caching, persistence.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Compare execution time with different partition strategies", "description": "Benchmark repartition vs coalesce, AQE, data skew handling, and cache() pitfalls.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify why .collect() crashes drivers on large DataFrames", "description": "Document safe aggregation/limit patterns before pulling to driver.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 68,
+          "title": "PySpark File Processing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark File Processing", "description": "CSV, JSON, Parquet, compression, partitioned writes.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Convert a large CSV dataset into partitioned Parquet", "description": "Write Snappy-compressed partitioned Parquet files and verify partition pruning.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify overwrite vs append & dynamic partition overwrite", "description": "Test reading only a single date partition without scanning full data.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 69,
+          "title": "Data Lake Architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Lake Architecture", "description": "Data lakes, Bronze/Silver/Gold layers, schema-on-read, metadata.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Create a local data lake using the Medallion Architecture", "description": "Organize storage and PySpark transforms across Bronze (raw), Silver (clean), and Gold (marts).", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify layer contracts & Delta/Iceberg ACID lakehouse concepts", "description": "Understand why table formats add ACID transactions over Parquet.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 70,
+          "title": "Cloud Fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Cloud Fundamentals", "description": "AWS/Azure/GCP overview, IAM, compute, networking, object storage.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Design a cloud-based data engineering architecture", "description": "Map local Docker/Spark/Postgres components to cloud IAM, VPC, S3/GCS, and compute.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify least-privilege IAM & cost-guardrail practices", "description": "Set billing alerts and avoid idle managed clusters.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 71,
+          "title": "Cloud Storage",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Cloud Storage", "description": "S3 or equivalent object storage, buckets, permissions, lifecycle policies.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Upload and retrieve raw and processed data using one cloud platform", "description": "Practice bucket creation, prefix layouts, IAM policies, and lifecycle archival.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify private bucket access & multipart upload behavior", "description": "Confirm zero public-read exposure on raw data buckets.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 72,
+          "title": "PySpark ETL Pipeline",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark ETL Pipeline", "description": "Extraction, transformations, data validation, writing output.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Build a complete batch ETL pipeline using PySpark", "description": "Read raw Bronze payloads, validate/clean into Silver, and write Gold Parquet outputs.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify row counts, schema assertions & Spark logs", "description": "Confirm repeatable idempotent runs across test dates.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 73,
+          "title": "Airflow + PySpark",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Airflow + PySpark", "description": "Spark job orchestration, DAG dependencies, retries, task monitoring.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Trigger your PySpark job through an Airflow DAG", "description": "Wire SparkSubmitOperator/BashOperator inside Airflow with retries and date params.", "taskType": "code", "estimatedMinutes": 35 },
+            { "title": "Verify task failure propagation & log accessibility", "description": "Confirm Spark stderr/stdout surfaces cleanly in Airflow task logs.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 74,
+          "title": "Cloud Data Warehouse",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Cloud Data Warehouse", "description": "BigQuery, Snowflake, Redshift concepts, warehouse integration.", "taskType": "study", "estimatedMinutes": 35 },
+            { "title": "Compare warehouse options and design a loading workflow", "description": "Design object-storage-to-warehouse COPY/external-table loading architecture.", "taskType": "practice", "estimatedMinutes": 35 },
+            { "title": "Verify separation of storage vs compute pricing models", "description": "Document partitioning and clustering best practices in cloud warehouses.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 75,
+          "title": "Phase 5 Integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Phase 5 Integration review", "description": "Python, SQL, PySpark, Airflow, Docker, cloud architecture.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Build a small integrated data processing workflow and document it", "description": "Combine PySpark transform, Airflow trigger, and Dockerized Postgres warehouse output.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify Phase 1–5 readiness before Flight Pipeline Capstone", "description": "Audit remaining weak spots and finalize capstone architecture.", "taskType": "project", "estimatedMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 6 – Major End-to-End Flight Data Pipeline Project (Days 76–90)",
+      "days": [
+        {
+          "dayNumber": 76,
+          "title": "Project Planning (Flight Data Pipeline)",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Project Planning", "description": "Requirements, data sources, architecture, tools, objectives.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Select a real-world flight dataset/API and prepare project architecture", "description": "Design the Production-Grade Flight Data Pipeline with Airflow, PySpark, dbt, Postgres, and Docker.", "taskType": "project", "estimatedMinutes": 45 },
+            { "title": "Verify API rate limits, data grain & milestone schedule", "description": "Finalize schema contracts and architectural diagram.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 77,
+          "title": "Data Extraction",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Extraction", "description": "REST APIs, pagination, rate limits, extraction logic.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Build automated data extraction using Python", "description": "Implement resilient flight API extractor with timeouts, retries, backoff, and batch IDs.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify live/mocked extraction payloads & error logging", "description": "Test rate-limit handling and empty-response edge cases.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 78,
+          "title": "Raw Data Storage",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Raw Data Storage", "description": "Raw layer, immutable data, ingestion metadata, partitioning.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Store extracted data in a structured raw data lake", "description": "Persist immutable Bronze flight payloads partitioned by ingestion date + batch metadata.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify replayability from raw Bronze layer", "description": "Confirm raw files are never mutated in place.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 79,
+          "title": "Data Cleaning",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Cleaning", "description": "Missing values, duplicates, data types, schema validation.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Build the Silver layer using Python/PySpark", "description": "Deduplicate flight records, normalize UTC/local timestamps, and quarantine invalid rows.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify Silver schema validation & quarantine counts", "description": "Inspect cleaned Silver Parquet outputs against sample dirty inputs.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 80,
+          "title": "Data Warehouse Design",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Warehouse Design", "description": "Fact tables, dimensions, surrogate keys, relationships.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Design and create analytical warehouse tables", "description": "Build PostgreSQL warehouse DDL for fact_flights, dim_airports, dim_airlines, and dim_date.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify primary/foreign keys & query indexes", "description": "Check ER diagram alignment and fact grain.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 81,
+          "title": "Incremental Data Loading",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Incremental Data Loading", "description": "Watermarks, upserts, deduplication, checkpoints.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Implement incremental loading into PostgreSQL", "description": "Load new/updated Silver flight batches into Postgres via idempotent upserts & watermarks.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify rerun safety with zero duplicate flight facts", "description": "Run the same batch twice and assert identical counts.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 82,
+          "title": "PySpark Integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: PySpark Integration", "description": "DataFrame transformations, joins, aggregations, Parquet.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Build the main PySpark transformation component", "description": "Compute flight delay metrics, route joins, and carrier aggregates in PySpark -> Parquet.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify Spark partition sizing & execution plan", "description": "Inspect Spark UI stages and eliminate unnecessary shuffles.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 83,
+          "title": "dbt Integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: dbt Integration", "description": "Staging models, marts, tests, snapshots, documentation.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Create Gold-layer analytical models using dbt", "description": "Build dbt staging & Gold flight delay marts, SCD snapshots, schema tests, and docs.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify dbt test green & lineage docs", "description": "Inspect dbt docs DAG across all Gold models.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 84,
+          "title": "Airflow Orchestration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Airflow Orchestration", "description": "DAGs, dependencies, schedules, retries, backfills.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Automate the complete pipeline using Airflow", "description": "Connect API extract -> Bronze -> PySpark Silver -> Postgres load -> dbt Gold -> tests.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify scheduled & backfilled DAG runs in Airflow UI", "description": "Confirm task retry policies and clean dependency ordering.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 85,
+          "title": "Data Quality & Monitoring",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Data Quality & Monitoring", "description": "Data validation, freshness, row counts, logging, failure tracking.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Create quality checks and a pipeline execution report", "description": "Track run metadata, freshness SLAs, quarantine counts, and failure alerts.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify freshness & threshold alerting on anomalies", "description": "Simulate stale/empty flight batch and confirm alert triggers.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 86,
+          "title": "Docker Integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Docker Integration", "description": "Dockerfile, Docker Compose, services, volumes, environment variables.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Containerize the project and make it reproducible", "description": "Package Airflow, Spark, dbt, Python ETL, and Postgres into one Compose stack.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify clean-clone startup & persistent volumes", "description": "Confirm fresh docker compose up succeeds with zero manual tweaks.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 87,
+          "title": "Analytics Development",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Analytics Development", "description": "Advanced SQL, KPIs, aggregations, analytical queries.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Generate 8-12 business analytics queries and optional dashboard", "description": "Query on-time performance, delay causes, busiest routes, and carrier rankings.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify query execution plans & Gold mart accuracy", "description": "Cross-check KPI numbers against Silver/Raw counts.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 88,
+          "title": "Testing & Optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Testing & Optimization", "description": "Unit tests, integration tests, performance, idempotency, recovery.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Test pipeline failures, reruns, duplicates, and processing performance", "description": "Run pytest + dbt tests, inject failures, verify idempotent reruns, and profile Spark/SQL.", "taskType": "code", "estimatedMinutes": 45 },
+            { "title": "Verify zero regression & clean test evidence", "description": "Document benchmark metrics and recovery test outcomes.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 89,
+          "title": "Deployment & Documentation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Deployment & Documentation", "description": "Cloud deployment or reproducible local setup, README, architecture diagrams.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Prepare GitHub repository, setup instructions, and project demo", "description": "Write polished README, architecture diagram, data dictionary, and record demo walkthrough.", "taskType": "project", "estimatedMinutes": 45 },
+            { "title": "Verify fresh-clone instructions step-by-step", "description": "Ensure any engineer can run the Flight Data Pipeline from your README.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        },
+        {
+          "dayNumber": 90,
+          "title": "Final Project Presentation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Final Project Presentation", "description": "Architecture explanation, technical decisions, limitations, interview questions.", "taskType": "study", "estimatedMinutes": 25 },
+            { "title": "Demonstrate the complete pipeline and explain every component", "description": "Deliver end-to-end Flight Data Pipeline walkthrough justifying Spark, dbt, Airflow, and Postgres choices.", "taskType": "project", "estimatedMinutes": 45 },
+            { "title": "Verify portfolio readiness & tag v1.0 release", "description": "Finalize resume bullets, known limitations, and next improvements.", "taskType": "learn", "estimatedMinutes": 20 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "title": "Computer Networks",
+  "categoryName": "Computer Science Fundamentals",
+  "description": "Weeks 11–15 (35 Days): Network fundamentals & OSI/TCP-IP models, IP addressing & VLSM subnetting, transport layer & routing, application layer (DNS/HTTP/TLS), and network security & troubleshooting.",
+  "durationDays": 35,
+  "dailyTargetMinutes": 45,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Week 11 — Network fundamentals and models",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "Networks, LAN/WAN, topologies",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Networks, LAN/WAN, topologies", "taskType": "study" },
+            { "title": "Draw common network topologies", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "OSI model and seven layers",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: OSI model and seven layers", "taskType": "study" },
+            { "title": "Map real protocols to layers", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "TCP/IP model and encapsulation",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: TCP/IP model and encapsulation", "taskType": "study" },
+            { "title": "Trace data through the layers", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "Network devices: switches, routers, access points",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Network devices: switches, routers, access points", "taskType": "study" },
+            { "title": "Inspect your local network setup", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "Transmission media, bandwidth, latency, throughput",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Transmission media, bandwidth, latency, throughput", "taskType": "study" },
+            { "title": "Measure latency with ping", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Ethernet, MAC addresses, ARP",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Ethernet, MAC addresses, ARP", "taskType": "study" },
+            { "title": "Inspect MAC and ARP information", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Week 11 Assessment & Network Troubleshooting Notebook",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "OSI/TCP-IP quiz and packet-flow diagrams", "taskType": "practice" },
+            { "title": "Weekly practical task: Create a network troubleshooting notebook with commands, outputs, and explanations.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 12 — IP addressing and subnetting",
+      "days": [
+        {
+          "dayNumber": 8,
+          "title": "IPv4 structure, binary and decimal conversion",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: IPv4 structure, binary and decimal conversion", "taskType": "study" },
+            { "title": "Convert IPv4 addresses between binary and decimal", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "Classes, CIDR, public/private addressing",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Classes, CIDR, public/private addressing", "taskType": "study" },
+            { "title": "Classify example addresses", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Subnet masks, network and broadcast addresses",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Subnet masks, network and broadcast addresses", "taskType": "study" },
+            { "title": "Solve subnet calculations", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Subnetting and VLSM",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Subnetting and VLSM", "taskType": "study" },
+            { "title": "Allocate subnets for different departments", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "IPv6 fundamentals and address notation",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: IPv6 fundamentals and address notation", "taskType": "study" },
+            { "title": "Expand and compress IPv6 addresses", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "DHCP, NAT, ICMP, ARP",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: DHCP, NAT, ICMP, ARP", "taskType": "study" },
+            { "title": "Inspect your IP configuration and routing information", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Week 12 Assessment & College IP Addressing Plan",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Timed subnetting and addressing problems", "taskType": "practice" },
+            { "title": "Weekly practical task: Design an IP addressing plan for a college network with multiple departments.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 13 — Transport layer and routing",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Transport-layer responsibilities, ports, sockets",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Transport-layer responsibilities, ports, sockets", "taskType": "study" },
+            { "title": "Inspect listening ports on your machine", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "TCP connection establishment and termination",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: TCP connection establishment and termination", "taskType": "study" },
+            { "title": "Draw TCP handshake and teardown", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "TCP reliability, sequence numbers, acknowledgements",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: TCP reliability, sequence numbers, acknowledgements", "taskType": "study" },
+            { "title": "Analyze a packet trace", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Flow control, congestion control, retransmission",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Flow control, congestion control, retransmission", "taskType": "study" },
+            { "title": "Study TCP behavior in a capture", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "UDP, TCP vs UDP, common use cases",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: UDP, TCP vs UDP, common use cases", "taskType": "study" },
+            { "title": "Compare packet exchanges", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Routing, forwarding, static and dynamic routing",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Routing, forwarding, static and dynamic routing", "taskType": "study" },
+            { "title": "Draw routing-table examples", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Week 13 Assessment & Wireshark TCP/UDP Capture",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "TCP/UDP quiz and routing problems", "taskType": "practice" },
+            { "title": "Weekly practical task: Capture TCP and UDP traffic using Wireshark and explain the key packet fields.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 14 — Application layer",
+      "days": [
+        {
+          "dayNumber": 22,
+          "title": "DNS resolution and caching",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: DNS resolution and caching", "taskType": "study" },
+            { "title": "Inspect DNS lookups with nslookup or dig", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "HTTP methods, headers, status codes",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: HTTP methods, headers, status codes", "taskType": "study" },
+            { "title": "Inspect requests with browser developer tools", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "HTTPS, TLS handshake, certificates",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: HTTPS, TLS handshake, certificates", "taskType": "study" },
+            { "title": "Inspect a site's certificate information", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Cookies, sessions, caching",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Cookies, sessions, caching", "taskType": "study" },
+            { "title": "Observe browser cookies and cache headers", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Email protocols: SMTP, IMAP, POP3",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Email protocols: SMTP, IMAP, POP3", "taskType": "study" },
+            { "title": "Compare protocol purposes and flows", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "FTP/SFTP, SSH, WebSockets",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: FTP/SFTP, SSH, WebSockets", "taskType": "study" },
+            { "title": "Identify use cases and inspect a WebSocket connection", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Week 14 Assessment & Full Web Request Journey",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Trace a URL from DNS resolution to HTTPS response", "taskType": "practice" },
+            { "title": "Weekly practical task: Document the complete network journey of a web request, including DNS, TCP, TLS, HTTP, and the response.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 15 — Network security and performance",
+      "days": [
+        {
+          "dayNumber": 29,
+          "title": "Firewalls, filtering, network segmentation",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Firewalls, filtering, network segmentation", "taskType": "study" },
+            { "title": "Draw a basic segmented network", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "Common network attacks and defenses",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Common network attacks and defenses", "taskType": "study" },
+            { "title": "Build a threat-and-mitigation table", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 31,
+          "title": "VPNs, proxies, secure remote access",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: VPNs, proxies, secure remote access", "taskType": "study" },
+            { "title": "Compare their purposes and trade-offs", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "QoS, delay, jitter, packet loss",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: QoS, delay, jitter, packet loss", "taskType": "study" },
+            { "title": "Measure latency and packet loss", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "Wi-Fi security and wireless networking",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Wi-Fi security and wireless networking", "taskType": "study" },
+            { "title": "Review WPA2/WPA3 and router settings", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "Troubleshooting with ping, traceroute, ipconfig/ip, netstat/ss",
+          "estimatedMinutes": 45,
+          "tasks": [
+            { "title": "Study: Troubleshooting with ping, traceroute, ipconfig/ip, netstat/ss", "taskType": "study" },
+            { "title": "Diagnose sample connectivity issues", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "CN Assessment & Troubleshooting Guide",
+          "estimatedMinutes": 60,
+          "tasks": [
+            { "title": "Timed CN mock interview and subnetting quiz", "taskType": "practice" },
+            { "title": "Weekly practical task: Write a network troubleshooting guide with at least five realistic scenarios and diagnostic steps.", "taskType": "project" }
+          ]
+        }
+      ]
+    }
+  ]
+}

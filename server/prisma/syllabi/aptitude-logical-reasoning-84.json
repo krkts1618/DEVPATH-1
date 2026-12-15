@@ -1,0 +1,154 @@
+{
+  "title": "Aptitude + Logical Reasoning",
+  "categoryName": "Placement Preparation",
+  "description": "12-Week (84-Day) placement preparation checklist targeting 35 questions per week across arithmetic, algebra, DI, logical puzzles, and timed mock tests.",
+  "durationDays": 84,
+  "dailyTargetMinutes": 30,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Week 1 — Calculation basics (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 1, "title": "Fractions and decimals", "estimatedMinutes": 30, "tasks": [{ "title": "Fractions and decimals — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 2, "title": "Percentage meaning and conversions", "estimatedMinutes": 30, "tasks": [{ "title": "Percentage meaning and conversions — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 3, "title": "Percentage increase/decrease", "estimatedMinutes": 30, "tasks": [{ "title": "Percentage increase/decrease — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 4, "title": "Number series", "estimatedMinutes": 30, "tasks": [{ "title": "Number series — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 5, "title": "Alphabet series", "estimatedMinutes": 30, "tasks": [{ "title": "Alphabet series — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 6, "title": "Mixed practice (Timed)", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed practice — 7 questions, timed.", "taskType": "practice" }] },
+        { "dayNumber": 7, "title": "Week 1 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revise mistakes and take a 10-question mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 2 — Ratios and coding-decoding (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 8, "title": "Ratio fundamentals", "estimatedMinutes": 30, "tasks": [{ "title": "Ratio fundamentals — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 9, "title": "Proportion and equivalent ratios", "estimatedMinutes": 30, "tasks": [{ "title": "Proportion and equivalent ratios — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 10, "title": "Direct and inverse proportion", "estimatedMinutes": 30, "tasks": [{ "title": "Direct and inverse proportion — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 11, "title": "Letter and number coding", "estimatedMinutes": 30, "tasks": [{ "title": "Letter and number coding — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 12, "title": "Pattern-based coding-decoding", "estimatedMinutes": 30, "tasks": [{ "title": "Pattern-based coding-decoding — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 13, "title": "Mixed timed practice", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed timed practice — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 14, "title": "Revise Week 1–2 and Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revise Week 1–2 and take a mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 3 — Averages, ages and relations (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 15, "title": "Average formula and missing values", "estimatedMinutes": 30, "tasks": [{ "title": "Average formula and missing values — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 16, "title": "Weighted averages", "estimatedMinutes": 30, "tasks": [{ "title": "Weighted averages — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 17, "title": "Age-based word problems", "estimatedMinutes": 30, "tasks": [{ "title": "Age-based word problems — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 18, "title": "Direction sense", "estimatedMinutes": 30, "tasks": [{ "title": "Direction sense — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 19, "title": "Blood relations and family trees", "estimatedMinutes": 30, "tasks": [{ "title": "Blood relations and family trees — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 20, "title": "Mixed timed practice", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed timed practice — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 21, "title": "Week 3 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 4 — Profit, loss and ranking (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 22, "title": "Cost price, selling price and profit/loss", "estimatedMinutes": 30, "tasks": [{ "title": "Cost price, selling price and profit/loss — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 23, "title": "Discounts and successive discounts", "estimatedMinutes": 30, "tasks": [{ "title": "Discounts and successive discounts — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 24, "title": "Marked price and mixed problems", "estimatedMinutes": 30, "tasks": [{ "title": "Marked price and mixed problems — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 25, "title": "Rank from left/right and total positions", "estimatedMinutes": 30, "tasks": [{ "title": "Rank from left/right and total positions — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 26, "title": "Ordering and comparison", "estimatedMinutes": 30, "tasks": [{ "title": "Ordering and comparison — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 27, "title": "Timed mixed test", "estimatedMinutes": 30, "tasks": [{ "title": "Timed mixed test — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 28, "title": "Week 4 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 5 — Interest and syllogisms (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 29, "title": "Simple interest", "estimatedMinutes": 30, "tasks": [{ "title": "Simple interest — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 30, "title": "Compound interest", "estimatedMinutes": 30, "tasks": [{ "title": "Compound interest — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 31, "title": "Compare SI and CI", "estimatedMinutes": 30, "tasks": [{ "title": "Compare SI and CI — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 32, "title": "Syllogisms with diagrams", "estimatedMinutes": 30, "tasks": [{ "title": "Syllogisms with diagrams — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 33, "title": "Conclusions and possibility cases", "estimatedMinutes": 30, "tasks": [{ "title": "Conclusions and possibility cases — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 34, "title": "Mixed timed test", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed timed test — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 35, "title": "Week 5 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 6 — Work and seating arrangements (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 36, "title": "Work rates and efficiency", "estimatedMinutes": 30, "tasks": [{ "title": "Work rates and efficiency — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 37, "title": "Combined work", "estimatedMinutes": 30, "tasks": [{ "title": "Combined work — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 38, "title": "Pipes and cisterns", "estimatedMinutes": 30, "tasks": [{ "title": "Pipes and cisterns — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 39, "title": "Linear seating arrangements", "estimatedMinutes": 30, "tasks": [{ "title": "Linear seating arrangements — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 40, "title": "Facing directions and positional constraints", "estimatedMinutes": 30, "tasks": [{ "title": "Facing directions and positional constraints — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 41, "title": "Mixed timed practice", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed timed practice — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 42, "title": "Week 6 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 7 — Speed and circular arrangements (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 43, "title": "Speed, distance and time", "estimatedMinutes": 30, "tasks": [{ "title": "Speed, distance and time — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 44, "title": "Relative speed and trains", "estimatedMinutes": 30, "tasks": [{ "title": "Relative speed and trains — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 45, "title": "Average speed and mixed applications", "estimatedMinutes": 30, "tasks": [{ "title": "Average speed and mixed applications — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 46, "title": "Circular seating basics", "estimatedMinutes": 30, "tasks": [{ "title": "Circular seating basics — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 47, "title": "Circular arrangements with constraints", "estimatedMinutes": 30, "tasks": [{ "title": "Circular arrangements with constraints — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 48, "title": "Timed mixed test", "estimatedMinutes": 30, "tasks": [{ "title": "Timed mixed test — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 49, "title": "Week 7 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 8 — Number systems and statement logic (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 50, "title": "Divisibility rules", "estimatedMinutes": 30, "tasks": [{ "title": "Divisibility rules — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 51, "title": "HCF and LCM", "estimatedMinutes": 30, "tasks": [{ "title": "HCF and LCM — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 52, "title": "Remainders and number properties", "estimatedMinutes": 30, "tasks": [{ "title": "Remainders and number properties — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 53, "title": "Statement and conclusion", "estimatedMinutes": 30, "tasks": [{ "title": "Statement and conclusion — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 54, "title": "Assumptions and logical inference", "estimatedMinutes": 30, "tasks": [{ "title": "Assumptions and logical inference — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 55, "title": "Mixed timed test", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed timed test — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 56, "title": "Week 8 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 9 — Algebra and data sufficiency (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 57, "title": "Linear equations", "estimatedMinutes": 30, "tasks": [{ "title": "Linear equations — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 58, "title": "Simultaneous equations", "estimatedMinutes": 30, "tasks": [{ "title": "Simultaneous equations — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 59, "title": "Algebraic word problems", "estimatedMinutes": 30, "tasks": [{ "title": "Algebraic word problems — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 60, "title": "Data sufficiency fundamentals", "estimatedMinutes": 30, "tasks": [{ "title": "Data sufficiency fundamentals — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 61, "title": "Two-statement sufficiency questions", "estimatedMinutes": 30, "tasks": [{ "title": "Two-statement sufficiency questions — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 62, "title": "Mixed timed test", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed timed test — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 63, "title": "Week 9 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 10 — Counting and probability (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 64, "title": "Fundamental counting principle", "estimatedMinutes": 30, "tasks": [{ "title": "Fundamental counting principle — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 65, "title": "Permutations", "estimatedMinutes": 30, "tasks": [{ "title": "Permutations — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 66, "title": "Combinations", "estimatedMinutes": 30, "tasks": [{ "title": "Combinations — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 67, "title": "Basic probability", "estimatedMinutes": 30, "tasks": [{ "title": "Basic probability — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 68, "title": "Combined counting and probability", "estimatedMinutes": 30, "tasks": [{ "title": "Combined counting and probability — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 69, "title": "Clocks and calendars", "estimatedMinutes": 30, "tasks": [{ "title": "Clocks and calendars — 7 questions, split across both topics.", "taskType": "practice" }] },
+        { "dayNumber": 70, "title": "Week 10 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 11 — Data interpretation and mixed puzzles (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 71, "title": "Tables", "estimatedMinutes": 30, "tasks": [{ "title": "Tables — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 72, "title": "Bar charts and line graphs", "estimatedMinutes": 30, "tasks": [{ "title": "Bar charts and line graphs — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 73, "title": "Pie charts and percentage comparisons", "estimatedMinutes": 30, "tasks": [{ "title": "Pie charts and percentage comparisons — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 74, "title": "Multi-condition reasoning puzzles", "estimatedMinutes": 30, "tasks": [{ "title": "Multi-condition reasoning puzzles — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 75, "title": "Mixed reasoning sets", "estimatedMinutes": 30, "tasks": [{ "title": "Mixed reasoning sets — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 76, "title": "Timed mixed test", "estimatedMinutes": 30, "tasks": [{ "title": "Timed mixed test — 7 questions.", "taskType": "practice" }] },
+        { "dayNumber": 77, "title": "Week 11 Revision & Mini-test", "estimatedMinutes": 30, "tasks": [{ "title": "Revision and mini-test.", "taskType": "practice" }] }
+      ]
+    },
+    {
+      "title": "Week 12 — Placement readiness (Target: 35 questions)",
+      "days": [
+        { "dayNumber": 78, "title": "Revise your weakest arithmetic topic", "estimatedMinutes": 30, "tasks": [{ "title": "Revise your weakest arithmetic topic — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 79, "title": "Revise your weakest reasoning topic", "estimatedMinutes": 30, "tasks": [{ "title": "Revise your weakest reasoning topic — 5 questions.", "taskType": "practice" }] },
+        { "dayNumber": 80, "title": "Quantitative timed test", "estimatedMinutes": 30, "tasks": [{ "title": "Quantitative timed test — 10 questions.", "taskType": "practice" }] },
+        { "dayNumber": 81, "title": "Review test and redo incorrect questions", "estimatedMinutes": 30, "tasks": [{ "title": "Review the test and redo incorrect questions.", "taskType": "practice" }] },
+        { "dayNumber": 82, "title": "Reasoning timed test", "estimatedMinutes": 30, "tasks": [{ "title": "Reasoning timed test — 10 questions.", "taskType": "practice" }] },
+        { "dayNumber": 83, "title": "Combined placement-style mock", "estimatedMinutes": 30, "tasks": [{ "title": "Combined placement-style mock — use your full 30 minutes.", "taskType": "practice" }] },
+        { "dayNumber": 84, "title": "Final analysis, formula recall & next-step planning", "estimatedMinutes": 30, "tasks": [{ "title": "Final analysis, formula recall and next-step planning.", "taskType": "study" }] }
+      ]
+    }
+  ]
+}

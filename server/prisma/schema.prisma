@@ -1,0 +1,404 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model AppSettings {
+  id              String   @id @default("default")
+  dailyTarget     Int      @default(3)
+  theme           String   @default("dark")
+  accentColor     String   @default("forest")
+  quietHoursStart String?
+  quietHoursEnd   String?
+  updatedAt       DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  slug      String    @unique
+  sortOrder Int       @default(0)
+  roadmaps  Roadmap[]
+}
+
+model Roadmap {
+  id                 String                @id @default(uuid())
+  categoryId         String
+  category           Category              @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  title              String
+  description        String?
+  durationDays       Int
+  dailyTargetMinutes Int
+  status             String                @default("active") // active, paused, archived
+  startDate          String                // YYYY-MM-DD IST
+  pausedAt           DateTime?
+  sortOrder          Int                   @default(0)
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+
+  modules      Module[]
+  days         RoadmapDay[]
+  tasks        RoadmapTask[]
+  pauseHistory RoadmapPauseHistory[]
+  notes        Note[]
+  projects     Project[]
+  studySessions StudySession[]
+
+  @@index([status, sortOrder])
+}
+
+model RoadmapPauseHistory {
+  id        String   @id @default(uuid())
+  roadmapId String
+  roadmap   Roadmap  @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  action    String   // paused, resumed
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@index([roadmapId, createdAt])
+}
+
+model Module {
+  id        String       @id @default(uuid())
+  roadmapId String
+  roadmap   Roadmap      @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  title     String
+  sortOrder Int
+  days      RoadmapDay[]
+
+  @@index([roadmapId, sortOrder])
+}
+
+model RoadmapDay {
+  id               String        @id @default(uuid())
+  roadmapId        String
+  roadmap          Roadmap       @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  moduleId         String
+  module           Module        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  dayNumber        Int
+  title            String
+  estimatedMinutes Int           @default(45)
+  isCompleted      Boolean       @default(false)
+  completedAt      DateTime?
+  completedDate    String?       // YYYY-MM-DD IST
+  postponedToDate  String?       // YYYY-MM-DD IST
+  tasks            RoadmapTask[]
+  notes            Note[]
+
+  @@unique([roadmapId, dayNumber])
+  @@index([roadmapId, isCompleted, dayNumber])
+  @@index([roadmapId, completedDate])
+}
+
+model RoadmapTask {
+  id                String             @id @default(uuid())
+  roadmapId         String
+  roadmap           Roadmap            @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  roadmapDayId      String
+  roadmapDay        RoadmapDay         @relation(fields: [roadmapDayId], references: [id], onDelete: Cascade)
+  title             String
+  description       String?            @db.Text
+  taskType          String             @default("study") // study, code, practice, learn, project, vocab
+  estimatedMinutes  Int                @default(20)
+  isCompleted       Boolean            @default(false)
+  completedAt       DateTime?
+  scheduledDate     String             // YYYY-MM-DD IST
+  carryForwardCount Int                @default(0)
+  reassignments     TaskReassignment[]
+  notes             Note[]
+
+  @@index([roadmapDayId])
+  @@index([isCompleted, completedAt])
+  @@index([scheduledDate])
+}
+
+model TaskReassignment {
+  id        String      @id @default(uuid())
+  taskId    String
+  task      RoadmapTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  fromDate  String      // YYYY-MM-DD IST
+  toDate    String      // YYYY-MM-DD IST
+  reason    String?
+  createdAt DateTime    @default(now())
+
+  @@index([taskId, createdAt])
+}
+
+model StreakFreeze {
+  id         String   @id @default(uuid())
+  freezeDate String   @unique // YYYY-MM-DD IST
+  monthKey   String   // YYYY-MM
+  reason     String?
+  createdAt  DateTime @default(now())
+
+  @@index([monthKey])
+}
+
+model PersonalTask {
+  id            String    @id @default(uuid())
+  title         String
+  scheduledDate String    // YYYY-MM-DD IST
+  priority      String    @default("medium")
+  isCompleted   Boolean   @default(false)
+  completedAt   DateTime?
+
+  @@index([scheduledDate])
+}
+
+model PlannedRestDay {
+  id       String  @id @default(uuid())
+  restDate String  @unique // YYYY-MM-DD IST
+  note     String?
+}
+
+model TopicAssessment {
+  id           String   @id @default(uuid())
+  weekKey      String   // YYYY-Www
+  topic        String
+  rating       String   // understood, needs_revision, difficult
+  mistakes     String?
+  weakAreas    String?
+  nextWeekGoal String?
+  createdAt    DateTime @default(now())
+
+  @@index([weekKey])
+}
+
+model Note {
+  id            String           @id @default(uuid())
+  title         String
+  content       String           @db.Text
+  templateType  String           @default("blank") // blank, dsa_pattern, system_design, vocab
+  isPinned      Boolean          @default(false)
+  isFavorite    Boolean          @default(false)
+  isArchived    Boolean          @default(false)
+  roadmapId     String?
+  roadmap       Roadmap?         @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
+  roadmapDayId  String?
+  roadmapDay    RoadmapDay?      @relation(fields: [roadmapDayId], references: [id], onDelete: SetNull)
+  roadmapTaskId String?
+  roadmapTask   RoadmapTask?     @relation(fields: [roadmapTaskId], references: [id], onDelete: SetNull)
+  projectId     String?
+  project       Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  tags        NoteTagMapping[]
+  attachments NoteAttachment[]
+
+  @@index([isArchived, isPinned, updatedAt])
+  @@index([projectId])
+}
+
+model NoteTag {
+  id    String           @id @default(uuid())
+  name  String           @unique
+  notes NoteTagMapping[]
+}
+
+model NoteTagMapping {
+  noteId String
+  tagId  String
+  note   Note    @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  tag    NoteTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, tagId])
+}
+
+model NoteAttachment {
+  id         String   @id @default(uuid())
+  noteId     String
+  note       Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  storageUrl String
+  fileName   String
+  mimeType   String
+  sizeBytes  Int
+  createdAt  DateTime @default(now())
+
+  @@index([noteId])
+}
+
+model DsaProblem {
+  id                String      @id @default(uuid())
+  title             String
+  platform          String      // LeetCode, Codeforces, GeeksforGeeks, CodeChef, AtCoder
+  problemUrl        String?
+  difficulty        String      // Easy, Medium, Hard
+  pattern           String      // e.g. Sliding Window, DP, Trees, Graphs
+  status            String      @default("unsolved") // unsolved, solved, needs_resolve
+  language          String      @default("Java")
+  solutionCode      String?     @db.Text
+  approachNotes     String?     @db.Text
+  masteryLevel      Int         @default(0) // 0=unsolved, 1=struggled, 2=needed_hint, 3=mastered
+  lastPracticedDate String?     // YYYY-MM-DD IST
+  solveCount        Int         @default(0)
+  timeComplexity    String?
+  spaceComplexity   String?
+  notes             String?     @db.Text
+  needsResolve      Boolean     @default(false)
+  solvedAt          String?     // YYYY-MM-DD IST
+  createdAt         DateTime    @default(now())
+  dailyPotds        DailyPotd[]
+
+  @@index([pattern])
+  @@index([difficulty])
+  @@index([status])
+  @@index([masteryLevel])
+}
+
+model DailyPotd {
+  id           String     @id @default(uuid())
+  istDate      String     @unique // YYYY-MM-DD IST
+  problemId    String
+  problem      DsaProblem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  sourceReason String     // spaced_revision, weakest_pattern, manual_pick, carry_forward
+  isCompleted  Boolean    @default(false)
+  completedAt  DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@index([problemId])
+}
+
+model RevisionSchedule {
+  id             String            @id @default(uuid())
+  topicTitle     String
+  sourceType     String            // task, note, dsa, vocab
+  sourceId       String?
+  frontText      String?           @db.Text
+  backText       String?           @db.Text
+  stage          Int               @default(1) // 1=1d, 2=3d, 3=7d, 4=14d, 5=30d
+  nextReviewDate String            // YYYY-MM-DD IST
+  lastRating     String?
+  updatedAt      DateTime          @updatedAt
+  sessions       RevisionSession[]
+
+  @@index([nextReviewDate])
+}
+
+model RevisionSession {
+  id                 String           @id @default(uuid())
+  revisionScheduleId String
+  revisionSchedule   RevisionSchedule @relation(fields: [revisionScheduleId], references: [id], onDelete: Cascade)
+  rating             String           // again, hard, good, easy
+  durationSeconds    Int              @default(0)
+  reviewedAt         DateTime         @default(now())
+
+  @@index([revisionScheduleId, reviewedAt])
+}
+
+model Project {
+  id                  String             @id @default(uuid())
+  title               String
+  description         String?
+  architectureSummary String?            @db.Text
+  status              String             @default("in_progress") // planning, in_progress, deployed, completed
+  techStack           String[]           @default([])
+  githubUrl           String?
+  liveUrl             String?
+  targetDate          String?            // YYYY-MM-DD IST
+  roadmapId           String?
+  roadmap             Roadmap?           @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  milestones          ProjectMilestone[]
+  tasks               ProjectTask[]
+  resources           ProjectResource[]
+  notes               Note[]
+
+  @@index([status, updatedAt])
+  @@index([roadmapId])
+}
+
+model ProjectMilestone {
+  id          String        @id @default(uuid())
+  projectId   String
+  project     Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  isCompleted Boolean       @default(false)
+  sortOrder   Int           @default(0)
+  tasks       ProjectTask[]
+
+  @@index([projectId, sortOrder])
+}
+
+model ProjectTask {
+  id               String            @id @default(uuid())
+  projectId        String
+  project          Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  milestoneId      String?
+  milestone        ProjectMilestone? @relation(fields: [milestoneId], references: [id], onDelete: SetNull)
+  title            String
+  isCompleted      Boolean           @default(false)
+  estimatedMinutes Int               @default(45)
+  sortOrder        Int               @default(0)
+
+  @@index([projectId, sortOrder])
+  @@index([milestoneId, sortOrder])
+}
+
+model ProjectResource {
+  id           String  @id @default(uuid())
+  projectId    String
+  project      Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title        String
+  url          String
+  resourceType String  @default("link")
+
+  @@index([projectId])
+}
+
+model StudySession {
+  id              String    @id @default(uuid())
+  roadmapId       String?
+  roadmap         Roadmap?  @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
+  taskId          String?
+  taskTitle       String?
+  mode            String    // pomodoro, custom, stopwatch
+  targetSeconds   Int       @default(1500)
+  durationSeconds Int       @default(0)
+  status          String    @default("active") // active, paused, completed
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+  istDate         String    // YYYY-MM-DD IST
+
+  @@index([status, istDate])
+  @@index([taskId])
+}
+
+model ReminderSchedule {
+  id         String  @id @default(uuid())
+  title      String
+  timeOfDay  String  // HH:mm
+  daysOfWeek Int[]
+  isActive   Boolean @default(true)
+}
+
+model NotificationItem {
+  id        String   @id @default(uuid())
+  title     String
+  message   String
+  type      String   @default("info")
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
+
+model VocabWord {
+  id                String  @id @default(uuid())
+  word              String  @unique
+  partOfSpeech      String
+  teluguMeaning     String
+  englishDefinition String  @db.Text
+  exampleSentence   String  @db.Text
+  istAssignedDate   String? // YYYY-MM-DD IST
+  isQueued          Boolean @default(false)
+
+  @@index([istAssignedDate])
+  @@index([isQueued])
+}

@@ -1,0 +1,1450 @@
+{
+  "title": "MERN Stack Revision & Maintenance",
+  "categoryName": "Full Stack Development",
+  "description": "8-week (56-day) hands-on MERN revision & maintenance track: React state/hooks, Advanced React, Express middleware, MongoDB aggregation/indexes, Auth & Security, Personal Knowledge Capture mini-project, Testing, and Docker deployment.",
+  "durationDays": 56,
+  "dailyTargetMinutes": 75,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Week 1 — React revision and state management",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "Task 1: Searchable, sortable data table",
+          "estimatedMinutes": 80,
+          "tasks": [
+            {
+              "title": "Task 1: Build a searchable, sortable data table using mock JSON",
+              "description": "Construct a data table rendering mock JSON with responsive layout and clean component composition.",
+              "taskType": "code",
+              "estimatedMinutes": 40
+            },
+            {
+              "title": "Implement multi-column sorting (ascending, descending, neutral) and case-insensitive search",
+              "description": "Handle column header click toggles and filter table rows dynamically across multiple text fields.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify empty states, loading indicators, and state immutability",
+              "description": "Ensure proper handling when search returns 0 results and verify state updates follow strict immutability.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "Task 2: Reusable form with validation and error messages",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Task 2: Build a reusable controlled form component architecture",
+              "description": "Design composable field inputs, labels, and submit state handling with clean props.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Implement synchronous field validation and inline error messages",
+              "description": "Validate required fields, formats, and touched/dirty states before submission.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify accessibility attributes and reset/error recovery",
+              "description": "Check aria-invalid, error announcements, and form submission edge cases.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "Task 3: Custom hook for fetching data, loading, and error states",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Task 3: Build a reusable useFetch custom hook",
+              "description": "Encapsulate data, loading, error, and refetch triggers inside a clean custom React hook.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Handle AbortController cleanup and race conditions in useEffect",
+              "description": "Abort stale in-flight requests when dependencies change or components unmount.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review hook dependency arrays and retry/error UI states",
+              "description": "Verify no stale closures or infinite re-fetch loops occur during state transitions.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "Task 4: Pagination and filtering with URL query parameters",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Task 4: Sync filter and page state with React Router useSearchParams",
+              "description": "Store active filters, page number, and page size in URL query parameters.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Build page navigation controls and dynamic filtered slices",
+              "description": "Reset page to 1 when search filters change and preserve state across browser reloads.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify invalid URL params, out-of-range pages, and back/forward navigation",
+              "description": "Ensure graceful fallback when query parameters are missing or malformed.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "Task 5: Theme switcher with persistent dark/light mode",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Task 5: Build a ThemeProvider and dark/light switcher control",
+              "description": "Toggle CSS variables/classes cleanly across the app via React state.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Persist theme preference in localStorage with system fallback",
+              "description": "Read stored preference on initial mount without theme flicker.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify contrast, storage errors, and component composition",
+              "description": "Test private-browsing storage fallbacks and all UI states in both themes.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Refactor components & revise props, state, effects, rendering",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Refactor Week 1 components for clean composition and DRY helpers",
+              "description": "Extract shared UI primitives and simplify prop interfaces across Tasks 1–5.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Test edge cases across table, form, fetch hook, URL filters, and theme",
+              "description": "Verify empty lists, rapid input, network failure, and boundary pagination.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Revise React fundamentals: props, state, effects, and rendering",
+              "description": "Document key lessons on React Router, URL state, and effect lifecycles.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Catch up, rest & review Week 1 Git history",
+          "estimatedMinutes": 45,
+          "tasks": [
+            {
+              "title": "Review the week's Git commit history and diffs",
+              "description": "Inspect git log and diffs for Tasks 1–5 to spot code smells or missed edge cases.",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Catch up on any incomplete Week 1 refactor items",
+              "description": "Finish polishing unfinished components or clean up dead code.",
+              "taskType": "practice",
+              "estimatedMinutes": 15
+            },
+            {
+              "title": "Consolidate Week 1 notes & take deliberate rest",
+              "description": "Summarize React state & URL query parameter patterns before Week 2.",
+              "taskType": "learn",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 — Advanced React",
+      "days": [
+        {
+          "dayNumber": 8,
+          "title": "Build a debounced search component",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build a reusable useDebounce hook and debounced search bar",
+              "description": "Delay search callback execution cleanly until user typing pauses.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Implement timer cleanup and instant clear-button handling",
+              "description": "Cancel pending timeouts on unmount or input reset to avoid stale searches.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify rapid keystrokes and loading indicator feedback",
+              "description": "Confirm zero redundant renders or out-of-order search results.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "Shopping-cart state using Context API and useReducer",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Design cart reducer actions and CartContext provider",
+              "description": "Implement ADD_ITEM, REMOVE_ITEM, UPDATE_QTY, and CLEAR_CART transitions.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Build cart summary UI with derived totals and quantity steppers",
+              "description": "Compute subtotal, item count, and discount totals cleanly without redundant state.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify pure reducer immutability and edge cases (qty <= 0)",
+              "description": "Ensure actions never mutate existing state arrays or objects.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Protected routes with simulated authentication state",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Create AuthContext and ProtectedRoute wrapper component",
+              "description": "Guard private routes and redirect unauthenticated users with return-URL state.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Implement simulated login, logout, and role-based route views",
+              "description": "Persist simulated auth state and redirect cleanly after sign-in.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify deep-link redirects and auth loading boundary states",
+              "description": "Ensure protected screens never flash before auth hydration finishes.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Optimistic UI toggle with rollback on failure",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build an interactive toggle list with immediate optimistic state",
+              "description": "Update UI instantaneously on click before the simulated async API resolves.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Implement snapshot rollback and error toast on simulated failure",
+              "description": "Restore previous item state seamlessly when the promise rejects.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify rapid double-toggles and concurrent mutation safety",
+              "description": "Test race conditions when toggling the same item multiple times quickly.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "Reusable modal with keyboard and accessibility support",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build a Portal-based reusable Modal component",
+              "description": "Render modal dialogs cleanly outside parent overflow constraints.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Implement Escape-key close, backdrop click, and focus trapping",
+              "description": "Restore focus to the trigger element on close and add ARIA dialog roles.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify keyboard-only navigation and scroll locking",
+              "description": "Test Tab/Shift+Tab cycling and screen-reader labels.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "Profile rendering, fix re-renders & revise Week 2",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Profile Week 2 components using React DevTools Profiler",
+              "description": "Identify wasted re-renders caused by inline callbacks or broad context updates.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Apply React.memo, useCallback, and context splitting where warranted",
+              "description": "Measure render counts before and after memoization fixes.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Revise all five Week 2 tasks and memoization trade-offs",
+              "description": "Document when memoization helps vs adds unnecessary complexity.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Catch up or rest (Week 2)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            {
+              "title": "Review Context, reducers, routing, and accessibility notes",
+              "description": "Revisit any tricky patterns from Days 8–13.",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Finish pending Week 2 cleanups or edge-case tests",
+              "description": "Ensure all Week 2 components are committed cleanly.",
+              "taskType": "practice",
+              "estimatedMinutes": 15
+            },
+            {
+              "title": "Rest and prepare for backend Week 3",
+              "description": "Plan local Node/Express sandbox setup for Day 15.",
+              "taskType": "learn",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 3 — Node.js and Express",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Build a centralized error-handling middleware",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Design AppError class and Express 4-arg error middleware",
+              "description": "Distinguish operational errors from unexpected server exceptions.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Wrap async route handlers and map Mongoose/Zod error codes",
+              "description": "Ensure rejected promises flow cleanly to the global error handler.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify production vs development error payload safety",
+              "description": "Confirm stack traces are hidden in production responses.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "Create reusable request validation middleware",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build schema validation middleware for body, query, and params",
+              "description": "Create a reusable validator factory returning structured 400 field errors.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Strip unknown fields and coerce query types safely",
+              "description": "Prevent mass-assignment vulnerabilities via strict allowlists.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify invalid JSON, missing fields, and edge-case payloads",
+              "description": "Test malformed inputs against every validated route.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "Filtering, sorting, and pagination in a REST API",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Implement query-builder logic for REST list endpoints",
+              "description": "Support filter parameters, multi-field sort, page, and limit bounds.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Return standardized pagination metadata (total, page, pages)",
+              "description": "Enforce max page size limits and deterministic sort tie-breakers.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify empty pages, negative limits, and invalid sort keys",
+              "description": "Ensure invalid query params fail gracefully or sanitize cleanly.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Request logging, request IDs, and consistent response formats",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build request-ID generator and structured HTTP logger middleware",
+              "description": "Attach unique correlation IDs to req and response headers.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Standardize API success and error response envelopes",
+              "description": "Ensure every endpoint returns consistent JSON shapes and latency logs.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify sensitive headers/passwords are redacted from logs",
+              "description": "Audit log output for PII or credential leakage.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "Build an API rate limiter and test its behavior",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Configure sliding/fixed window rate limiting middleware",
+              "description": "Apply stricter limits on auth routes and standard limits on API routes.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Test 429 Too Many Requests responses and Retry-After headers",
+              "description": "Fire burst requests and verify window reset behavior.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review trust-proxy settings and IP-spoofing considerations",
+              "description": "Understand how reverse proxies affect client IP rate-limit keys.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Test success/failure paths & revise middleware",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Test all Express routes across success and failure paths",
+              "description": "Exercise 200, 201, 400, 404, 429, and 500 responses systematically.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Refactor middleware ordering and async error boundaries",
+              "description": "Verify 404 handler sits after routes and before error middleware.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Revise Express request lifecycle and REST status conventions",
+              "description": "Document middleware patterns for reuse in Week 6.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Catch up or rest (Week 3)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            {
+              "title": "Review Express routing, env config, and async error handling",
+              "description": "Revisit Week 3 codebase and clean up environment templates.",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify all Week 3 endpoints return clean JSON errors",
+              "description": "Smoke-test endpoints via curl or Postman.",
+              "taskType": "practice",
+              "estimatedMinutes": 15
+            },
+            {
+              "title": "Rest and prepare MongoDB/Mongoose environment for Week 4",
+              "description": "Ensure local or Atlas MongoDB connection is ready.",
+              "taskType": "learn",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 — MongoDB and Mongoose",
+      "days": [
+        {
+          "dayNumber": 22,
+          "title": "Schema with references and validation for a reading tracker",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Design Book, ReadingLog, and User Mongoose schemas",
+              "description": "Model ObjectId references, enums, min/max validators, and timestamps.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Seed sample reading tracker documents and populate relations",
+              "description": "Test nested validation rules and reference integrity.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Justify embedding vs referencing choices in the reading tracker",
+              "description": "Document growth bounds and query access patterns.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Filtering, sorting, projection, and pagination queries",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Write Mongoose query helpers for status, rating, and date filters",
+              "description": "Combine dynamic filter objects with explicit field projections.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Implement lean() reads and cursor/offset pagination",
+              "description": "Compare plain JS object reads with full Mongoose documents.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify query behavior on missing optional fields and ties",
+              "description": "Ensure stable sorting by adding _id as secondary sort key.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Aggregation for monthly reading statistics",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build a MongoDB aggregation pipeline for monthly reading stats",
+              "description": "Use $match, $group, $dateToString, $sum, and $sort stages.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Add $facet for simultaneous total books, pages read, and top genres",
+              "description": "Compute multi-metric dashboard stats in a single DB round-trip.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify empty months and timezone boundary accuracy",
+              "description": "Test aggregation with IST/UTC date inputs.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Add indexes and compare query execution with explain()",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Create compound and single-field indexes on reading collections",
+              "description": "Apply ESR (Equality, Sort, Range) ordering to compound index keys.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Run explain('executionStats') before and after indexing",
+              "description": "Compare COLLSCAN vs IXSCAN, totalDocsExamined, and executionTimeMillis.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review covered queries and index write overhead",
+              "description": "Document why over-indexing slows down inserts and updates.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Transactional multi-document consistency workflow",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Implement a multi-document update using Mongoose ClientSession",
+              "description": "Update ReadingLog and User stats atomically inside withTransaction.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Simulate mid-transaction failure and verify automatic rollback",
+              "description": "Confirm partial writes never leak when the second write throws.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review replica-set transaction requirements and optimistic alternatives",
+              "description": "Compare transactions with atomic $inc / version-key patterns.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "Test schema constraints, duplicate data, and failure cases",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Write test scripts targeting unique indexes and schema validators",
+              "description": "Trigger E11000 duplicate key errors and CastError/ValidationError cases.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Map MongoDB driver errors cleanly into API 400/409 responses",
+              "description": "Verify error middleware handles Mongoose failures cleanly.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Revise Week 4 Mongoose concepts and index strategies",
+              "description": "Summarize schema validation, aggregation, and explain() takeaways.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Catch up or rest (Week 4)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            {
+              "title": "Review reading tracker schemas, indexes, and pipelines",
+              "description": "Verify clean schema definitions and sample seed scripts.",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Clean up unfinished Week 4 queries or explain() notes",
+              "description": "Ensure reproducible scripts in the revision repo.",
+              "taskType": "practice",
+              "estimatedMinutes": 15
+            },
+            {
+              "title": "Rest and prepare security tooling for Week 5",
+              "description": "Review bcrypt and cookie/JWT concepts before Day 29.",
+              "taskType": "learn",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 5 — Authentication and security",
+      "days": [
+        {
+          "dayNumber": 29,
+          "title": "Implement registration with password hashing",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build /register endpoint with bcrypt/argon2 password hashing",
+              "description": "Hash passwords with appropriate salt rounds and reject duplicate emails.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Exclude passwordHash from all API responses and projections",
+              "description": "Use select: false or explicit DTO serialization on User outputs.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify password complexity checks and timing-safe habits",
+              "description": "Ensure secrets never appear in logs or committed .env files.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "Login and logout flows with secure session or token handling",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Implement /login and /logout endpoints with HTTP-only cookies or JWT",
+              "description": "Sign tokens securely with expiration and set HttpOnly, SameSite cookie flags.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Build auth verification middleware for protected endpoints",
+              "description": "Decode and verify credentials, attaching minimal req.user context.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review token expiration, rotation, and logout invalidation",
+              "description": "Verify cookies clear properly and expired tokens return 401.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 31,
+          "title": "Add role-based authorization middleware",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Create requireRole(...roles) authorization middleware",
+              "description": "Enforce admin/member role permissions at the route layer.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Protect privileged routes and test 403 Forbidden responses",
+              "description": "Verify standard users cannot access admin-only endpoints.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review authentication (401) vs authorization (403) semantics",
+              "description": "Confirm role claims cannot be spoofed via request bodies.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "Ownership checks so users access only their own records",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Enforce userId ownership filters in service/repository queries",
+              "description": "Scope GET, PATCH, and DELETE queries by req.user.id.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Test cross-user IDOR attempts across endpoints",
+              "description": "Confirm User A cannot read or modify User B's resources.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review 404 vs 403 strategies for IDOR mitigation",
+              "description": "Ensure consistent non-leaking responses on unauthorized IDs.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "Request validation, rate limiting, and safe error messages",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Harden auth endpoints with validation, Helmet, CORS, and rate limits",
+              "description": "Restrict login/register bursts and enforce explicit CORS origins.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Unify generic login failure messages ('Invalid credentials')",
+              "description": "Prevent account enumeration via distinct email vs password errors.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Audit NoSQL operator injection and payload size limits",
+              "description": "Ensure user input cannot inject $ne/$gt query operators.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "Test unauthorized access, expired credentials & security failures",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Run negative security test suite against auth and protected routes",
+              "description": "Test missing tokens, tampered signatures, expired tokens, and wrong roles.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Audit repository for accidental secret commits or unsafe defaults",
+              "description": "Verify .env is gitignored and JWT secrets come strictly from env.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Summarize OWASP Top 10 protections applied in Week 5",
+              "description": "Document security checklist for the Week 6 mini-project.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "Catch up or rest (Week 5)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            {
+              "title": "Review bcrypt, cookies, CORS, and authorization code",
+              "description": "Double-check middleware composition before integration week.",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Finish any pending security test cases",
+              "description": "Ensure clean test pass across auth boundaries.",
+              "taskType": "practice",
+              "estimatedMinutes": 15
+            },
+            {
+              "title": "Rest and plan Personal Knowledge Capture App scope",
+              "description": "Sketch data model and UI routes for Week 6.",
+              "taskType": "learn",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 6 — Full-stack integration (Personal Knowledge Capture App)",
+      "days": [
+        {
+          "dayNumber": 36,
+          "title": "Define data models and API contracts",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Design Snippet/Bookmark, Tag, and User Mongoose models",
+              "description": "Include title, type, content/URL, tags, userId, and timestamps.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Document REST API endpoints, validation schemas, and error shapes",
+              "description": "Define contracts for auth, CRUD, tag filtering, and search.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify index strategy for user + tag + text search queries",
+              "description": "Ensure clean compound and text index definitions.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 37,
+          "title": "Implement backend CRUD and search",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build Express routes, controllers, and services for knowledge items",
+              "description": "Implement create, read, update, delete, and tag-listing endpoints.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Add search, tag filtering, and pagination queries",
+              "description": "Support combined text query + tag filter + paginated JSON response.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify validation, centralized error handling, and HTTP status codes",
+              "description": "Test all endpoints via Postman/REST client.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 38,
+          "title": "Build React list, detail view, and create/edit forms",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Build knowledge list, detail drawer/page, and create/edit forms",
+              "description": "Compose reusable form and card components connected to backend APIs.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Integrate loading indicators, empty states, and API error alerts",
+              "description": "Reuse custom fetch hook and validated form patterns from Week 1.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify create, edit, and delete UI synchronization",
+              "description": "Confirm list updates cleanly without manual page reloads.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 39,
+          "title": "Add debounced search, tag filters, and pagination",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Wire debounced search input and clickable tag filter chips",
+              "description": "Sync active search query, selected tags, and page in URL params.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Connect frontend pagination controls to backend pagination API",
+              "description": "Display total counts and handle page transitions smoothly.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify zero-result search state and URL reload persistence",
+              "description": "Ensure refreshing a filtered URL preserves exact results.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 40,
+          "title": "Add authentication and user-specific data",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Connect React login/register pages and protected routes to backend auth",
+              "description": "Attach credentials/cookies automatically and handle 401 redirects.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Scope all knowledge items strictly to the authenticated user",
+              "description": "Enforce ownership checks on backend CRUD and search queries.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify multi-user isolation and logout cleanup",
+              "description": "Test two distinct user accounts to ensure zero data crossover.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 41,
+          "title": "Test complete user flows and error states",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Walk through end-to-end user flows from signup to capture & search",
+              "description": "Test registration, login, create snippet, filter by tag, edit, and delete.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Simulate network failures, validation errors, and expired sessions",
+              "description": "Confirm clean user-facing error messages and recovery paths.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Polish UI responsiveness and deliverable completeness",
+              "description": "Verify the mini-project is clean, focused, and demoable.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 42,
+          "title": "Catch up or rest (Week 6)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            {
+              "title": "Review full-stack integration code and Git commit history",
+              "description": "Tidy up component structure and API error mapping.",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Fix any minor UX or API edge cases found during testing",
+              "description": "Tag mini-project v1.0 milestone in Git.",
+              "taskType": "practice",
+              "estimatedMinutes": 15
+            },
+            {
+              "title": "Rest and prepare testing frameworks for Week 7",
+              "description": "Review Vitest/RTL and Supertest setup.",
+              "taskType": "learn",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 7 — Testing and performance",
+      "days": [
+        {
+          "dayNumber": 43,
+          "title": "Write React component tests with React Testing Library",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Configure Vitest/Jest + React Testing Library for frontend",
+              "description": "Set up test runner, DOM environment, and user-event helpers.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Write tests for forms, debounced search, and empty/error states",
+              "description": "Mock API calls and assert accessible roles and user interactions.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review testing best practices (behavior over implementation details)",
+              "description": "Verify tests remain resilient to internal refactoring.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 44,
+          "title": "Test Express routes and middleware with an API testing tool",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Set up Supertest integration tests for Express app",
+              "description": "Export app separately from server.listen() for clean test execution.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Test validation, rate limiting, auth guards, and error middleware",
+              "description": "Assert status codes, headers, and consistent JSON error payloads.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify test isolation and clean teardown",
+              "description": "Ensure test runs never leave dangling open handles.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 45,
+          "title": "Add integration tests for MongoDB operations",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Configure isolated test MongoDB (or mongodb-memory-server)",
+              "description": "Clear collections cleanly between test cases.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Test Mongoose CRUD, unique constraints, ownership, and search queries",
+              "description": "Verify real database indexing and validation behavior end-to-end.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review unit vs integration test boundaries",
+              "description": "Document fast test execution strategies.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 46,
+          "title": "Identify and fix unnecessary React re-renders",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Profile the Personal Knowledge Capture App with React Profiler",
+              "description": "Inspect commit flamegraphs while typing in search or toggling tags.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Optimize heavy list items and stabilize props/context values",
+              "description": "Prevent list items from re-rendering unnecessarily on unrelated UI changes.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify measurable render-time improvements",
+              "description": "Compare profiler timings before and after optimization.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 47,
+          "title": "Add backend pagination, query limits, and suitable indexes",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Audit all MongoDB queries for missing indexes or unbounded finds",
+              "description": "Enforce hard page-size caps and lean projections.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Verify index usage with explain() on real filter+sort queries",
+              "description": "Confirm IXSCAN plans across userId, tags, and createdAt.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Document query performance and payload-size reductions",
+              "description": "Check response sizes with compression/projection enabled.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 48,
+          "title": "Add a simple CI workflow to run tests on pushes and PRs",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Create .github/workflows/ci.yml for client and server",
+              "description": "Configure Node setup, dependency caching, lint, test, and build jobs.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Push a test branch/PR and verify automated CI execution",
+              "description": "Confirm failing tests block green status and passing tests succeed.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review CI environment variables and secret hygiene",
+              "description": "Keep test secrets scoped to CI without exposing prod keys.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 49,
+          "title": "Catch up or rest (Week 7)",
+          "estimatedMinutes": 45,
+          "tasks": [
+            {
+              "title": "Review test coverage and CI pipeline logs",
+              "description": "Check for any flaky tests or warnings.",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Resolve any remaining lint or test warnings",
+              "description": "Ensure green CI status across main.",
+              "taskType": "practice",
+              "estimatedMinutes": 15
+            },
+            {
+              "title": "Rest and prepare Docker environment for Week 8",
+              "description": "Verify Docker Desktop / Engine is ready for Day 50.",
+              "taskType": "learn",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 8 — Docker, deployment, and consolidation",
+      "days": [
+        {
+          "dayNumber": 50,
+          "title": "Write a Dockerfile for the Express backend",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Create production Dockerfile and .dockerignore for Express backend",
+              "description": "Use slim Node base image, production dependencies, and non-root user.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Build image and run container with env vars and port mapping",
+              "description": "Verify health endpoint responds from inside the container.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Inspect image size and layer caching efficiency",
+              "description": "Optimize COPY order so package.json installs cache cleanly.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 51,
+          "title": "Dockerize the React frontend",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Write multi-stage Dockerfile for React build + Nginx static serving",
+              "description": "Compile Vite bundle in stage 1 and serve via Nginx with SPA fallback.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Configure build-time API URL and verify client-side routing",
+              "description": "Test refreshing nested React Router URLs inside the Nginx container.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify static asset gzip and cache headers",
+              "description": "Confirm minimal final image size without node_modules.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 52,
+          "title": "Configure Docker Compose for app and local database",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Create compose.yaml wiring frontend, backend, and local MongoDB",
+              "description": "Configure bridge network, named DB volume, and service DNS.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Test full stack via docker compose up --build",
+              "description": "Verify data persists across container restarts.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Review Compose logs and inter-container networking",
+              "description": "Confirm frontend talks to backend and backend reaches MongoDB cleanly.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 53,
+          "title": "Add environment configuration and health checks",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Add /health readiness check and Compose healthcheck directives",
+              "description": "Use depends_on with service_healthy for deterministic startup.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Create clean .env.example templates for client, server, and Compose",
+              "description": "Validate required env variables on server boot (fail fast).",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify graceful shutdown on container stop (SIGTERM)",
+              "description": "Confirm DB connections close cleanly when stopping Compose.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 54,
+          "title": "Deploy the mini-project using managed hosting & DB",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Configure managed database and production env secrets",
+              "description": "Set CORS origin, secure cookie flags, and production URLs.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Deploy backend and frontend and smoke-test live endpoints",
+              "description": "Verify auth, search, and CRUD in the deployed environment.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Verify TLS/HTTPS and error logging in production",
+              "description": "Confirm zero mixed-content or CORS errors.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 55,
+          "title": "Update README, architecture diagram, setup & screenshots",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Draw architecture diagram and write comprehensive README",
+              "description": "Document tech stack, API endpoints, env vars, and Docker setup.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Capture clean UI screenshots and verify fresh-clone setup steps",
+              "description": "Follow your own README from scratch to ensure nothing is missing.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Organize reusable revision repository structure",
+              "description": "Ensure Week 1–8 code and notes are cleanly indexed.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 56,
+          "title": "Final revision: implement one improvement without a tutorial",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Identify your weakest MERN concept from Weeks 1–8",
+              "description": "Pick one concrete gap (e.g. optimistic rollback, aggregation, or Docker caching).",
+              "taskType": "study",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Implement one independent feature/improvement without a tutorial",
+              "description": "Design, code, and test the improvement from official docs alone.",
+              "taskType": "code",
+              "estimatedMinutes": 40
+            },
+            {
+              "title": "Verify final mini-project deliverable and tag release",
+              "description": "Run tests, check CI green, and archive your completed revision milestone.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

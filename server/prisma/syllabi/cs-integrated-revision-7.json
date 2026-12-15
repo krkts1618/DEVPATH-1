@@ -1,0 +1,190 @@
+{
+  "title": "CS Fundamentals — Integrated Revision & Mock",
+  "categoryName": "Computer Science Fundamentals",
+  "description": "Week 16 (7 Days): Integrated OS, DBMS, and Computer Networks revision, mock interview simulations, and final weak-topic audit.",
+  "durationDays": 7,
+  "dailyTargetMinutes": 60,
+  "status": "paused",
+  "modules": [
+    {
+      "title": "Week 16 — Integrated revision and assessment",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "OS revision",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Review CPU scheduling, synchronization & deadlock invariants",
+              "description": "Walk through FCFS, SJF, RR, mutex/semaphore guarantees, and Banker's safety check.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Solve mixed paging, LRU & deadlock trace problems",
+              "description": "Work through address translation and page-fault reference string calculations without notes.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify weak spots and summarize OS cheat sheet",
+              "description": "Record high-frequency OS interview pitfalls and edge cases in your notes.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "DBMS revision",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Review SQL joins, window functions & B+ Tree indexing",
+              "description": "Revisit correlated subqueries, CTEs, covering indexes, and EXPLAIN plan interpretation.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Practice normalization (1NF–BCNF) & serializability graphs",
+              "description": "Decompose sample relations losslessly and verify conflict serializability on schedules.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify ACID isolation anomalies & lock trade-offs",
+              "description": "Compare dirty reads, non-repeatable reads, phantom reads, and 2PL deadlock handling.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "CN revision",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Review OSI/TCP-IP layers, DNS resolution & TLS handshake",
+              "description": "Trace packet encapsulation and the full lifecycle of an HTTPS request.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Solve CIDR/VLSM subnetting & TCP congestion problems",
+              "description": "Calculate subnet masks, broadcast ranges, sequence numbers, and sliding window flows.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify HTTP caching, cookies & diagnostic CLI workflows",
+              "description": "Review ping, traceroute, dig/nslookup, and ss/netstat troubleshooting checks.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "OS interview simulation",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Articulate process vs thread, virtual memory & context switching",
+              "description": "Explain core OS internals aloud with clear diagrams and real Linux/JVM examples.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Solve two timed OS scheduling & synchronization problems aloud",
+              "description": "Walk step-by-step through producer-consumer locking and Round Robin metrics.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Audit explanation clarity & fill conceptual gaps",
+              "description": "Note any hesitant answers and add spaced-repetition cards for follow-up.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "DBMS interview simulation",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Explain schema design, BCNF & index selection trade-offs",
+              "description": "Justify primary/foreign keys, composite index ordering, and read/write overhead.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write live SQL queries & normalize a flawed schema",
+              "description": "Solve aggregation, ranking window functions, and 3NF decomposition under time limits.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify query edge cases & transaction rollback behavior",
+              "description": "Check NULL handling in joins/subqueries and confirm isolation guarantees.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "CN interview simulation",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Walk through 'What happens when you type a URL' end-to-end",
+              "description": "Cover DNS, ARP, TCP 3-way handshake, TLS 1.3, HTTP request/response, and teardown.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Diagnose a simulated latency/DNS/port-binding failure",
+              "description": "Use structured layer-by-layer isolation steps to pinpoint the failing hop.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify security defenses & protocol comparisons",
+              "description": "Review TCP vs UDP, L4 vs L7 load balancing, and firewall/VPN trade-offs.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Final assessment",
+          "estimatedMinutes": 75,
+          "tasks": [
+            {
+              "title": "Complete timed mixed OS + DBMS + CN mock test",
+              "description": "Simulate placement test conditions across MCQs, SQL, and subnetting.",
+              "taskType": "code",
+              "estimatedMinutes": 35
+            },
+            {
+              "title": "Review practical notebooks, simulators & SQL packs",
+              "description": "Verify all simulators and documentation from Weeks 1–15 run cleanly.",
+              "taskType": "practice",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Finalize weak-topic checklist & next-step revision cards",
+              "description": "Tag any missed topics in Spaced Repetition for ongoing 1d/3d/7d review.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

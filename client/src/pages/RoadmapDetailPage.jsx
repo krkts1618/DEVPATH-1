@@ -1,0 +1,547 @@
+import { useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronRight,
+  FileText,
+  FolderPlus,
+  Plus,
+} from 'lucide-react';
+import {
+  AnimatedCheckbox,
+  AnimatedProgressBar,
+  TactileCard,
+} from '../components/MotionPrimitives.jsx';
+import TaskCheckupRow from '../components/TaskCheckupRow.jsx';
+import api, { extractErrorMessage, toastBus } from '../lib/api.js';
+import useSWRQuery from '../lib/useSWRQuery.js';
+
+export default function RoadmapDetailPage() {
+  const { id } = useParams();
+  const [collapsedModules, setCollapsedModules] = useState({});
+
+  // Quick-Add Module state
+  const [newModuleTitle, setNewModuleTitle] = useState('');
+  const [addingModule, setAddingModule] = useState(false);
+
+  // Quick-Add Day state (per module)
+  const [dayTitleByModule, setDayTitleByModule] = useState({});
+  const [dayMinutesByModule, setDayMinutesByModule] = useState({});
+  const dayInputRefs = useRef({});
+
+  // Quick-Add Task state (per day)
+  const [taskTitleByDay, setTaskTitleByDay] = useState({});
+  const [taskDescByDay, setTaskDescByDay] = useState({});
+  const [taskTypeByDay, setTaskTypeByDay] = useState({});
+  const [taskMinutesByDay, setTaskMinutesByDay] = useState({});
+  const taskInputRefs = useRef({});
+
+  const { data: roadmap, isLoading, mutate, refetch } = useSWRQuery(
+    `/roadmaps/${id}`,
+    async () => (await api.get(`/roadmaps/${id}`)).data.data
+  );
+
+  const toggleModuleCollapse = (moduleId) => {
+    setCollapsedModules((prev) => ({
+      ...prev,
+      [moduleId]: !prev[moduleId],
+    }));
+  };
+
+  const handleToggleTask = async (dayId, task) => {
+    const nextCompleted = !task.isCompleted;
+    const prev = roadmap;
+
+    mutate((curr) => {
+      if (!curr) return curr;
+      let totalDays = 0;
+      let completedDays = 0;
+      const nextModules = curr.modules.map((mod) => ({
+        ...mod,
+        days: mod.days.map((d) => {
+          totalDays += 1;
+          if (d.id !== dayId) {
+            if (d.isCompleted) completedDays += 1;
+            return d;
+          }
+          const nextTasks = d.tasks.map((t) =>
+            t.id === task.id ? { ...t, isCompleted: nextCompleted } : t
+          );
+          const allDone = nextTasks.length > 0 && nextTasks.every((t) => t.isCompleted);
+          if (allDone) completedDays += 1;
+          return { ...d, isCompleted: allDone, tasks: nextTasks };
+        }),
+      }));
+
+      return {
+        ...curr,
+        modules: nextModules,
+        totalDays,
+        completedDays,
+        progressPercent:
+          totalDays > 0 ? Number(((completedDays / totalDays) * 100).toFixed(1)) : 0,
+      };
+    });
+
+    try {
+      await api.patch(`/roadmaps/tasks/${task.id}/toggle`, {
+        isCompleted: nextCompleted,
+      });
+      refetch();
+    } catch (err) {
+      mutate(prev);
+      toastBus.emit({
+        type: 'error',
+        title: 'Task Update Failed',
+        message: extractErrorMessage(err),
+      });
+    }
+  };
+
+  const handleToggleDay = async (day) => {
+    const nextCompleted = !day.isCompleted;
+    const prev = roadmap;
+
+    mutate((curr) => {
+      if (!curr) return curr;
+      let totalDays = 0;
+      let completedDays = 0;
+      const nextModules = curr.modules.map((mod) => ({
+        ...mod,
+        days: mod.days.map((d) => {
+          totalDays += 1;
+          const updated =
+            d.id === day.id
+              ? {
+                  ...d,
+                  isCompleted: nextCompleted,
+                  tasks: d.tasks.map((t) => ({ ...t, isCompleted: nextCompleted })),
+                }
+              : d;
+          if (updated.isCompleted) completedDays += 1;
+          return updated;
+        }),
+      }));
+
+      return {
+        ...curr,
+        modules: nextModules,
+        totalDays,
+        completedDays,
+        progressPercent:
+          totalDays > 0 ? Number(((completedDays / totalDays) * 100).toFixed(1)) : 0,
+      };
+    });
+
+    try {
+      await api.patch(`/roadmaps/days/${day.id}/toggle`, {
+        isCompleted: nextCompleted,
+      });
+      refetch();
+    } catch (err) {
+      mutate(prev);
+      toastBus.emit({
+        type: 'error',
+        title: 'Day Toggle Failed',
+        message: extractErrorMessage(err),
+      });
+    }
+  };
+
+  const handleQuickAddModule = async (e) => {
+    e.preventDefault();
+    const trimmed = newModuleTitle.trim();
+    if (!trimmed) return;
+    setAddingModule(true);
+    try {
+      await api.post(`/roadmaps/${id}/modules`, { title: trimmed });
+      setNewModuleTitle('');
+      refetch();
+      toastBus.emit({
+        type: 'success',
+        title: 'Module Added',
+        message: `"${trimmed}" added to roadmap.`,
+      });
+    } catch (err) {
+      toastBus.emit({
+        type: 'error',
+        title: 'Failed to Add Module',
+        message: extractErrorMessage(err),
+      });
+    } finally {
+      setAddingModule(false);
+    }
+  };
+
+  const handleQuickAddDay = async (e, moduleId) => {
+    e.preventDefault();
+    const title = (dayTitleByModule[moduleId] || '').trim();
+    if (!title) return;
+    const est = Number(dayMinutesByModule[moduleId]) || roadmap?.dailyTargetMinutes || 45;
+
+    try {
+      await api.post(`/roadmaps/${id}/days`, {
+        moduleId,
+        title,
+        estimatedMinutes: est,
+      });
+      setDayTitleByModule((prev) => ({ ...prev, [moduleId]: '' }));
+      refetch();
+      setTimeout(() => dayInputRefs.current[moduleId]?.focus(), 10);
+    } catch (err) {
+      toastBus.emit({
+        type: 'error',
+        title: 'Failed to Add Day',
+        message: extractErrorMessage(err),
+      });
+    }
+  };
+
+  const handleQuickAddTask = async (e, dayId) => {
+    e.preventDefault();
+    const title = (taskTitleByDay[dayId] || '').trim();
+    if (!title) return;
+    const description = (taskDescByDay[dayId] || '').trim() || null;
+    const taskType = taskTypeByDay[dayId] || 'code';
+    const estimatedMinutes = Number(taskMinutesByDay[dayId]) || 25;
+
+    try {
+      await api.post(`/roadmaps/days/${dayId}/tasks`, {
+        title,
+        description,
+        taskType,
+        estimatedMinutes,
+      });
+      setTaskTitleByDay((prev) => ({ ...prev, [dayId]: '' }));
+      setTaskDescByDay((prev) => ({ ...prev, [dayId]: '' }));
+      refetch();
+      // Keep focus in the input so multiple tasks can be entered rapidly with Enter
+      setTimeout(() => taskInputRefs.current[dayId]?.focus(), 10);
+    } catch (err) {
+      toastBus.emit({
+        type: 'error',
+        title: 'Failed to Add Task',
+        message: extractErrorMessage(err),
+      });
+    }
+  };
+
+  if (isLoading && !roadmap) {
+    return <div className="h-96 rounded-2xl dp-card animate-pulse" />;
+  }
+
+  if (!roadmap) {
+    return (
+      <TactileCard hoverLift={false} className="p-10 text-center">
+        <p className="text-sm font-semibold text-[var(--dp-text)]">
+          Roadmap not found
+        </p>
+        <Link
+          to="/roadmaps"
+          className="inline-flex items-center gap-1.5 mt-4 text-xs text-[#52A683] hover:underline"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to Roadmaps
+        </Link>
+      </TactileCard>
+    );
+  }
+
+  const nextAutoDayNumber =
+    (roadmap.modules || []).reduce(
+      (max, m) => Math.max(max, ...m.days.map((d) => d.dayNumber)),
+      0
+    ) + 1;
+
+  return (
+    <div className="space-y-6">
+      <TactileCard hoverLift={false} className="p-6 space-y-4">
+        <Link
+          to="/roadmaps"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--dp-text-secondary)] hover:text-[#52A683]"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" /> All Roadmaps
+        </Link>
+
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="text-xs px-2.5 py-0.5 rounded-full dp-card-alt text-[#52A683]">
+                {roadmap.category?.name}
+              </span>
+              <span className="text-xs font-mono text-[var(--dp-text-secondary)]">
+                {roadmap.durationDays} days • {roadmap.dailyTargetMinutes}m/day
+              </span>
+            </div>
+            <h1 className="text-2xl font-bold text-[var(--dp-text)]">
+              {roadmap.title}
+            </h1>
+            {roadmap.description && (
+              <p className="text-sm text-[var(--dp-text-secondary)]">
+                {roadmap.description}
+              </p>
+            )}
+          </div>
+
+          <div className="dp-card-alt rounded-2xl px-5 py-3 text-right shrink-0 space-y-1.5 min-w-[160px]">
+            <p className="text-2xl font-bold font-mono text-[#52A683]">
+              {roadmap.progressPercent}%
+            </p>
+            <AnimatedProgressBar percent={roadmap.progressPercent || 0} />
+            <p className="text-xs text-[var(--dp-text-secondary)]">
+              {roadmap.completedDays} / {roadmap.totalDays} days done
+            </p>
+          </div>
+        </div>
+      </TactileCard>
+
+      {/* Inline Quick-Add Module Bar */}
+      <form
+        onSubmit={handleQuickAddModule}
+        className="dp-card rounded-2xl p-3.5 flex flex-wrap sm:flex-nowrap items-center gap-2.5"
+      >
+        <FolderPlus className="w-4 h-4 text-[#52A683] ml-1.5 shrink-0" />
+        <input
+          type="text"
+          value={newModuleTitle}
+          onChange={(e) => setNewModuleTitle(e.target.value)}
+          placeholder="Quick-Add Module (e.g. Module 2: Spring Security & JWT) — press Enter..."
+          className="flex-1 min-w-[200px] bg-transparent text-sm text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)] focus:outline-none"
+        />
+        <button
+          type="submit"
+          disabled={addingModule || !newModuleTitle.trim()}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3B8266] hover:bg-[#52A683] text-white text-xs font-semibold transition-colors disabled:opacity-45 cursor-pointer shrink-0"
+        >
+          <Plus className="w-3.5 h-3.5" /> Add Module
+        </button>
+      </form>
+
+      {/* Collapsible Modules */}
+      <div className="space-y-4">
+        {(roadmap.modules || []).map((mod) => {
+          const isCollapsed = Boolean(collapsedModules[mod.id]);
+          const modCompleted = mod.days.filter((d) => d.isCompleted).length;
+
+          return (
+            <TactileCard
+              key={mod.id}
+              hoverLift={false}
+              className="overflow-hidden"
+            >
+              <div className="px-5 py-4 flex items-center justify-between gap-3 bg-[var(--dp-card-alt)]/40 border-b border-[var(--dp-border)]">
+                <button
+                  type="button"
+                  onClick={() => toggleModuleCollapse(mod.id)}
+                  className="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer"
+                >
+                  {isCollapsed ? (
+                    <ChevronRight className="w-4 h-4 text-[#52A683] shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-[#52A683] shrink-0" />
+                  )}
+                  <span className="text-sm font-bold text-[var(--dp-text)] truncate">
+                    {mod.title}
+                  </span>
+                </button>
+
+                <span className="text-xs font-mono text-[var(--dp-text-secondary)] shrink-0">
+                  {modCompleted}/{mod.days.length} days
+                </span>
+              </div>
+
+              {!isCollapsed && (
+                <div>
+                  <div className="divide-y divide-[var(--dp-border)]">
+                    {mod.days.map((day) => (
+                      <div key={day.id} className="p-4 sm:p-5 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div
+                            onClick={() => handleToggleDay(day)}
+                            className="flex items-center gap-2.5 text-left cursor-pointer"
+                          >
+                            <AnimatedCheckbox
+                              checked={day.isCompleted}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleToggleDay(day);
+                              }}
+                            />
+                            <span className="text-xs font-mono px-2 py-0.5 rounded dp-card-alt text-[#52A683]">
+                              Day {day.dayNumber}
+                            </span>
+                            <span
+                              className={`text-sm font-semibold ${
+                                day.isCompleted
+                                  ? 'line-through text-[var(--dp-text-secondary)]'
+                                  : 'text-[var(--dp-text)]'
+                              }`}
+                            >
+                              {day.title}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md dp-card-alt text-[var(--dp-text-secondary)]">
+                              {day.tasks.filter((t) => t.isCompleted).length}/{day.tasks.length} checkups
+                            </span>
+                            <Link
+                              to={`/notes?roadmapId=${roadmap.id}&dayId=${day.id}&new=1&title=${encodeURIComponent(day.title)}`}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg dp-card-alt text-xs text-[var(--dp-text-secondary)] hover:text-[#52A683]"
+                            >
+                              <FileText className="w-3.5 h-3.5" /> Notes
+                            </Link>
+                          </div>
+                        </div>
+
+                        <div className="pl-7 space-y-2">
+                          <AnimatePresence initial={false}>
+                            {day.tasks.map((task) => (
+                              <TaskCheckupRow
+                                key={task.id}
+                                task={task}
+                                showScheduledDate
+                                onToggle={(clickedTask) =>
+                                  handleToggleTask(day.id, clickedTask)
+                                }
+                              />
+                            ))}
+                          </AnimatePresence>
+
+                          {/* Inline Quick-Add Task Bar (Enter keeps focus for rapid entry) */}
+                          <form
+                            onSubmit={(e) => handleQuickAddTask(e, day.id)}
+                            className="dp-card rounded-xl p-2.5 space-y-2"
+                          >
+                            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                              <input
+                                ref={(el) => {
+                                  taskInputRefs.current[day.id] = el;
+                                }}
+                                type="text"
+                                value={taskTitleByDay[day.id] || ''}
+                                onChange={(e) =>
+                                  setTaskTitleByDay((prev) => ({
+                                    ...prev,
+                                    [day.id]: e.target.value,
+                                  }))
+                                }
+                                placeholder="+ Quick-add checkup title (press Enter to add next)..."
+                                className="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)] focus:outline-none focus:border-[#3B8266]"
+                              />
+                              <select
+                                value={taskTypeByDay[day.id] || 'code'}
+                                onChange={(e) =>
+                                  setTaskTypeByDay((prev) => ({
+                                    ...prev,
+                                    [day.id]: e.target.value,
+                                  }))
+                                }
+                                className="px-2.5 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text)]"
+                              >
+                                <option value="code">code</option>
+                                <option value="practice">practice</option>
+                                <option value="learn">learn</option>
+                                <option value="study">study</option>
+                                <option value="project">project</option>
+                                <option value="vocab">vocab</option>
+                              </select>
+                              <input
+                                type="number"
+                                min={5}
+                                max={240}
+                                value={taskMinutesByDay[day.id] ?? 25}
+                                onChange={(e) =>
+                                  setTaskMinutesByDay((prev) => ({
+                                    ...prev,
+                                    [day.id]: e.target.value,
+                                  }))
+                                }
+                                className="w-16 px-2 py-1.5 rounded-lg dp-card-alt text-xs font-mono text-[var(--dp-text)]"
+                                title="Estimated minutes"
+                              />
+                              <button
+                                type="submit"
+                                disabled={!(taskTitleByDay[day.id] || '').trim()}
+                                className="px-3 py-1.5 rounded-lg bg-[#3B8266] hover:bg-[#52A683] text-white text-xs font-semibold disabled:opacity-40 cursor-pointer"
+                              >
+                                Add
+                              </button>
+                            </div>
+                            <input
+                              type="text"
+                              value={taskDescByDay[day.id] || ''}
+                              onChange={(e) =>
+                                setTaskDescByDay((prev) => ({
+                                  ...prev,
+                                  [day.id]: e.target.value,
+                                }))
+                              }
+                              placeholder="Optional checkup context / acceptance criteria..."
+                              className="w-full px-3 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text-secondary)] placeholder:text-[var(--dp-text-secondary)]/70 focus:outline-none focus:border-[#3B8266]"
+                            />
+                          </form>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Inline Quick-Add Day Bar inside each module */}
+                  <form
+                    onSubmit={(e) => handleQuickAddDay(e, mod.id)}
+                    className="p-3.5 bg-[var(--dp-card-alt)]/25 border-t border-[var(--dp-border)] flex flex-wrap sm:flex-nowrap items-center gap-2"
+                  >
+                    <span className="text-[11px] font-mono px-2 py-1 rounded dp-card text-[#52A683] shrink-0">
+                      Day {nextAutoDayNumber}
+                    </span>
+                    <input
+                      ref={(el) => {
+                        dayInputRefs.current[mod.id] = el;
+                      }}
+                      type="text"
+                      value={dayTitleByModule[mod.id] || ''}
+                      onChange={(e) =>
+                        setDayTitleByModule((prev) => ({
+                          ...prev,
+                          [mod.id]: e.target.value,
+                        }))
+                      }
+                      placeholder="+ Quick-add Day title (auto-increments day number)..."
+                      className="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl dp-card text-xs text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)] focus:outline-none focus:border-[#3B8266]"
+                    />
+                    <input
+                      type="number"
+                      min={5}
+                      max={480}
+                      value={
+                        dayMinutesByModule[mod.id] ??
+                        roadmap.dailyTargetMinutes ??
+                        45
+                      }
+                      onChange={(e) =>
+                        setDayMinutesByModule((prev) => ({
+                          ...prev,
+                          [mod.id]: e.target.value,
+                        }))
+                      }
+                      className="w-20 px-2.5 py-1.5 rounded-xl dp-card text-xs font-mono text-[var(--dp-text)]"
+                      title="Estimated minutes"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!(dayTitleByModule[mod.id] || '').trim()}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#3B8266] hover:bg-[#52A683] text-white text-xs font-semibold disabled:opacity-40 cursor-pointer shrink-0"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Add Day
+                    </button>
+                  </form>
+                </div>
+              )}
+            </TactileCard>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

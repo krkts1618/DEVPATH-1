@@ -1,0 +1,32 @@
+{
+  "name": "devpath-v2-server",
+  "version": "2.0.0",
+  "description": "DevPath v2 personal engineering learning and productivity backend (IST)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:import-roadmaps": "node prisma/import-roadmaps.js",
+    "db:import-dsa": "node prisma/import-dsa.js",
+    "db:restart-day1": "node prisma/restart-day1.js",
+    "db:generate": "prisma generate"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}

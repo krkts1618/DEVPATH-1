@@ -1,0 +1,44 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="devpath-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19241E" />
+      <stop offset="100%" stop-color="#0E1210" />
+    </linearGradient>
+    <linearGradient id="devpath-slash" x1="25" y1="45" x2="39" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B8266" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep moss squircle badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#devpath-bg)" stroke="#2A3B32" stroke-width="1.5" />
+
+  <!-- Symmetrical code brackets -->
+  <path
+    d="M22.5 23.5L13.5 32.5L22.5 41.5"
+    stroke="#52A683"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M41.5 23.5L50.5 32.5L41.5 41.5"
+    stroke="#52A683"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Ascending engineering path slash -->
+  <path
+    d="M25.5 44.5L38.5 19.5"
+    stroke="url(#devpath-slash)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+
+  <!-- Glowing milestone node -->
+  <circle cx="38.5" cy="19.5" r="6" fill="#6EE7B7" fill-opacity="0.22" />
+  <circle cx="38.5" cy="19.5" r="3.2" fill="#6EE7B7" />
+  <circle cx="38.5" cy="19.5" r="1.2" fill="#ECEFE9" />
+</svg>

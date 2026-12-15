@@ -1,0 +1,1219 @@
+{
+  "title": "ADVANCED MERN STACK",
+  "categoryName": "Full Stack Development",
+  "description": "126-day 15-phase advanced MERN engineering track covering Database Engineering, Node.js Internals, Advanced React, System Design, Distributed Systems, Security, Testing, DevOps, Observability, AI Token Engineering, Capstone, and SDE Audit.",
+  "durationDays": 126,
+  "dailyTargetMinutes": 90,
+  "status": "active",
+  "modules": [
+    {
+      "title": "Phase 1: Database engineering — Days 1–14",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "Database fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: DBMS, RDBMS, NoSQL, SQL vs NoSQL, OLTP, OLAP, ACID basics, database use cases", "taskType": "study" },
+            { "title": "Compare MongoDB and PostgreSQL for a task management application. Write down which data model fits each use case and why.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "Database design",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Entities, attributes, relationships, cardinality, ER diagrams, primary keys, foreign keys", "taskType": "study" },
+            { "title": "Design an ER diagram for users, workspaces, boards, tasks, comments and memberships.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "MongoDB schema design",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Collections, documents, BSON, embedding, referencing, one-to-one, one-to-many, many-to-many", "taskType": "study" },
+            { "title": "Design MongoDB schemas for your task management application. Justify every embedding and referencing decision.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "Normalization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: 1NF, 2NF, 3NF, functional dependencies, update anomalies, denormalization", "taskType": "study" },
+            { "title": "Normalize a sample relational database to 3NF. Then compare it with a suitable MongoDB document design.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "MongoDB CRUD",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: find, findOne, insertOne, insertMany, updateOne, updateMany, deleteOne, deleteMany, projections, sorting", "taskType": "study" },
+            { "title": "Write 20 MongoDB queries for users, tasks and comments. Include filtering, sorting and bulk updates.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "MongoDB operators",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Comparison, logical, element, array, update and evaluation operators; $in, $and, $or, $set, $push, $pull", "taskType": "study" },
+            { "title": "Implement 15 practical queries using different operators. Test edge cases such as missing fields and empty arrays.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Aggregation pipelines",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: $match, $project, $group, $sort, $limit, $lookup, $unwind, $facet, $bucket", "taskType": "study" },
+            { "title": "Build a dashboard showing task counts, overdue tasks, member performance and weekly completion.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 8,
+          "title": "Indexing fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Indexes, B-tree concept, single-field indexes, selectivity, index creation, index overhead", "taskType": "study" },
+            { "title": "Create indexes for common task queries. Compare execution plans before and after indexing.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "Advanced indexing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Compound, unique, partial, sparse, TTL, text and multikey indexes; index prefix", "taskType": "study" },
+            { "title": "Create compound indexes for workspace, status and due-date queries. Test different field orders.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Query optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: explain(), COLLSCAN, IXSCAN, covered queries, projection optimization, slow queries", "taskType": "study" },
+            { "title": "Create a deliberately slow endpoint. Identify its bottleneck and optimize it using query plans.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Transactions",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: ACID, atomicity, consistency, isolation, durability, sessions, multi-document transactions", "taskType": "study" },
+            { "title": "Implement task assignment and activity-log creation in a transaction. Test rollback when one operation fails.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "Concurrency control",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Race conditions, atomic updates, optimistic concurrency, version fields, idempotency", "taskType": "study" },
+            { "title": "Simulate two users updating the same task. Prevent lost updates using conditional updates or version checks.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "Replication",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Replica sets, primary, secondary, elections, read preference, write concern, read concern", "taskType": "study" },
+            { "title": "Set up a local replica-set lab. Understand failover and test different read/write concerns.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "Sharding and partitioning",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Horizontal partitioning, shard keys, cardinality, chunk distribution, hotspots, balancing", "taskType": "study" },
+            { "title": "Design a sharding strategy for a multi-tenant SaaS application. Compare workspaceId, userId and hashed shard keys.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 2: Node.js and backend engineering — Days 15–28",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Node.js internals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: V8 engine, call stack, event loop, libuv, synchronous vs asynchronous execution", "taskType": "study" },
+            { "title": "Write examples demonstrating event-loop execution order. Explain the output of timers, promises and I/O callbacks.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "Asynchronous programming",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Callbacks, promises, async/await, Promise.all, Promise.allSettled, Promise.race, error propagation", "taskType": "study" },
+            { "title": "Convert callback-based code to async/await. Process 100 records with controlled concurrency.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "Streams and buffers",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Readable, writable, duplex, transform streams, buffers, piping, backpressure", "taskType": "study" },
+            { "title": "Create a CSV upload/import endpoint that processes large files without loading the entire file into memory.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Process management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Node process lifecycle, process signals, environment variables, graceful shutdown, child processes", "taskType": "study" },
+            { "title": "Implement graceful shutdown for your Express application. Handle SIGTERM and SIGINT correctly.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "Memory management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Heap, stack, garbage collection, memory leaks, CPU profiling, heap snapshots", "taskType": "study" },
+            { "title": "Create a memory leak intentionally. Inspect heap usage and identify and fix the issue.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Express internals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Request lifecycle, routing, middleware, next(), error middleware, routers", "taskType": "study" },
+            { "title": "Refactor an existing Express application into independent routers and middleware.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Backend architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: MVC, layered architecture, controller, service, repository, DTO, separation of concerns", "taskType": "study" },
+            { "title": "Divide your application into route, controller, service and repository layers.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 22,
+          "title": "Modular architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Modular monolith, clean architecture principles, dependency direction, cohesion, coupling", "taskType": "study" },
+            { "title": "Organize your backend by business features instead of putting all controllers and models into large folders.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Middleware engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Authentication middleware, validation middleware, logging middleware, custom middleware, middleware order", "taskType": "study" },
+            { "title": "Build reusable authentication, request logging, validation and error-handling middleware.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Error handling",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Centralized error handling, custom errors, operational vs programming errors, async errors", "taskType": "study" },
+            { "title": "Implement a global error-handling system with consistent API error responses.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Validation and sanitization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Zod/Joi/express-validator, schema validation, sanitization, allowlists, mass assignment", "taskType": "study" },
+            { "title": "Validate every request body and query parameter in your task application.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Authentication fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Authentication vs authorization, password hashing, bcrypt, Argon2, sessions, cookies", "taskType": "study" },
+            { "title": "Implement secure registration and login with password hashing.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "JWT engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: JWT structure, claims, signing, expiry, access tokens, refresh tokens, rotation, revocation", "taskType": "study" },
+            { "title": "Implement access and refresh tokens with expiry, refresh rotation and logout.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Authorization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: RBAC, permission-based access control, ownership checks, least privilege", "taskType": "study" },
+            { "title": "Create Admin, Manager and Member roles. Enforce permissions at the backend rather than relying on frontend restrictions.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 3: Advanced React engineering — Days 29–42",
+      "days": [
+        {
+          "dayNumber": 29,
+          "title": "React internals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Virtual DOM, reconciliation, Fiber architecture, rendering, diffing, component lifecycle", "taskType": "study" },
+            { "title": "Create a component tree and use React DevTools to investigate why components re-render.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "Advanced Hooks I",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: useState, useEffect, useRef, dependency arrays, cleanup functions, stale closures", "taskType": "study" },
+            { "title": "Build a task dashboard using these hooks. Identify and fix unnecessary effects and stale-state bugs.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 31,
+          "title": "Advanced Hooks II",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: useMemo, useCallback, useReducer, custom hooks, hook rules", "taskType": "study" },
+            { "title": "Build a filterable task management interface. Extract reusable custom hooks for filtering and state management.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "Component architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Component composition, controlled and uncontrolled components, compound components, render props, children", "taskType": "study" },
+            { "title": "Build reusable Modal, Dropdown, Table, Tabs and Button components.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "State management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Local state, Context API, prop drilling, global state, Redux Toolkit, Zustand", "taskType": "study" },
+            { "title": "Implement global authentication, theme and user preferences using Redux Toolkit or Zustand.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "Redux Toolkit deeply",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Store, slices, reducers, actions, selectors, createAsyncThunk, middleware", "taskType": "study" },
+            { "title": "Build a Redux-powered task application with loading, success and failure states.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "React rendering optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: React.memo, memoization, reconciliation, unnecessary renders, React Profiler", "taskType": "study" },
+            { "title": "Create a dashboard with 1,000+ tasks. Profile and reduce unnecessary component renders.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 36,
+          "title": "Code splitting",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: React.lazy, Suspense, dynamic imports, route-based splitting, bundle optimization", "taskType": "study" },
+            { "title": "Split your dashboard into independently loaded routes. Compare the initial bundle before and after.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 37,
+          "title": "React forms",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: React Hook Form, controlled inputs, uncontrolled inputs, form state, validation, Zod integration", "taskType": "study" },
+            { "title": "Build a multi-step registration form with validation, error messages and conditional fields.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 38,
+          "title": "React Router",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: BrowserRouter, Routes, nested routes, layouts, loaders, protected routes, error boundaries", "taskType": "study" },
+            { "title": "Build a role-based dashboard with nested routes and protected pages.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 39,
+          "title": "API integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Axios, fetch, interceptors, request cancellation, error handling, retries, loading states", "taskType": "study" },
+            { "title": "Connect your React application to your Express backend. Implement token-aware API requests and error handling.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 40,
+          "title": "Server-state management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: TanStack Query, useQuery, useMutation, query keys, cache invalidation, optimistic updates", "taskType": "study" },
+            { "title": "Implement task CRUD using TanStack Query. Add optimistic updates and cache invalidation.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 41,
+          "title": "Advanced React engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Portals, error boundaries, Suspense, accessibility, reusable design systems, environment configuration", "taskType": "study" },
+            { "title": "Create a reusable frontend component library and refactor your application to use it.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 42,
+          "title": "React testing and production",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Vitest/Jest, React Testing Library, mocking, component tests, production builds, Lighthouse", "taskType": "study" },
+            { "title": "Write tests for login, forms and routing. Generate a production build and inspect its performance.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 4: API and application engineering — Days 43–49",
+      "days": [
+        {
+          "dayNumber": 43,
+          "title": "HTTP fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: HTTP/HTTPS, methods, status codes, headers, request/response, safe and idempotent methods", "taskType": "study" },
+            { "title": "Create an HTTP reference sheet and implement appropriate status codes for 20 API scenarios.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 44,
+          "title": "REST API design",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Resources, endpoint naming, nested resources, filtering, sorting, pagination, response structures", "taskType": "study" },
+            { "title": "Design REST endpoints for users, workspaces, boards and tasks. Document methods and request/response formats.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 45,
+          "title": "API versioning",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: URI versioning, header versioning, backward compatibility, deprecation, API contracts", "taskType": "study" },
+            { "title": "Implement /api/v1 and design a backward-compatible v2 endpoint.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 46,
+          "title": "API validation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Request validation, DTOs, sanitization, query validation, serialization, error response standards", "taskType": "study" },
+            { "title": "Validate all API inputs and implement consistent response formats.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 47,
+          "title": "API security",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: CORS, CSRF, authentication, authorization, request-size limits, rate limiting", "taskType": "study" },
+            { "title": "Secure your API against unauthorized access and invalid requests. Test with Postman.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 48,
+          "title": "API documentation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: OpenAPI, Swagger, endpoint documentation, schemas, examples, API contracts", "taskType": "study" },
+            { "title": "Generate Swagger documentation for all major endpoints in your project.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 49,
+          "title": "API integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Frontend-backend integration, interceptors, error mapping, retries, request cancellation", "taskType": "study" },
+            { "title": "Complete an end-to-end workflow from React UI to Express API to MongoDB. Document all failure cases.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 5: Performance and scalability — Days 50–56",
+      "days": [
+        {
+          "dayNumber": 50,
+          "title": "Performance fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Latency, throughput, response time, p50, p95, p99, CPU, memory, bottlenecks", "taskType": "study" },
+            { "title": "Benchmark three API endpoints. Record baseline latency and throughput.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 51,
+          "title": "Caching strategies",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Cache-aside, read-through, write-through, write-behind, TTL, cache invalidation", "taskType": "study" },
+            { "title": "Decide which application data should be cached. Document freshness requirements for each.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 52,
+          "title": "Redis fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Redis architecture, strings, hashes, lists, sets, sorted sets, TTL, persistence, eviction", "taskType": "study" },
+            { "title": "Install Redis locally and build a profile cache and leaderboard.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 53,
+          "title": "Redis integration",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Redis Node.js client, cache keys, serialization, cache misses, TTL management", "taskType": "study" },
+            { "title": "Integrate Redis into your task dashboard API. Measure cold-cache and warm-cache performance.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 54,
+          "title": "Cache consistency",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Cache invalidation, stale data, cache stampede, distributed locks, TTL jitter", "taskType": "study" },
+            { "title": "Update a task and ensure its cached dashboard counts and task lists remain consistent.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 55,
+          "title": "Pagination and optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Offset pagination, cursor pagination, stable sorting, projection, batching, compression", "taskType": "study" },
+            { "title": "Implement cursor-based pagination for a large task collection. Test insertion and deletion during pagination.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 56,
+          "title": "Load testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: k6, autocannon, virtual users, ramp-up, stress testing, saturation, bottleneck identification", "taskType": "study" },
+            { "title": "Load-test your application with increasing concurrency. Identify whether MongoDB, Node.js or Redis is the bottleneck.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 6: System design foundations — Days 57–63",
+      "days": [
+        {
+          "dayNumber": 57,
+          "title": "System design fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Functional requirements, non-functional requirements, constraints, architecture diagrams, trade-offs", "taskType": "study" },
+            { "title": "Design a URL shortener. Document requirements, APIs, database schema and architecture.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 58,
+          "title": "Capacity estimation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: QPS, peak traffic, storage estimation, bandwidth, read/write ratio, growth estimation", "taskType": "study" },
+            { "title": "Estimate infrastructure requirements for 100K, 1M and 10M users. State your assumptions.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 59,
+          "title": "Monolithic architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Monolith, modular monolith, microservices, service boundaries, coupling, cohesion", "taskType": "study" },
+            { "title": "Design your MERN application as a modular monolith. Identify boundaries between modules.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 60,
+          "title": "Load balancing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Layer 4, Layer 7, reverse proxy, round robin, least connections, health checks, sticky sessions", "taskType": "study" },
+            { "title": "Run two Node.js instances behind Nginx. Verify that requests are distributed across both instances.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 61,
+          "title": "Horizontal scaling",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Vertical scaling, horizontal scaling, stateless services, shared sessions, autoscaling", "taskType": "study" },
+            { "title": "Run multiple API instances and use Redis for shared session/cache data.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 62,
+          "title": "CDN and edge delivery",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: CDN, edge locations, static asset delivery, cache-control, origin servers, invalidation", "taskType": "study" },
+            { "title": "Configure CDN delivery for your frontend assets. Test cache headers and invalidation.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 63,
+          "title": "System design practice",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Availability, reliability, latency, scalability, maintainability, cost, architectural trade-offs", "taskType": "study" },
+            { "title": "Conduct a 30-minute system design exercise for a collaboration application. Draw and explain the architecture.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 7: Distributed systems and messaging — Days 64–70",
+      "days": [
+        {
+          "dayNumber": 64,
+          "title": "Distributed systems fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Distributed nodes, network failures, partial failures, timeouts, retries, exponential backoff, jitter", "taskType": "study" },
+            { "title": "Implement timeout and retry handling for an external API. Simulate failures and inspect retry behaviour.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 65,
+          "title": "Consistency models",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Strong consistency, eventual consistency, CAP theorem, partition tolerance, availability", "taskType": "study" },
+            { "title": "Decide consistency requirements for authentication, task updates, notifications and analytics.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 66,
+          "title": "Message queues",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Producers, consumers, queues, acknowledgements, delivery guarantees, dead-letter queues", "taskType": "study" },
+            { "title": "Implement background email and notification processing using BullMQ and Redis.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 67,
+          "title": "Reliable processing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Idempotent consumers, duplicate delivery, deduplication, retries, poison messages, outbox pattern", "taskType": "study" },
+            { "title": "Simulate duplicate notification delivery. Ensure the same notification isn't processed twice.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 68,
+          "title": "Event-driven architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Events, commands, publishers, subscribers, pub/sub, domain events, event contracts", "taskType": "study" },
+            { "title": "Create TaskCreated and TaskAssigned events. Make notification and activity modules consume them independently.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 69,
+          "title": "WebSockets and Socket.io",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: WebSocket handshake, rooms, namespaces, events, acknowledgements, reconnection, authentication", "taskType": "study" },
+            { "title": "Implement real-time task updates. Only authorized workspace members should receive board events.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 70,
+          "title": "Advanced distributed architecture",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: API gateways, service discovery, circuit breakers, bulkheads, saga pattern, fault tolerance", "taskType": "study" },
+            { "title": "Draw a microservices version of your application. Identify failure scenarios and decide which patterns are necessary.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 8: Security engineering — Days 71–77",
+      "days": [
+        {
+          "dayNumber": 71,
+          "title": "OWASP and threat modelling",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: OWASP Top 10, attack surface, assets, trust boundaries, STRIDE, threat assessment", "taskType": "study" },
+            { "title": "Threat-model your login, file-upload and task-management APIs. Document possible attacks and mitigations.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 72,
+          "title": "Injection attacks",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: SQL injection, NoSQL injection, command injection, parameterization, input allowlists", "taskType": "study" },
+            { "title": "Test malicious MongoDB query payloads against your APIs. Prevent user-controlled query operators.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 73,
+          "title": "Browser security",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: XSS, CSRF, CSP, CORS, SameSite cookies, clickjacking, output encoding", "taskType": "study" },
+            { "title": "Configure secure browser policies and test your frontend and backend against common attacks.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 74,
+          "title": "Identity security",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Password hashing, bcrypt, Argon2, MFA fundamentals, session security, token leakage, secret rotation", "taskType": "study" },
+            { "title": "Audit your authentication system. Implement appropriate password and token security controls.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 75,
+          "title": "API abuse protection",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Rate limiting, brute-force protection, request-size limits, file validation, quotas, abuse detection", "taskType": "study" },
+            { "title": "Protect login, registration, search and file-upload endpoints. Test excessive requests.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 76,
+          "title": "Transport and data protection",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: HTTPS, TLS, encryption at rest, encryption in transit, PII, data retention, backups", "taskType": "study" },
+            { "title": "Deploy your application using HTTPS. Identify sensitive fields and document their protection requirements.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 77,
+          "title": "Security testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: npm audit, dependency scanning, SAST, DAST fundamentals, security regression tests", "taskType": "study" },
+            { "title": "Run security scans and fix high-priority vulnerabilities. Write tests for authentication and authorization boundaries.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 9: Testing and quality engineering — Days 78–84",
+      "days": [
+        {
+          "dayNumber": 78,
+          "title": "Testing fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Unit, integration, system, end-to-end testing, test pyramid, test isolation, fixtures", "taskType": "study" },
+            { "title": "Prepare a testing strategy for your MERN application. Identify critical workflows and their test levels.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 79,
+          "title": "Backend unit testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Jest, Vitest, assertions, mocks, spies, setup, teardown, test coverage", "taskType": "study" },
+            { "title": "Write unit tests for your backend services, validation functions and permission logic.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 80,
+          "title": "API integration testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Supertest, test database, test fixtures, authentication helpers, cleanup", "taskType": "study" },
+            { "title": "Test registration, login, task CRUD and role-based access using an isolated test database.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 81,
+          "title": "Frontend testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: React Testing Library, component rendering, user events, mocking API calls, async testing", "taskType": "study" },
+            { "title": "Test login, registration, task forms, navigation and error states.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 82,
+          "title": "End-to-end testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Playwright, browser contexts, selectors, fixtures, traces, screenshots", "taskType": "study" },
+            { "title": "Automate the complete workflow: register, create workspace, add members, create tasks and complete tasks.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 83,
+          "title": "Contract and regression testing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: API contracts, response schemas, backward compatibility, regression testing, flaky tests", "taskType": "study" },
+            { "title": "Define API response contracts and create tests to catch accidental breaking changes.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 84,
+          "title": "Code quality",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: ESLint, Prettier, static analysis, complexity, refactoring, code reviews, TDD fundamentals", "taskType": "study" },
+            { "title": "Configure linting and formatting. Review an existing feature, remove duplication and improve maintainability.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 10: DevOps and deployment — Days 85–91",
+      "days": [
+        {
+          "dayNumber": 85,
+          "title": "Linux fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Filesystem, permissions, processes, ports, signals, shell commands, pipes, grep, find", "taskType": "study" },
+            { "title": "Use WSL/Linux to inspect running services, permissions, logs and network ports.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 86,
+          "title": "Advanced Git",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Branching, merge, rebase, cherry-pick, revert, tags, conflict resolution, pull requests", "taskType": "study" },
+            { "title": "Practise a complete feature branch workflow. Resolve a deliberate conflict and create a tagged release.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 87,
+          "title": "Docker fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Images, containers, layers, Dockerfile, ports, volumes, networks, environment variables", "taskType": "study" },
+            { "title": "Create a multi-stage Dockerfile for your Node.js application. Build and run the container.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 88,
+          "title": "Docker Compose",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Services, networks, persistent volumes, health checks, service dependencies, environment configuration", "taskType": "study" },
+            { "title": "Containerize your MERN backend, MongoDB and Redis using Docker Compose.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 89,
+          "title": "Nginx",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Reverse proxy, upstream servers, proxy_pass, TLS termination, static hosting, request limits", "taskType": "study" },
+            { "title": "Configure Nginx to serve your React frontend and route API requests to Express.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 90,
+          "title": "CI/CD",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Continuous integration, continuous delivery, GitHub Actions, pipeline stages, build, test, deployment, rollback", "taskType": "study" },
+            { "title": "Create a GitHub Actions workflow that runs linting, tests and production builds on every pull request.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 91,
+          "title": "Cloud deployment",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: AWS fundamentals, EC2, S3, IAM, networking, managed databases, environment separation, cost management", "taskType": "study" },
+            { "title": "Deploy your application. Configure production environment variables, storage and database connectivity.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 11: Observability and production operations — Days 92–98",
+      "days": [
+        {
+          "dayNumber": 92,
+          "title": "Logging",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Log levels, structured JSON logs, request IDs, correlation IDs, log rotation, PII redaction", "taskType": "study" },
+            { "title": "Implement structured logging for your backend. Ensure passwords and tokens are never logged.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 93,
+          "title": "Metrics and monitoring",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: RED method, USE method, request count, latency, error rate, CPU, memory, dashboards", "taskType": "study" },
+            { "title": "Collect application metrics and create a dashboard for traffic, latency and errors.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 94,
+          "title": "Distributed tracing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: OpenTelemetry fundamentals, traces, spans, context propagation, trace IDs, bottleneck analysis", "taskType": "study" },
+            { "title": "Instrument an API request across Node.js, MongoDB and a background worker. Find where execution time is spent.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 95,
+          "title": "Reliability engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: SLI, SLO, SLA, error budgets, uptime, graceful degradation, readiness and liveness probes", "taskType": "study" },
+            { "title": "Define measurable reliability objectives for your application and implement health-check endpoints.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 96,
+          "title": "Incident management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Incident detection, severity, alerting, mitigation, rollback, runbooks, postmortems", "taskType": "study" },
+            { "title": "Simulate a database outage. Investigate the issue, restore service and write a blameless postmortem.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 97,
+          "title": "Disaster recovery",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Database backup, restore, replication, RPO, RTO, point-in-time recovery, failover", "taskType": "study" },
+            { "title": "Create a database backup and restore it into a separate environment. Verify the restored data.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 98,
+          "title": "Production readiness",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Security, capacity, observability, performance, reliability, deployment, rollback, documentation", "taskType": "study" },
+            { "title": "Conduct a production-readiness review. Identify and fix the five highest-priority risks.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 12: Advanced data and architecture patterns — Days 99–105",
+      "days": [
+        {
+          "dayNumber": 99,
+          "title": "Database migrations",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Schema migrations, backward-compatible changes, expand-and-contract, rollback, seed data", "taskType": "study" },
+            { "title": "Add a new field to an existing database without breaking the currently deployed application version.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 100,
+          "title": "Search engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: MongoDB text search, text indexes, autocomplete, relevance, filters, dedicated search engines, Elasticsearch fundamentals", "taskType": "study" },
+            { "title": "Implement task search with text queries, filters and sorting. Identify when a dedicated search engine might be needed.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 101,
+          "title": "File storage engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Object storage, Amazon S3, metadata, presigned URLs, multipart uploads, file validation, retention", "taskType": "study" },
+            { "title": "Implement file uploads using object storage. Store file metadata separately in MongoDB.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 102,
+          "title": "Multi-tenancy",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Tenant isolation, tenant-aware queries, shared databases, isolated databases, tenant context, authorization", "taskType": "study" },
+            { "title": "Convert your application into a multi-tenant application. Ensure users cannot access another workspace's information.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 103,
+          "title": "API gateway and service boundaries",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Gateway routing, authentication delegation, rate limiting, service contracts, service ownership", "taskType": "study" },
+            { "title": "Design an API gateway architecture for your application. Document the responsibilities of each module/service.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 104,
+          "title": "Advanced architecture patterns",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: CQRS, event sourcing, read models, command models, saga, outbox, eventual consistency", "taskType": "study" },
+            { "title": "Design a task workflow using normal CRUD and compare it with a CQRS/event-driven approach.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 105,
+          "title": "Architecture decision records",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: ADRs, architectural trade-offs, decision documentation, rejected alternatives, technical debt", "taskType": "study" },
+            { "title": "Write three ADRs covering your database design, caching strategy and backend architecture.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 13: AI API and token engineering — Days 106–112",
+      "days": [
+        {
+          "dayNumber": 106,
+          "title": "Token fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Tokens vs characters, tokenization, input tokens, output tokens, context windows, tokenizer tools, model limits", "taskType": "study" },
+            { "title": "Use a tokenizer to calculate the token usage of short, medium and large prompts.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 107,
+          "title": "Prompt optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Prompt structure, system instructions, context selection, structured output, prompt length, prompt caching", "taskType": "study" },
+            { "title": "Take a lengthy prompt and optimize it while maintaining the same output quality. Compare token usage.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 108,
+          "title": "LLM API cost management",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Input/output pricing, model selection, max output tokens, temperature, usage budgets, per-user quotas", "taskType": "study" },
+            { "title": "Build an AI endpoint that tracks token consumption and estimates the cost of each request.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 109,
+          "title": "Rate limits and concurrency",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Requests per minute, tokens per minute, HTTP 429, exponential backoff, concurrency limits, queueing", "taskType": "study" },
+            { "title": "Simulate API rate limits. Implement bounded retries and request queuing without duplicate processing.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 110,
+          "title": "RAG fundamentals",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Embeddings, vector databases, chunking, overlap, similarity search, metadata filtering, retrieval", "taskType": "study" },
+            { "title": "Build a document question-answering feature using your own study notes.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 111,
+          "title": "RAG optimization",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Top-k retrieval, reranking, context assembly, relevance evaluation, citations, latency and cost trade-offs", "taskType": "study" },
+            { "title": "Test 10 questions against your document collection. Record retrieval quality, latency and token usage.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 112,
+          "title": "AI production engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Prompt injection, guardrails, privacy, moderation, caching, fallbacks, observability, evaluation", "taskType": "study" },
+            { "title": "Add AI-specific security, usage limits, monitoring and failure handling to your AI endpoint.", "taskType": "practice" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 14: Production-grade MERN capstone — Days 113–119",
+      "days": [
+        {
+          "dayNumber": 113,
+          "title": "Project planning and requirements",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Functional requirements, non-functional requirements, user stories, acceptance criteria, architecture, estimation", "taskType": "study" },
+            { "title": "Finalize your capstone scope. Prepare user stories, system architecture, database design and API contracts.", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 114,
+          "title": "Database implementation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: MongoDB schemas, relationships, indexes, validation, aggregation, transactions, seed scripts", "taskType": "study" },
+            { "title": "Implement the complete database. Add realistic sample data and verify query execution plans.", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 115,
+          "title": "Backend implementation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Express architecture, controllers, services, repositories, JWT, RBAC, validation, centralized errors", "taskType": "study" },
+            { "title": "Implement core backend modules with secure authentication, role-based access and proper error handling.", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 116,
+          "title": "React frontend implementation",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Feature-based architecture, reusable components, Redux/Zustand, React Router, TanStack Query, forms", "taskType": "study" },
+            { "title": "Build the frontend and integrate all core APIs. Implement authentication, dashboards and role-specific interfaces.", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 117,
+          "title": "Performance engineering",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Redis, caching, cursor pagination, query optimization, load testing, cache invalidation", "taskType": "study" },
+            { "title": "Add caching and pagination. Benchmark important APIs before and after optimization.", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 118,
+          "title": "Real-time and background processing",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Socket.io, queues, workers, retries, dead-letter queues, event-driven architecture, authorization", "taskType": "study" },
+            { "title": "Implement real-time updates and background notifications. Prevent duplicate jobs and unauthorized event delivery.", "taskType": "project" }
+          ]
+        },
+        {
+          "dayNumber": 119,
+          "title": "Deployment and production",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Docker, Docker Compose, Nginx, CI/CD, HTTPS, structured logging, monitoring, backup, restore", "taskType": "study" },
+            { "title": "Deploy the complete application. Configure automated tests, monitoring and a tested backup/restore process.", "taskType": "project" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 15: Engineering audit and SDE preparation — Days 120–126",
+      "days": [
+        {
+          "dayNumber": 120,
+          "title": "Database engineering revision",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Schema design, normalization, denormalization, indexing, transactions, aggregation, replication, sharding", "taskType": "study" },
+            { "title": "Take three application scenarios and design their databases. Explain your schema and index decisions aloud.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 121,
+          "title": "Backend engineering revision",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Node.js internals, Express, REST, authentication, authorization, queues, caching, error handling", "taskType": "study" },
+            { "title": "Design and implement a small backend API. Explain the architecture, security decisions and failure handling.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 122,
+          "title": "React engineering revision",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Hooks, state management, rendering, memoization, routing, API integration, server state, component testing", "taskType": "study" },
+            { "title": "Build a small React dashboard with authentication, API integration and optimized rendering.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 123,
+          "title": "System design practice I",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: URL shortener, rate limiter, notification service, capacity estimation, caching, database selection", "taskType": "study" },
+            { "title": "Complete one 45-minute system design exercise. Draw the architecture and justify your choices.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 124,
+          "title": "System design practice II",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Chat system, file storage, activity feed, real-time collaboration, WebSockets, scaling, consistency", "taskType": "study" },
+            { "title": "Design a collaborative application. Explain real-time delivery, message ordering and horizontal scaling.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 125,
+          "title": "Debugging and performance drill",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Logs, metrics, traces, CPU profiling, memory leaks, query plans, load testing, incident response", "taskType": "study" },
+            { "title": "Introduce a performance issue into your capstone. Diagnose it using evidence, fix it and record the improvement.", "taskType": "practice" }
+          ]
+        },
+        {
+          "dayNumber": 126,
+          "title": "Final engineering audit",
+          "estimatedMinutes": 90,
+          "tasks": [
+            { "title": "Study: Security, testing, deployment, reliability, maintainability, documentation, ADRs, technical communication", "taskType": "study" },
+            { "title": "Audit your complete project. Fix critical issues, update documentation, prepare an architecture diagram and deliver a 5–10 minute technical presentation.", "taskType": "project" }
+          ]
+        }
+      ]
+    }
+  ]
+}
