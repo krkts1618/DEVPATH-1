@@ -1,7 +1,16 @@
 import prisma from '../config/prisma.js';
 import { AppError } from '../middleware/error.middleware.js';
 import { addISTDays, getISTDateString, isISTWeekend } from '../utils/istDate.util.js';
+import queryCache, {
+  CACHE_PREFIXES,
+  invalidateWorkspaceRelated,
+} from '../utils/queryCache.js';
 import { evaluateAndApplyFreezes } from './streak.service.js';
+
+function invalidateRoadmapAndWorkspaceCaches() {
+  queryCache.invalidatePrefix(CACHE_PREFIXES.ROADMAPS);
+  invalidateWorkspaceRelated();
+}
 
 function slugify(input) {
   return input
@@ -245,7 +254,7 @@ export async function updateRoadmapStatus(id, { status, reason }) {
 }
 
 export async function toggleTaskCompletion(taskId, explicitCompleted) {
-  const istDate = getISTDateString();
+  const currentISTDate = getISTDateString();
 
   const result = await prisma.$transaction(async (tx) => {
     const task = await tx.roadmapTask.findUnique({
@@ -257,40 +266,55 @@ export async function toggleTaskCompletion(taskId, explicitCompleted) {
       throw new AppError('Roadmap task not found.', 404, 'NOT_FOUND');
     }
 
+    // Lock parent RoadmapDay row so concurrent task toggles on the same day serialize cleanly
+    await tx.$queryRaw`
+      SELECT "id" FROM "RoadmapDay" WHERE "id" = ${task.roadmapDayId} FOR UPDATE
+    `;
+
     const nextCompleted =
       typeof explicitCompleted === 'boolean' ? explicitCompleted : !task.isCompleted;
+    const now = new Date();
 
     const updatedTask = await tx.roadmapTask.update({
       where: { id: taskId },
       data: {
         isCompleted: nextCompleted,
-        completedAt: nextCompleted ? new Date() : null,
+        completedAt: nextCompleted ? now : null,
       },
     });
 
-    // Check remaining incomplete tasks in this RoadmapDay to sync day completion
-    const incompleteSiblings = await tx.roadmapTask.count({
+    const remainingCount = await tx.roadmapTask.count({
       where: {
-        roadmapDayId: task.roadmapDayId,
+        roadmapDayId: updatedTask.roadmapDayId,
         isCompleted: false,
       },
     });
 
-    const dayCompleted = incompleteSiblings === 0;
-    const updatedDay = await tx.roadmapDay.update({
-      where: { id: task.roadmapDayId },
-      data: {
-        isCompleted: dayCompleted,
-        completedAt: dayCompleted ? new Date() : null,
-        completedDate: dayCompleted ? istDate : null,
-      },
-    });
+    const updatedDay =
+      remainingCount === 0
+        ? await tx.roadmapDay.update({
+            where: { id: updatedTask.roadmapDayId },
+            data: {
+              isCompleted: true,
+              completedAt: now,
+              completedDate: currentISTDate,
+            },
+          })
+        : await tx.roadmapDay.update({
+            where: { id: updatedTask.roadmapDayId },
+            data: {
+              isCompleted: false,
+              completedAt: null,
+              completedDate: null,
+            },
+          });
 
     return { task: updatedTask, day: updatedDay };
   });
 
   // Evaluate and apply monthly freezes ONLY on mutations
-  await evaluateAndApplyFreezes(istDate);
+  await evaluateAndApplyFreezes(currentISTDate);
+  invalidateRoadmapAndWorkspaceCaches();
 
   return result;
 }
@@ -333,6 +357,7 @@ export async function toggleDayCompletion(dayId, explicitCompleted) {
   });
 
   await evaluateAndApplyFreezes(istDate);
+  invalidateRoadmapAndWorkspaceCaches();
 
   return result;
 }

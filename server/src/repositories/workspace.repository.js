@@ -54,11 +54,11 @@ export async function getTodayWorkspace(istDate) {
       JOIN "Roadmap" r ON r."id" = d."roadmapId"
       JOIN "Module" m ON m."id" = d."moduleId"
       WHERE r."status" = 'active'
-        AND (d."completedDate" = ${istDate} OR d."isCompleted" = false)
+        AND ((d."isCompleted" = true AND d."completedDate" = ${istDate}) OR d."isCompleted" = false)
       ORDER BY
         d."roadmapId",
-        CASE WHEN d."completedDate" = ${istDate} THEN 0 ELSE 1 END ASC,
-        CASE WHEN d."completedDate" = ${istDate} THEN -d."dayNumber" ELSE d."dayNumber" END ASC
+        CASE WHEN d."isCompleted" = true AND d."completedDate" = ${istDate} THEN 0 ELSE 1 END ASC,
+        CASE WHEN d."isCompleted" = true AND d."completedDate" = ${istDate} THEN -d."dayNumber" ELSE d."dayNumber" END ASC
     ),
     next_day_tasks AS (
       SELECT
@@ -129,7 +129,7 @@ export async function getTodayWorkspace(istDate) {
                   'isCompleted', nd."isCompleted",
                   'completedDate', nd."completedDate",
                   'postponedToDate', nd."postponedToDate",
-                  'isCompletedToday', (nd."completedDate" = ${istDate}),
+                  'isCompletedToday', (nd."isCompleted" = true AND nd."completedDate" = ${istDate}),
                   'isCarriedForward', COALESCE(ndt."hasCarriedForwardTasks", false),
                   'tasks', COALESCE(ndt."tasks", '[]'::json)
                 )
