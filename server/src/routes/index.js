@@ -4,8 +4,13 @@ import prisma from '../config/prisma.js';
 import { appAccessSecretGuard } from '../middleware/authSecret.middleware.js';
 import { asyncHandler } from '../middleware/error.middleware.js';
 import { validateBody, validateParams } from '../middleware/validate.middleware.js';
+import potdService from '../services/potd.service.js';
 import roadmapService from '../services/roadmap.service.js';
-import { getISTClockNow, IST_TIMEZONE } from '../utils/istDate.util.js';
+import {
+  getISTClockNow,
+  getISTDateString,
+  IST_TIMEZONE,
+} from '../utils/istDate.util.js';
 import queryCache, {
   CACHE_PREFIXES,
   invalidateWorkspaceRelated,
@@ -103,6 +108,18 @@ router.post(
     );
     invalidateRoadmapAndWorkspace();
     res.json({ success: true, data: result });
+  })
+);
+
+router.get(
+  '/potd/today',
+  asyncHandler(async (_req, res) => {
+    const istDate = getISTDateString();
+    const cacheKey = `${CACHE_PREFIXES.DSA}potd:${istDate}`;
+    const potd = await queryCache.getOrSet(cacheKey, () =>
+      potdService.getOrCreateTodayPotd(istDate)
+    );
+    res.json({ success: true, data: potd });
   })
 );
 

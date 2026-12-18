@@ -359,6 +359,7 @@ model StudySession {
   roadmap         Roadmap?  @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
   taskId          String?
   taskTitle       String?
+  customTopic     String?
   mode            String    // pomodoro, custom, stopwatch
   targetSeconds   Int       @default(1500)
   durationSeconds Int       @default(0)

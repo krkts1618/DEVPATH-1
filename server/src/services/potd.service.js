@@ -53,13 +53,25 @@ function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
+function pickDeterministic(arr, seedStr = '') {
+  if (!arr || arr.length === 0) return null;
+  let hash = 0;
+  for (let i = 0; i < seedStr.length; i += 1) {
+    hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+  }
+  return arr[hash % arr.length];
+}
+
 /**
- * Returns today's locked DailyPotd or assigns one deterministically-by-priority:
- * 1. Carry forward most recent incomplete DailyPotd if any.
- * 2. Pick a due RevisionSchedule item (sourceType = 'dsa').
- * 3. Pick a random unsolved problem from the weakest pattern(s).
+ * Strictly find-or-create DailyPotd for istDate:
+ * 1. Always return the existing DailyPotd row for istDate if present.
+ * 2. Only when missing for istDate:
+ *    a. Carry forward the most recent incomplete DailyPotd (< istDate).
+ *    b. Pick a due RevisionSchedule item (sourceType = 'dsa') deterministically.
+ *    c. Pick a deterministic unsolved problem from the weakest pattern(s).
+ *    d. Persist via create + P2002 catch/re-read so concurrent loads never swap it.
  */
-export async function getOrAssignTodayPotd(istDate = getISTDateString()) {
+export async function getOrCreateTodayPotd(istDate = getISTDateString()) {
   const existing = await prisma.dailyPotd.findUnique({
     where: { istDate },
     include: { problem: true },
@@ -92,7 +104,7 @@ export async function getOrAssignTodayPotd(istDate = getISTDateString()) {
         nextReviewDate: { lte: istDate },
         sourceId: { not: null },
       },
-      orderBy: { nextReviewDate: 'asc' },
+      orderBy: [{ nextReviewDate: 'asc' }, { id: 'asc' }],
       take: 10,
     });
 
@@ -101,15 +113,16 @@ export async function getOrAssignTodayPotd(istDate = getISTDateString()) {
       const validDueProblems = await prisma.dsaProblem.findMany({
         where: { id: { in: candidateIds } },
         select: { id: true },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       });
       if (validDueProblems.length > 0) {
-        chosenProblemId = pickRandom(validDueProblems).id;
+        chosenProblemId = pickDeterministic(validDueProblems, istDate).id;
         sourceReason = 'spaced_revision';
       }
     }
   }
 
-  // 3. Pick a random unsolved problem from the lowest-mastery pattern(s)
+  // 3. Pick deterministically from unsolved problems in the lowest-mastery pattern(s)
   if (!chosenProblemId) {
     const matrix = await getPatternMatrix(istDate);
     const unsolvedPatterns = matrix.filter((row) => row.unsolvedCount > 0);
@@ -126,23 +139,25 @@ export async function getOrAssignTodayPotd(istDate = getISTDateString()) {
           pattern: { in: weakestPatterns },
         },
         select: { id: true },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       });
 
       if (candidates.length > 0) {
-        chosenProblemId = pickRandom(candidates).id;
+        chosenProblemId = pickDeterministic(candidates, istDate).id;
         sourceReason = 'weakest_pattern';
       }
     }
   }
 
-  // Fallback: pick any problem in the bank
+  // Fallback: pick deterministically from the bank
   if (!chosenProblemId) {
     const fallbackCandidates = await prisma.dsaProblem.findMany({
       select: { id: true },
+      orderBy: [{ solveCount: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
       take: 50,
     });
     if (fallbackCandidates.length > 0) {
-      chosenProblemId = pickRandom(fallbackCandidates).id;
+      chosenProblemId = pickDeterministic(fallbackCandidates, istDate).id;
       sourceReason = 'weakest_pattern';
     }
   }
@@ -151,21 +166,34 @@ export async function getOrAssignTodayPotd(istDate = getISTDateString()) {
     return null;
   }
 
-  const created = await prisma.dailyPotd.upsert({
-    where: { istDate },
-    update: {},
-    create: {
-      istDate,
-      problemId: chosenProblemId,
-      sourceReason,
-      isCompleted: false,
-    },
-    include: { problem: true },
-  });
+  try {
+    const created = await prisma.dailyPotd.create({
+      data: {
+        istDate,
+        problemId: chosenProblemId,
+        sourceReason,
+        isCompleted: false,
+      },
+      include: { problem: true },
+    });
 
-  invalidatePotdCaches();
-  return formatPotdSummary(created);
+    invalidatePotdCaches();
+    return formatPotdSummary(created);
+  } catch (err) {
+    if (err?.code === 'P2002') {
+      const raceWinner = await prisma.dailyPotd.findUnique({
+        where: { istDate },
+        include: { problem: true },
+      });
+      if (raceWinner) {
+        return formatPotdSummary(raceWinner);
+      }
+    }
+    throw err;
+  }
 }
+
+export const getOrAssignTodayPotd = getOrCreateTodayPotd;
 
 async function applySolutionAndScheduleRevision(tx, problem, payload, istDate) {
   const cfg = RATING_CONFIG[payload.confidenceRating] ?? RATING_CONFIG.needed_hint;
@@ -525,6 +553,7 @@ export async function bulkImportProblems({ problems = [], rawText = '' }) {
 }
 
 export default {
+  getOrCreateTodayPotd,
   getOrAssignTodayPotd,
   submitPotdSolution,
   solveProblemDirect,

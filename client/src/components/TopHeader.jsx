@@ -40,6 +40,7 @@ export default function TopHeader({ onOpenSidebar, onOpenCommandPalette }) {
   const {
     timer,
     linkedTask,
+    customTopic,
     remainingSeconds,
     isRunning,
     isPaused,
@@ -47,7 +48,7 @@ export default function TopHeader({ onOpenSidebar, onOpenCommandPalette }) {
     resumeSession,
   } = useTimer();
 
-  const activeFocusLabel = linkedTask?.title || timer?.roadmapTitle || null;
+  const activeFocusLabel = linkedTask?.title || customTopic || timer?.roadmapTitle || null;
 
   const [istClock, setIstClock] = useState(getCurrentISTTimeLabel);
 
@@ -117,7 +118,7 @@ export default function TopHeader({ onOpenSidebar, onOpenCommandPalette }) {
               <Timer className={`w-3.5 h-3.5 shrink-0 ${isRunning ? 'animate-pulse' : ''}`} />
               <span className="shrink-0">{formatClockSeconds(remainingSeconds)}</span>
               {activeFocusLabel && (
-                <span className="hidden md:inline font-sans font-medium text-[11px] text-[var(--dp-text)] truncate max-w-[140px]">
+                <span className="hidden sm:inline font-sans font-medium text-[11px] text-[var(--dp-text)] truncate max-w-[140px]">
                   • {activeFocusLabel}
                 </span>
               )}

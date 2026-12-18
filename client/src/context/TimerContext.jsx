@@ -26,6 +26,7 @@ const DEFAULT_TIMER_STATE = {
   roadmapId: null,
   roadmapTitle: null,
   linkedTask: null, // { id, title, roadmapId, roadmapTitle }
+  customTopic: null,
 };
 
 function loadTimerState() {
@@ -202,6 +203,7 @@ export function TimerProvider({ children }) {
             roadmapId: active.roadmapId || null,
             roadmapTitle: active.roadmap?.title || null,
             linkedTask,
+            customTopic: active.customTopic || null,
           });
         }
       } catch {
@@ -234,6 +236,7 @@ export function TimerProvider({ children }) {
               roadmapId: timer.roadmapId || timer.linkedTask?.roadmapId || null,
               taskId: timer.linkedTask?.id || null,
               taskTitle: timer.linkedTask?.title || null,
+              customTopic: timer.customTopic?.trim() || null,
             })
             .catch(() => null);
         }
@@ -248,6 +251,8 @@ export function TimerProvider({ children }) {
         }
 
         if (reason === 'auto') {
+          const focusSubject =
+            timer.linkedTask?.title || timer.customTopic?.trim() || timer.roadmapTitle;
           toastBus.emit({
             type: 'success',
             title:
@@ -256,7 +261,7 @@ export function TimerProvider({ children }) {
                 : 'Break Complete!',
             message:
               timer.phase === 'focus'
-                ? `${Math.round(finalElapsed / 60)} min logged${timer.linkedTask?.title ? ` for "${timer.linkedTask.title}"` : ''}. Take a breather.`
+                ? `${Math.round(finalElapsed / 60)} min logged${focusSubject ? ` for "${focusSubject}"` : ''}. Take a breather.`
                 : 'Ready for your next focus block.',
           });
 
@@ -291,6 +296,7 @@ export function TimerProvider({ children }) {
             roadmapId: timer.roadmapId,
             roadmapTitle: timer.roadmapTitle,
             linkedTask: timer.linkedTask,
+            customTopic: timer.customTopic || null,
           });
         } else {
           persist({
@@ -302,6 +308,7 @@ export function TimerProvider({ children }) {
             roadmapId: timer.roadmapId,
             roadmapTitle: timer.roadmapTitle,
             linkedTask: timer.linkedTask,
+            customTopic: timer.customTopic || null,
           });
         }
       } finally {
@@ -345,10 +352,15 @@ export function TimerProvider({ children }) {
       roadmapId = null,
       roadmapTitle = null,
       linkedTask = null,
+      customTopic = null,
       phase = 'focus',
     } = {}) => {
       const effectiveRoadmapId = roadmapId || linkedTask?.roadmapId || null;
       const effectiveRoadmapTitle = roadmapTitle || linkedTask?.roadmapTitle || null;
+      const normalizedCustomTopic =
+        typeof customTopic === 'string'
+          ? customTopic.trim().slice(0, 120) || null
+          : null;
 
       let sessionId = null;
       if (phase === 'focus') {
@@ -359,6 +371,7 @@ export function TimerProvider({ children }) {
             roadmapId: effectiveRoadmapId,
             taskId: linkedTask?.id || null,
             taskTitle: linkedTask?.title || null,
+            customTopic: normalizedCustomTopic,
           });
           sessionId = res.data?.data?.id || null;
         } catch {
@@ -386,6 +399,7 @@ export function TimerProvider({ children }) {
         roadmapId: effectiveRoadmapId,
         roadmapTitle: effectiveRoadmapTitle,
         linkedTask: linkedTask || null,
+        customTopic: normalizedCustomTopic,
       });
     },
     [persist, ambientPrefs]
@@ -409,6 +423,7 @@ export function TimerProvider({ children }) {
         roadmapId: normalizedTask.roadmapId,
         roadmapTitle: normalizedTask.roadmapTitle,
         linkedTask: normalizedTask,
+        customTopic: null,
         phase: 'focus',
       });
 
@@ -452,6 +467,7 @@ export function TimerProvider({ children }) {
         roadmapId: timer.roadmapId,
         roadmapTitle: timer.roadmapTitle,
         linkedTask: timer.linkedTask,
+        customTopic: timer.customTopic || null,
         phase: timer.phase,
       });
     }
@@ -492,6 +508,7 @@ export function TimerProvider({ children }) {
       roadmapId: timer.roadmapId,
       roadmapTitle: timer.roadmapTitle,
       linkedTask: timer.linkedTask,
+      customTopic: timer.customTopic || null,
     });
   }, [timer, persist]);
 
@@ -504,6 +521,7 @@ export function TimerProvider({ children }) {
       roadmapId,
       roadmapTitle,
       linkedTask,
+      customTopic,
     }) => {
       if (timer.status !== 'idle') return;
       persist({
@@ -515,6 +533,12 @@ export function TimerProvider({ children }) {
         roadmapId: roadmapId !== undefined ? roadmapId : timer.roadmapId,
         roadmapTitle: roadmapTitle !== undefined ? roadmapTitle : timer.roadmapTitle,
         linkedTask: linkedTask !== undefined ? linkedTask : timer.linkedTask,
+        customTopic:
+          customTopic !== undefined
+            ? typeof customTopic === 'string'
+              ? customTopic.slice(0, 120) || null
+              : null
+            : timer.customTopic,
       });
     },
     [timer, persist]
@@ -535,6 +559,7 @@ export function TimerProvider({ children }) {
       value={{
         timer,
         linkedTask: timer.linkedTask,
+        customTopic: timer.customTopic || null,
         ambientMode: ambientPrefs.mode,
         ambientVolume: ambientPrefs.volume,
         lastCompletedTask,

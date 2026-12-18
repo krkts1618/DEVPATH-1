@@ -99,17 +99,17 @@ function invalidateDsaCaches() {
   ]);
 }
 
-router.get(
-  '/potd',
-  asyncHandler(async (_req, res) => {
-    const istDate = getISTDateString();
-    const cacheKey = `${CACHE_PREFIXES.DSA}potd:${istDate}`;
-    const potd = await queryCache.getOrSet(cacheKey, () =>
-      potdService.getOrAssignTodayPotd(istDate)
-    );
-    res.json({ success: true, data: potd });
-  })
-);
+async function handleGetTodayPotd(_req, res) {
+  const istDate = getISTDateString();
+  const cacheKey = `${CACHE_PREFIXES.DSA}potd:${istDate}`;
+  const potd = await queryCache.getOrSet(cacheKey, () =>
+    potdService.getOrCreateTodayPotd(istDate)
+  );
+  res.json({ success: true, data: potd });
+}
+
+router.get('/potd', asyncHandler(handleGetTodayPotd));
+router.get('/potd/today', asyncHandler(handleGetTodayPotd));
 
 router.post(
   '/potd/assign',

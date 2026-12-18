@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AudioLines,
   CheckCircle2,
@@ -31,6 +31,7 @@ export default function FocusTimerPage() {
   const {
     timer,
     linkedTask,
+    customTopic,
     ambientMode,
     ambientVolume,
     lastCompletedTask,
@@ -52,6 +53,21 @@ export default function FocusTimerPage() {
 
   const [customMinutes, setCustomMinutes] = useState(35);
   const [markingTaskDone, setMarkingTaskDone] = useState(false);
+  const [customTopicMode, setCustomTopicMode] = useState(() =>
+    Boolean(customTopic && !linkedTask?.id && !timer.roadmapId)
+  );
+  const [customTopicDraft, setCustomTopicDraft] = useState(() => customTopic || '');
+
+  useEffect(() => {
+    if (linkedTask?.id || timer.roadmapId) {
+      setCustomTopicMode(false);
+    } else if (customTopic) {
+      setCustomTopicMode(true);
+      setCustomTopicDraft((prev) =>
+        prev.trim() === customTopic.trim() ? prev : customTopic
+      );
+    }
+  }, [customTopic, linkedTask?.id, timer.roadmapId]);
 
   const { data: roadmaps = [] } = useSWRQuery(
     '/roadmaps?status=active',
@@ -117,17 +133,35 @@ export default function FocusTimerPage() {
     ? `task:${linkedTask.id}`
     : timer.roadmapId
       ? `roadmap:${timer.roadmapId}`
-      : '';
+      : customTopicMode || Boolean(customTopic?.trim())
+        ? '__custom__'
+        : '';
 
   const handleSelectorChange = (value) => {
     if (!value) {
+      setCustomTopicMode(false);
+      setCustomTopicDraft('');
       configurePreset({
         roadmapId: null,
         roadmapTitle: null,
         linkedTask: null,
+        customTopic: null,
       });
       return;
     }
+
+    if (value === '__custom__') {
+      setCustomTopicMode(true);
+      configurePreset({
+        roadmapId: null,
+        roadmapTitle: null,
+        linkedTask: null,
+        customTopic: customTopicDraft.trim() || null,
+      });
+      return;
+    }
+
+    setCustomTopicMode(false);
 
     if (value.startsWith('task:')) {
       const taskId = value.slice(5);
@@ -143,6 +177,7 @@ export default function FocusTimerPage() {
             roadmapTitle: found.roadmapTitle || null,
             taskSource: found.taskSource,
           },
+          customTopic: null,
         });
       }
       return;
@@ -155,6 +190,7 @@ export default function FocusTimerPage() {
         roadmapId: found?.id || null,
         roadmapTitle: found?.title || null,
         linkedTask: null,
+        customTopic: null,
       });
     }
   };
@@ -338,19 +374,19 @@ export default function FocusTimerPage() {
               <span className="text-4xl sm:text-5xl font-bold font-mono text-[var(--dp-text)]">
                 {formatTimerClock(remainingSeconds)}
               </span>
-              {(linkedTask?.title || timer.roadmapTitle) && (
+              {(linkedTask?.title || customTopic?.trim() || timer.roadmapTitle) && (
                 <span className="text-xs text-[var(--dp-text-secondary)] mt-2 max-w-[180px] truncate">
-                  {linkedTask?.title || timer.roadmapTitle}
+                  {linkedTask?.title || customTopic?.trim() || timer.roadmapTitle}
                 </span>
               )}
             </div>
           </div>
 
           {/* Task / Roadmap Selector */}
-          <div className="w-full max-w-md space-y-1.5">
+          <div className="w-full max-w-md space-y-2">
             <label className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--dp-text-secondary)]">
               <Target className="w-3.5 h-3.5 text-[#52A683]" />
-              Working On (Task / Roadmap)
+              Working On (Task / Roadmap / Custom)
             </label>
             <select
               disabled={timer.status !== 'idle'}
@@ -359,6 +395,7 @@ export default function FocusTimerPage() {
               className="w-full px-3 py-2 rounded-xl dp-card-alt text-xs text-[var(--dp-text)] disabled:opacity-60"
             >
               <option value="">General Focus (Unbound)</option>
+              <option value="__custom__">Custom / Off-Roadmap Topic</option>
               {todayTasks.length > 0 && (
                 <optgroup label="Today's Learning Queue">
                   {todayTasks.map((t) => (
@@ -379,6 +416,43 @@ export default function FocusTimerPage() {
                 </optgroup>
               )}
             </select>
+            {(customTopicMode || Boolean(customTopic?.trim())) && (
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  maxLength={120}
+                  disabled={timer.status !== 'idle'}
+                  value={customTopicDraft}
+                  onChange={(e) => {
+                    const next = e.target.value.slice(0, 120);
+                    setCustomTopicDraft(next);
+                    configurePreset({
+                      roadmapId: null,
+                      roadmapTitle: null,
+                      linkedTask: null,
+                      customTopic: next || null,
+                    });
+                  }}
+                  onBlur={() => {
+                    const trimmed = customTopicDraft.trim().slice(0, 120);
+                    setCustomTopicDraft(trimmed);
+                    if (timer.status === 'idle') {
+                      configurePreset({
+                        roadmapId: null,
+                        roadmapTitle: null,
+                        linkedTask: null,
+                        customTopic: trimmed || null,
+                      });
+                    }
+                  }}
+                  placeholder="e.g., CP Upsolving, System Design, Resume Prep..."
+                  className="w-full px-3 py-2 rounded-xl dp-card-alt text-xs text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)]/60 focus:outline-none focus:border-[#3B8266] disabled:opacity-60"
+                />
+                <p className="text-[11px] text-[var(--dp-text-secondary)]">
+                  Tracks off-roadmap focus time in Today&apos;s Sessions and Analytics without selecting a roadmap or task.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Controls */}
@@ -405,6 +479,10 @@ export default function FocusTimerPage() {
                         roadmapId: timer.roadmapId,
                         roadmapTitle: timer.roadmapTitle,
                         linkedTask,
+                        customTopic:
+                          linkedTask?.id || timer.roadmapId
+                            ? null
+                            : customTopicDraft.trim() || customTopic?.trim() || null,
                       })
                 }
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#3B8266] hover:bg-[#52A683] text-white text-sm font-bold cursor-pointer"
@@ -517,10 +595,14 @@ export default function FocusTimerPage() {
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[var(--dp-text)] truncate">
-                      {s.taskTitle || s.roadmap?.title || 'General Focus'}
+                      {s.taskTitle || s.customTopic || s.roadmap?.title || 'General Focus'}
                     </p>
                     <p className="text-[11px] font-mono text-[var(--dp-text-secondary)] truncate">
-                      {s.taskTitle && s.roadmap?.title ? `${s.roadmap.title} • ` : ''}
+                      {s.taskTitle && s.roadmap?.title
+                        ? `${s.roadmap.title} • `
+                        : !s.taskTitle && s.customTopic
+                          ? 'Custom Topic • '
+                          : ''}
                       {s.mode} • {s.status}
                     </p>
                   </div>

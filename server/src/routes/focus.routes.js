@@ -29,6 +29,7 @@ const createSessionSchema = z.object({
   roadmapId: z.string().uuid().optional().nullable(),
   taskId: z.string().trim().min(1).max(120).optional().nullable(),
   taskTitle: z.string().trim().max(300).optional().nullable(),
+  customTopic: z.string().trim().max(120).optional().nullable(),
   mode: z.enum(['pomodoro', 'custom', 'stopwatch']).default('pomodoro'),
   targetSeconds: z.number().int().min(60).max(28800).optional().default(1500),
 });
@@ -39,6 +40,7 @@ const updateSessionSchema = z.object({
   roadmapId: z.string().uuid().optional().nullable(),
   taskId: z.string().trim().min(1).max(120).optional().nullable(),
   taskTitle: z.string().trim().max(300).optional().nullable(),
+  customTopic: z.string().trim().max(120).optional().nullable(),
 });
 
 const completeSessionSchema = z.object({
@@ -49,7 +51,14 @@ const completeSessionSchema = z.object({
   roadmapId: z.string().uuid().optional().nullable(),
   taskId: z.string().trim().min(1).max(120).optional().nullable(),
   taskTitle: z.string().trim().max(300).optional().nullable(),
+  customTopic: z.string().trim().max(120).optional().nullable(),
 });
+
+function normalizeOptionalTopic(value) {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed.slice(0, 120) : null;
+}
 
 function invalidateFocusCaches() {
   queryCache.invalidatePrefixes([
@@ -62,6 +71,7 @@ function invalidateFocusCaches() {
 
 async function startFocusSession(payload) {
   const istDate = getISTDateString();
+  const customTopic = normalizeOptionalTopic(payload.customTopic);
 
   const created = await prisma.$transaction(async (tx) => {
     await tx.studySession.updateMany({
@@ -71,9 +81,10 @@ async function startFocusSession(payload) {
 
     return tx.studySession.create({
       data: {
-        roadmapId: payload.roadmapId ?? null,
-        taskId: payload.taskId ?? null,
-        taskTitle: payload.taskTitle ?? null,
+        roadmapId: payload.roadmapId || null,
+        taskId: payload.taskId || null,
+        taskTitle: normalizeOptionalTopic(payload.taskTitle) || null,
+        customTopic,
         mode: payload.mode,
         targetSeconds: payload.targetSeconds,
         status: 'active',
@@ -189,6 +200,10 @@ router.post(
           roadmapId: body.roadmapId !== undefined ? body.roadmapId : existing.roadmapId,
           taskId: body.taskId !== undefined ? body.taskId : existing.taskId,
           taskTitle: body.taskTitle !== undefined ? body.taskTitle : existing.taskTitle,
+          customTopic:
+            body.customTopic !== undefined
+              ? normalizeOptionalTopic(body.customTopic)
+              : existing.customTopic,
         },
         include: {
           roadmap: { select: { id: true, title: true } },
@@ -200,6 +215,7 @@ router.post(
           roadmapId: body.roadmapId ?? null,
           taskId: body.taskId ?? null,
           taskTitle: body.taskTitle ?? null,
+          customTopic: normalizeOptionalTopic(body.customTopic),
           mode: body.mode,
           targetSeconds: body.targetSeconds,
           durationSeconds: body.durationSeconds ?? body.targetSeconds,
@@ -230,6 +246,9 @@ router.patch(
     }
 
     const data = { ...req.validatedBody };
+    if ('customTopic' in data) {
+      data.customTopic = normalizeOptionalTopic(data.customTopic);
+    }
     if (data.status === 'completed' && !existing.endedAt) {
       data.endedAt = new Date();
     }

@@ -195,7 +195,7 @@ export async function getAnalyticsData({ range = '30d', startDate, endDate }) {
       FROM (
         SELECT
           s."taskId",
-          COALESCE(NULLIF(TRIM(s."taskTitle"), ''), r."title", 'General Focus') AS "taskTitle",
+          COALESCE(NULLIF(TRIM(s."taskTitle"), ''), NULLIF(TRIM(s."customTopic"), ''), r."title", 'General Focus') AS "taskTitle",
           MAX(r."title") AS "roadmapTitle",
           COUNT(*) FILTER (WHERE s."status" = 'completed')::int AS "sessions",
           ROUND(COALESCE(SUM(s."durationSeconds") FILTER (WHERE s."status" = 'completed'), 0) / 60.0, 1)::float AS "totalMinutes"
@@ -203,7 +203,7 @@ export async function getAnalyticsData({ range = '30d', startDate, endDate }) {
         LEFT JOIN "Roadmap" r ON r."id" = s."roadmapId"
         WHERE s."istDate" BETWEEN ${rangeStart} AND ${rangeEnd}
           AND s."status" = 'completed'
-        GROUP BY s."taskId", COALESCE(NULLIF(TRIM(s."taskTitle"), ''), r."title", 'General Focus')
+        GROUP BY s."taskId", COALESCE(NULLIF(TRIM(s."taskTitle"), ''), NULLIF(TRIM(s."customTopic"), ''), r."title", 'General Focus')
         ORDER BY "totalMinutes" DESC
         LIMIT 12
       ) st

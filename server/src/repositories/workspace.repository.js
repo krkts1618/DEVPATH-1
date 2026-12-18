@@ -227,6 +227,7 @@ export async function getTodayWorkspace(istDate) {
       FROM "DailyPotd" dp
       JOIN "DsaProblem" p ON p."id" = dp."problemId"
       WHERE dp."istDate" = ${istDate}
+      ORDER BY dp."createdAt" ASC
       LIMIT 1
     ),
     active_project_cte AS (

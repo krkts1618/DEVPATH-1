@@ -53,10 +53,7 @@ router.get(
         streakService.getStreakSummary(istDate),
       ]);
 
-      let todayPotd = workspace.todayPotd;
-      if (!todayPotd) {
-        todayPotd = await potdService.getOrAssignTodayPotd(istDate);
-      }
+      const todayPotd = await potdService.getOrCreateTodayPotd(istDate);
 
       return {
         ...workspace,
