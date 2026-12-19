@@ -72,6 +72,7 @@ function invalidateFocusCaches() {
 async function startFocusSession(payload) {
   const istDate = getISTDateString();
   const customTopic = normalizeOptionalTopic(payload.customTopic);
+  const useCustomTopic = Boolean(customTopic);
 
   const created = await prisma.$transaction(async (tx) => {
     await tx.studySession.updateMany({
@@ -81,9 +82,9 @@ async function startFocusSession(payload) {
 
     return tx.studySession.create({
       data: {
-        roadmapId: payload.roadmapId || null,
-        taskId: payload.taskId || null,
-        taskTitle: normalizeOptionalTopic(payload.taskTitle) || null,
+        roadmapId: useCustomTopic ? null : payload.roadmapId || null,
+        taskId: useCustomTopic ? null : payload.taskId || null,
+        taskTitle: useCustomTopic ? null : normalizeOptionalTopic(payload.taskTitle) || null,
         customTopic,
         mode: payload.mode,
         targetSeconds: payload.targetSeconds,
@@ -124,6 +125,26 @@ router.get(
         take: q.limit,
       });
     });
+
+    res.json({ success: true, data: sessions });
+  })
+);
+
+router.get(
+  '/today',
+  asyncHandler(async (_req, res) => {
+    const istDate = getISTDateString();
+    const cacheKey = `${CACHE_PREFIXES.FOCUS}today:${istDate}`;
+    const sessions = await queryCache.getOrSet(cacheKey, () =>
+      prisma.studySession.findMany({
+        where: { istDate },
+        include: {
+          roadmap: { select: { id: true, title: true } },
+        },
+        orderBy: { startedAt: 'desc' },
+        take: 100,
+      })
+    );
 
     res.json({ success: true, data: sessions });
   })
@@ -182,12 +203,22 @@ router.post(
       targetId = active?.id || null;
     }
 
+    const hasCustomTopicField = body.customTopic !== undefined;
+    const normalizedCustomTopic = hasCustomTopicField
+      ? normalizeOptionalTopic(body.customTopic)
+      : undefined;
+
     let completedSession;
     if (targetId) {
       const existing = await prisma.studySession.findUnique({ where: { id: targetId } });
       if (!existing) {
         throw new AppError('Study session not found.', 404, 'NOT_FOUND');
       }
+      const resolvedCustomTopic = hasCustomTopicField
+        ? normalizedCustomTopic
+        : existing.customTopic;
+      const useCustomTopic = Boolean(resolvedCustomTopic);
+
       completedSession = await prisma.studySession.update({
         where: { id: targetId },
         data: {
@@ -197,25 +228,36 @@ router.post(
             body.durationSeconds !== undefined
               ? body.durationSeconds
               : existing.durationSeconds || body.targetSeconds,
-          roadmapId: body.roadmapId !== undefined ? body.roadmapId : existing.roadmapId,
-          taskId: body.taskId !== undefined ? body.taskId : existing.taskId,
-          taskTitle: body.taskTitle !== undefined ? body.taskTitle : existing.taskTitle,
-          customTopic:
-            body.customTopic !== undefined
-              ? normalizeOptionalTopic(body.customTopic)
-              : existing.customTopic,
+          roadmapId: useCustomTopic
+            ? null
+            : body.roadmapId !== undefined
+              ? body.roadmapId
+              : existing.roadmapId,
+          taskId: useCustomTopic
+            ? null
+            : body.taskId !== undefined
+              ? body.taskId
+              : existing.taskId,
+          taskTitle: useCustomTopic
+            ? null
+            : body.taskTitle !== undefined
+              ? body.taskTitle
+              : existing.taskTitle,
+          customTopic: resolvedCustomTopic,
         },
         include: {
           roadmap: { select: { id: true, title: true } },
         },
       });
     } else {
+      const useCustomTopic = Boolean(normalizedCustomTopic);
+
       completedSession = await prisma.studySession.create({
         data: {
-          roadmapId: body.roadmapId ?? null,
-          taskId: body.taskId ?? null,
-          taskTitle: body.taskTitle ?? null,
-          customTopic: normalizeOptionalTopic(body.customTopic),
+          roadmapId: useCustomTopic ? null : body.roadmapId ?? null,
+          taskId: useCustomTopic ? null : body.taskId ?? null,
+          taskTitle: useCustomTopic ? null : body.taskTitle ?? null,
+          customTopic: normalizedCustomTopic ?? null,
           mode: body.mode,
           targetSeconds: body.targetSeconds,
           durationSeconds: body.durationSeconds ?? body.targetSeconds,
@@ -248,6 +290,11 @@ router.patch(
     const data = { ...req.validatedBody };
     if ('customTopic' in data) {
       data.customTopic = normalizeOptionalTopic(data.customTopic);
+      if (data.customTopic) {
+        data.roadmapId = null;
+        data.taskId = null;
+        data.taskTitle = null;
+      }
     }
     if (data.status === 'completed' && !existing.endedAt) {
       data.endedAt = new Date();

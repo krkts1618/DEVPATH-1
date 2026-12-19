@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AudioLines,
   CheckCircle2,
@@ -15,6 +16,13 @@ import { AMBIENT_MODES } from '../lib/ambientAudio.js';
 import api, { extractErrorMessage, toastBus } from '../lib/api.js';
 import { getClientISTDateString } from '../lib/cacheStore.js';
 import useSWRQuery from '../lib/useSWRQuery.js';
+
+const CUSTOM_TOPIC_PRESETS = [
+  'DSA Practice',
+  'Watching Tutorials',
+  'Project Work',
+  'Revision',
+];
 
 function formatTimerClock(sec) {
   const hrs = Math.floor(sec / 3600);
@@ -57,6 +65,8 @@ export default function FocusTimerPage() {
     Boolean(customTopic && !linkedTask?.id && !timer.roadmapId)
   );
   const [customTopicDraft, setCustomTopicDraft] = useState(() => customTopic || '');
+  const [customTopicError, setCustomTopicError] = useState('');
+  const customTopicInputRef = useRef(null);
 
   useEffect(() => {
     if (linkedTask?.id || timer.roadmapId) {
@@ -141,6 +151,7 @@ export default function FocusTimerPage() {
     if (!value) {
       setCustomTopicMode(false);
       setCustomTopicDraft('');
+      setCustomTopicError('');
       configurePreset({
         roadmapId: null,
         roadmapTitle: null,
@@ -152,16 +163,19 @@ export default function FocusTimerPage() {
 
     if (value === '__custom__') {
       setCustomTopicMode(true);
+      setCustomTopicError('');
       configurePreset({
         roadmapId: null,
         roadmapTitle: null,
         linkedTask: null,
         customTopic: customTopicDraft.trim() || null,
       });
+      requestAnimationFrame(() => customTopicInputRef.current?.focus());
       return;
     }
 
     setCustomTopicMode(false);
+    setCustomTopicError('');
 
     if (value.startsWith('task:')) {
       const taskId = value.slice(5);
@@ -198,6 +212,39 @@ export default function FocusTimerPage() {
   const handleComplete = async () => {
     await completeSession('manual');
     refetchSessions();
+  };
+
+  const handleStartFocus = () => {
+    if (isPaused) {
+      resumeSession();
+      return;
+    }
+
+    if (selectedSelectorValue === '__custom__' && !customTopicDraft.trim()) {
+      setCustomTopicError('Enter a custom topic name or tap a preset chip below.');
+      toastBus.emit({
+        type: 'error',
+        title: 'Custom Topic Required',
+        message: 'Type what you are focusing on or select a quick preset.',
+      });
+      customTopicInputRef.current?.focus();
+      return;
+    }
+
+    setCustomTopicError('');
+    startSession({
+      mode: timer.mode,
+      targetSeconds: timer.targetSeconds,
+      breakSeconds: timer.breakSeconds,
+      presetLabel: timer.presetLabel,
+      roadmapId: timer.roadmapId,
+      roadmapTitle: timer.roadmapTitle,
+      linkedTask,
+      customTopic:
+        linkedTask?.id || timer.roadmapId
+          ? null
+          : customTopicDraft.trim() || customTopic?.trim() || null,
+    });
   };
 
   const handleMarkLinkedTaskComplete = async () => {
@@ -395,7 +442,7 @@ export default function FocusTimerPage() {
               className="w-full px-3 py-2 rounded-xl dp-card-alt text-xs text-[var(--dp-text)] disabled:opacity-60"
             >
               <option value="">General Focus (Unbound)</option>
-              <option value="__custom__">Custom / Off-Roadmap Topic</option>
+              <option value="__custom__">Custom Topic (Off-Roadmap)...</option>
               {todayTasks.length > 0 && (
                 <optgroup label="Today's Learning Queue">
                   {todayTasks.map((t) => (
@@ -416,43 +463,90 @@ export default function FocusTimerPage() {
                 </optgroup>
               )}
             </select>
-            {(customTopicMode || Boolean(customTopic?.trim())) && (
-              <div className="space-y-1">
-                <input
-                  type="text"
-                  maxLength={120}
-                  disabled={timer.status !== 'idle'}
-                  value={customTopicDraft}
-                  onChange={(e) => {
-                    const next = e.target.value.slice(0, 120);
-                    setCustomTopicDraft(next);
-                    configurePreset({
-                      roadmapId: null,
-                      roadmapTitle: null,
-                      linkedTask: null,
-                      customTopic: next || null,
-                    });
-                  }}
-                  onBlur={() => {
-                    const trimmed = customTopicDraft.trim().slice(0, 120);
-                    setCustomTopicDraft(trimmed);
-                    if (timer.status === 'idle') {
-                      configurePreset({
-                        roadmapId: null,
-                        roadmapTitle: null,
-                        linkedTask: null,
-                        customTopic: trimmed || null,
-                      });
-                    }
-                  }}
-                  placeholder="e.g., CP Upsolving, System Design, Resume Prep..."
-                  className="w-full px-3 py-2 rounded-xl dp-card-alt text-xs text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)]/60 focus:outline-none focus:border-[#3B8266] disabled:opacity-60"
-                />
-                <p className="text-[11px] text-[var(--dp-text-secondary)]">
-                  Tracks off-roadmap focus time in Today&apos;s Sessions and Analytics without selecting a roadmap or task.
-                </p>
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {(customTopicMode || Boolean(customTopic?.trim())) && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0, y: -4 }}
+                  animate={{ opacity: 1, height: 'auto', y: 0 }}
+                  exit={{ opacity: 0, height: 0, y: -4 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-1 space-y-2">
+                    <input
+                      ref={customTopicInputRef}
+                      type="text"
+                      maxLength={120}
+                      disabled={timer.status !== 'idle'}
+                      value={customTopicDraft}
+                      onChange={(e) => {
+                        const next = e.target.value.slice(0, 120);
+                        setCustomTopicDraft(next);
+                        if (next.trim()) setCustomTopicError('');
+                        configurePreset({
+                          roadmapId: null,
+                          roadmapTitle: null,
+                          linkedTask: null,
+                          customTopic: next || null,
+                        });
+                      }}
+                      onBlur={() => {
+                        const trimmed = customTopicDraft.trim().slice(0, 120);
+                        setCustomTopicDraft(trimmed);
+                        if (timer.status === 'idle') {
+                          configurePreset({
+                            roadmapId: null,
+                            roadmapTitle: null,
+                            linkedTask: null,
+                            customTopic: trimmed || null,
+                          });
+                        }
+                      }}
+                      placeholder="e.g., Solving DSA Problems, Watching Tutorials..."
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--dp-card)] border text-xs text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[#52A683]/45 focus:border-[#52A683] transition-all disabled:opacity-60 ${
+                        customTopicError
+                          ? 'border-[#D46A5E] ring-2 ring-[#D46A5E]/30'
+                          : 'border-[var(--dp-border)]'
+                      }`}
+                    />
+                    {customTopicError && (
+                      <p className="text-[11px] font-medium text-[#D46A5E]">
+                        {customTopicError}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {CUSTOM_TOPIC_PRESETS.map((preset) => {
+                        const isSelected = customTopicDraft.trim() === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            disabled={timer.status !== 'idle'}
+                            onClick={() => {
+                              setCustomTopicDraft(preset);
+                              setCustomTopicError('');
+                              configurePreset({
+                                roadmapId: null,
+                                roadmapTitle: null,
+                                linkedTask: null,
+                                customTopic: preset,
+                              });
+                            }}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer disabled:opacity-50 ${
+                              isSelected
+                                ? 'bg-[#3B8266]/20 border-[#52A683] text-[#52A683]'
+                                : 'dp-card-alt text-[var(--dp-text-secondary)] hover:text-[var(--dp-text)] hover:border-[#3B8266]/50'
+                            }`}
+                          >
+                            {preset}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Controls */}
@@ -468,23 +562,7 @@ export default function FocusTimerPage() {
             ) : (
               <button
                 type="button"
-                onClick={() =>
-                  isPaused
-                    ? resumeSession()
-                    : startSession({
-                        mode: timer.mode,
-                        targetSeconds: timer.targetSeconds,
-                        breakSeconds: timer.breakSeconds,
-                        presetLabel: timer.presetLabel,
-                        roadmapId: timer.roadmapId,
-                        roadmapTitle: timer.roadmapTitle,
-                        linkedTask,
-                        customTopic:
-                          linkedTask?.id || timer.roadmapId
-                            ? null
-                            : customTopicDraft.trim() || customTopic?.trim() || null,
-                      })
-                }
+                onClick={handleStartFocus}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#3B8266] hover:bg-[#52A683] text-white text-sm font-bold cursor-pointer"
               >
                 <Play className="w-4 h-4" /> {isPaused ? 'Resume' : 'Start Focus'}
