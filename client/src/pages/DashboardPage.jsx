@@ -302,7 +302,7 @@ export default function DashboardPage() {
           />
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#3B8266]/15 text-[#52A683] border border-[#3B8266]/30">
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#3B8266]/15 text-[#52A683] border border-[#3B8266]/30 whitespace-nowrap">
                 {formatISTDisplayDate(istDate)} • IST
               </span>
               {data?.isRestDay && (

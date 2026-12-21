@@ -163,21 +163,27 @@ export default function Sidebar({ mobileOpen, onClose }) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.16 }}
+            style={{ pointerEvents: mobileOpen ? 'auto' : 'none' }}
             className="fixed inset-0 z-50 lg:hidden flex"
           >
             <div
               className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              style={{ pointerEvents: mobileOpen ? 'auto' : 'none' }}
               onClick={onClose}
               aria-hidden="true"
             />
             <motion.aside
               initial={{ x: -280 }}
               animate={{ x: 0 }}
-              exit={{ x: -280 }}
-              transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
+              exit={{ x: -280, transition: { duration: 0.14 } }}
+              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+              style={{ pointerEvents: mobileOpen ? 'auto' : 'none' }}
               className="relative z-10 w-64 max-w-[82vw] h-full dp-card border-r border-t-0 border-b-0 border-l-0 flex flex-col shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation menu"
             >
               <SidebarContent
                 onClose={onClose}

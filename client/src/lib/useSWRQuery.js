@@ -2,15 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import api from './api.js';
 import cacheStore from './cacheStore.js';
 
+const inFlightRequests = new Map();
+
 /**
  * Stale-While-Revalidate hook backed by cacheStore (Map + localStorage).
- * Hydrates synchronously in 0ms if cached data exists, and silently revalidates
- * in the background. Automatically re-fetches when cacheStore invalidates its prefix.
+ * Hydrates synchronously in 0ms if cached data exists, deduplicates concurrent
+ * identical GETs, and silently revalidates when cacheStore invalidates prefixes.
  */
 export function useSWRQuery(
   key,
   fetcher,
-  { enabled = true, revalidateOnMount = true, ttlMs } = {}
+  { enabled = true, revalidateOnMount = true, ttlMs, keepPreviousData = false } = {}
 ) {
   const fetcherRef = useRef(fetcher);
   fetcherRef.current = fetcher;
@@ -28,27 +30,60 @@ export function useSWRQuery(
       return;
     }
     const cached = cacheStore.getSync(key);
-    setData(cached);
-  }, [key, enabled]);
-
-  const revalidate = useCallback(async () => {
-    if (!enabled || !key) return undefined;
-    setIsValidating(true);
-    setError(null);
-    try {
-      const result = fetcherRef.current
-        ? await fetcherRef.current()
-        : (await api.get(key)).data?.data;
-      cacheStore.set(key, result, ttlMs);
-      setData(result);
-      return result;
-    } catch (err) {
-      setError(err);
-      return undefined;
-    } finally {
-      setIsValidating(false);
+    if (cached !== undefined) {
+      setData(cached);
+    } else if (!keepPreviousData) {
+      setData(undefined);
     }
-  }, [key, enabled, ttlMs]);
+  }, [key, enabled, keepPreviousData]);
+
+  const revalidate = useCallback(
+    async ({ force = true } = {}) => {
+      if (!enabled || !key) return undefined;
+
+      if (!force && inFlightRequests.has(key)) {
+        setIsValidating(true);
+        try {
+          const shared = await inFlightRequests.get(key);
+          setData(shared);
+          return shared;
+        } catch (err) {
+          setError(err);
+          return undefined;
+        } finally {
+          setIsValidating(false);
+        }
+      }
+
+      setIsValidating(true);
+      setError(null);
+
+      const requestPromise = (async () => {
+        const result = fetcherRef.current
+          ? await fetcherRef.current()
+          : (await api.get(key)).data?.data;
+        cacheStore.set(key, result, ttlMs);
+        return result;
+      })();
+
+      inFlightRequests.set(key, requestPromise);
+
+      try {
+        const result = await requestPromise;
+        setData(result);
+        return result;
+      } catch (err) {
+        setError(err);
+        return undefined;
+      } finally {
+        if (inFlightRequests.get(key) === requestPromise) {
+          inFlightRequests.delete(key);
+        }
+        setIsValidating(false);
+      }
+    },
+    [key, enabled, ttlMs]
+  );
 
   useEffect(() => {
     if (!enabled || !key) return undefined;
@@ -59,12 +94,12 @@ export function useSWRQuery(
 
     const unsubInvalidate = cacheStore.onInvalidate((prefix) => {
       if (key.startsWith(prefix)) {
-        revalidate();
+        revalidate({ force: true });
       }
     });
 
     if (revalidateOnMount || cacheStore.getSync(key) === undefined) {
-      revalidate();
+      revalidate({ force: false });
     }
 
     return () => {
@@ -81,13 +116,15 @@ export function useSWRQuery(
     [key]
   );
 
+  const refetch = useCallback(() => revalidate({ force: true }), [revalidate]);
+
   return {
     data,
     error,
-    isLoading: enabled && data === undefined && isValidating,
+    isLoading: enabled && Boolean(key) && data === undefined && !error,
     isValidating,
     mutate,
-    refetch: revalidate,
+    refetch,
   };
 }
 

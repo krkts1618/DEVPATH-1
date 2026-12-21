@@ -74,7 +74,7 @@ function getInvalidationPrefixesForUrl(url = '') {
     return ['/projects', '/workspace', '/notes'];
   }
   if (url.startsWith('/focus')) {
-    return ['/focus', '/analytics', '/calendar'];
+    return ['/focus', '/analytics', '/calendar', '/workspace'];
   }
   if (url.startsWith('/calendar')) {
     return ['/calendar', '/workspace'];

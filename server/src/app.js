@@ -47,7 +47,15 @@ const apiLimiter = rateLimit({
   },
 });
 
-app.use('/api', apiLimiter, apiRoutes);
+app.use(
+  '/api',
+  (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  },
+  apiLimiter,
+  apiRoutes
+);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -300,19 +300,50 @@ export async function getPlannerForDate(istDate = getISTDateString()) {
       !t.isCompleted && (t.scheduledDate < istDate || (t.carryForwardCount || 0) > 0),
   }));
 
-  const overdueCount = await prisma.roadmapTask.count({
-    where: {
-      isCompleted: false,
-      scheduledDate: { lt: istDate },
-      roadmap: { status: 'active' },
-    },
-  });
+  const [overdueCount, rawOverdueTasks] = await Promise.all([
+    prisma.roadmapTask.count({
+      where: {
+        isCompleted: false,
+        scheduledDate: { lt: istDate },
+        roadmap: { status: 'active' },
+      },
+    }),
+    prisma.roadmapTask.findMany({
+      where: {
+        isCompleted: false,
+        scheduledDate: { lt: istDate },
+        roadmap: { status: 'active' },
+      },
+      include: {
+        roadmap: { select: { id: true, title: true } },
+        roadmapDay: {
+          select: {
+            id: true,
+            dayNumber: true,
+            title: true,
+          },
+        },
+      },
+      orderBy: [
+        { scheduledDate: 'asc' },
+        { roadmapDay: { dayNumber: 'asc' } },
+        { title: 'asc' },
+      ],
+      take: 30,
+    }),
+  ]);
+
+  const overdueTasks = rawOverdueTasks.map((t) => ({
+    ...t,
+    isCarriedForward: true,
+  }));
 
   return {
     istDate,
     roadmapTasks,
     personalTasks,
     overdueCount,
+    overdueTasks,
   };
 }
 

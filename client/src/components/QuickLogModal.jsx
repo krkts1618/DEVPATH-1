@@ -219,6 +219,9 @@ export default function QuickLogModal() {
           onClick={closeQuickLog}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quick-log-modal-title"
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -233,7 +236,10 @@ export default function QuickLogModal() {
                   <Zap className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[var(--dp-text)]">
+                  <h2
+                    id="quick-log-modal-title"
+                    className="text-base font-bold text-[var(--dp-text)]"
+                  >
                     Quick Log
                   </h2>
                   <p className="text-[11px] text-[var(--dp-text-secondary)]">

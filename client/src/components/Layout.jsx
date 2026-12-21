@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import useEscapeKey from '../hooks/useEscapeKey.js';
 import CommandPalette from './CommandPalette.jsx';
 import { PageTransition } from './MotionPrimitives.jsx';
@@ -48,11 +47,9 @@ export default function Layout() {
         />
 
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 max-w-7xl w-full mx-auto min-w-0">
-          <AnimatePresence mode="wait">
-            <PageTransition key={location.pathname}>
-              <Outlet />
-            </PageTransition>
-          </AnimatePresence>
+          <PageTransition key={location.pathname}>
+            <Outlet />
+          </PageTransition>
         </main>
       </div>
 

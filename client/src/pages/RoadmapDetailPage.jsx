@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   ChevronDown,
   ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
   FileText,
   FolderPlus,
   Plus,
@@ -20,7 +22,10 @@ import useSWRQuery from '../lib/useSWRQuery.js';
 
 export default function RoadmapDetailPage() {
   const { id } = useParams();
-  const [collapsedModules, setCollapsedModules] = useState({});
+  const [expandedModules, setExpandedModules] = useState({});
+  const [expandedCompletedDays, setExpandedCompletedDays] = useState({});
+  const [openAddTaskDays, setOpenAddTaskDays] = useState({});
+  const initializedRoadmapIdRef = useRef(null);
 
   // Quick-Add Module state
   const [newModuleTitle, setNewModuleTitle] = useState('');
@@ -43,11 +48,48 @@ export default function RoadmapDetailPage() {
     async () => (await api.get(`/roadmaps/${id}`)).data.data
   );
 
-  const toggleModuleCollapse = (moduleId) => {
-    setCollapsedModules((prev) => ({
+  // Collapse large roadmaps cleanly: auto-expand only the active/first module once per roadmap load
+  useEffect(() => {
+    if (!roadmap?.id || !Array.isArray(roadmap.modules)) return;
+    if (initializedRoadmapIdRef.current === roadmap.id) return;
+    initializedRoadmapIdRef.current = roadmap.id;
+
+    const firstIncompleteMod =
+      roadmap.modules.find((mod) => (mod.days || []).some((d) => !d.isCompleted)) ||
+      roadmap.modules[0];
+
+    setExpandedModules(firstIncompleteMod ? { [firstIncompleteMod.id]: true } : {});
+    setExpandedCompletedDays({});
+    setOpenAddTaskDays({});
+  }, [roadmap]);
+
+  const toggleModuleExpand = (moduleId) => {
+    setExpandedModules((prev) => ({
       ...prev,
       [moduleId]: !prev[moduleId],
     }));
+  };
+
+  const handleExpandAllModules = () => {
+    const next = {};
+    (roadmap?.modules || []).forEach((m) => {
+      next[m.id] = true;
+    });
+    setExpandedModules(next);
+  };
+
+  const handleCollapseAllModules = () => {
+    setExpandedModules({});
+  };
+
+  const handleToggleDayAddForm = (dayId) => {
+    setOpenAddTaskDays((prev) => {
+      const nextOpen = !prev[dayId];
+      if (nextOpen) {
+        requestAnimationFrame(() => taskInputRefs.current[dayId]?.focus());
+      }
+      return { ...prev, [dayId]: nextOpen };
+    });
   };
 
   const handleToggleTask = async (dayId, task) => {
@@ -318,10 +360,37 @@ export default function RoadmapDetailPage() {
         </button>
       </form>
 
+      {/* Collapsible Modules Header + Controls */}
+      {(roadmap.modules || []).length > 1 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+          <p className="text-xs text-[var(--dp-text-secondary)]">
+            Showing {Object.values(expandedModules).filter(Boolean).length} of{' '}
+            {roadmap.modules.length} modules expanded (active module opens automatically)
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleExpandAllModules}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl dp-card text-xs font-medium text-[var(--dp-text-secondary)] hover:text-[#52A683] cursor-pointer"
+            >
+              <ChevronsUpDown className="w-3.5 h-3.5" /> Expand All
+            </button>
+            <button
+              type="button"
+              onClick={handleCollapseAllModules}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl dp-card text-xs font-medium text-[var(--dp-text-secondary)] hover:text-[var(--dp-text)] cursor-pointer"
+            >
+              <ChevronsDownUp className="w-3.5 h-3.5" /> Collapse All
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Collapsible Modules */}
       <div className="space-y-4">
         {(roadmap.modules || []).map((mod) => {
-          const isCollapsed = Boolean(collapsedModules[mod.id]);
+          const isExpanded = Boolean(expandedModules[mod.id]);
+          const isCollapsed = !isExpanded;
           const modCompleted = mod.days.filter((d) => d.isCompleted).length;
 
           return (
@@ -333,8 +402,9 @@ export default function RoadmapDetailPage() {
               <div className="px-5 py-4 flex items-center justify-between gap-3 bg-[var(--dp-card-alt)]/40 border-b border-[var(--dp-border)]">
                 <button
                   type="button"
-                  onClick={() => toggleModuleCollapse(mod.id)}
+                  onClick={() => toggleModuleExpand(mod.id)}
                   className="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer"
+                  aria-expanded={isExpanded}
                 >
                   {isCollapsed ? (
                     <ChevronRight className="w-4 h-4 text-[#52A683] shrink-0" />
@@ -351,140 +421,177 @@ export default function RoadmapDetailPage() {
                 </span>
               </div>
 
-              {!isCollapsed && (
+              {isExpanded && (
                 <div>
                   <div className="divide-y divide-[var(--dp-border)]">
-                    {mod.days.map((day) => (
-                      <div key={day.id} className="p-4 sm:p-5 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div
-                            onClick={() => handleToggleDay(day)}
-                            className="flex items-center gap-2.5 text-left cursor-pointer"
-                          >
-                            <AnimatedCheckbox
-                              checked={day.isCompleted}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleToggleDay(day);
-                              }}
-                            />
-                            <span className="text-xs font-mono px-2 py-0.5 rounded dp-card-alt text-[#52A683]">
-                              Day {day.dayNumber}
-                            </span>
-                            <span
-                              className={`text-sm font-semibold ${
-                                day.isCompleted
-                                  ? 'line-through text-[var(--dp-text-secondary)]'
-                                  : 'text-[var(--dp-text)]'
-                              }`}
+                    {mod.days.map((day) => {
+                      const showTasks =
+                        !day.isCompleted || Boolean(expandedCompletedDays[day.id]);
+                      const isAddFormOpen = Boolean(openAddTaskDays[day.id]);
+
+                      return (
+                        <div key={day.id} className="p-4 sm:p-5 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div
+                              onClick={() => handleToggleDay(day)}
+                              className="flex items-center gap-2.5 text-left cursor-pointer min-w-0"
                             >
-                              {day.title}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md dp-card-alt text-[var(--dp-text-secondary)]">
-                              {day.tasks.filter((t) => t.isCompleted).length}/{day.tasks.length} checkups
-                            </span>
-                            <Link
-                              to={`/notes?roadmapId=${roadmap.id}&dayId=${day.id}&new=1&title=${encodeURIComponent(day.title)}`}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg dp-card-alt text-xs text-[var(--dp-text-secondary)] hover:text-[#52A683]"
-                            >
-                              <FileText className="w-3.5 h-3.5" /> Notes
-                            </Link>
-                          </div>
-                        </div>
-
-                        <div className="pl-7 space-y-2">
-                          <AnimatePresence initial={false}>
-                            {day.tasks.map((task) => (
-                              <TaskCheckupRow
-                                key={task.id}
-                                task={task}
-                                showScheduledDate
-                                onToggle={(clickedTask) =>
-                                  handleToggleTask(day.id, clickedTask)
-                                }
-                              />
-                            ))}
-                          </AnimatePresence>
-
-                          {/* Inline Quick-Add Task Bar (Enter keeps focus for rapid entry) */}
-                          <form
-                            onSubmit={(e) => handleQuickAddTask(e, day.id)}
-                            className="dp-card rounded-xl p-2.5 space-y-2"
-                          >
-                            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                              <input
-                                ref={(el) => {
-                                  taskInputRefs.current[day.id] = el;
+                              <AnimatedCheckbox
+                                checked={day.isCompleted}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleToggleDay(day);
                                 }}
-                                type="text"
-                                value={taskTitleByDay[day.id] || ''}
-                                onChange={(e) =>
-                                  setTaskTitleByDay((prev) => ({
-                                    ...prev,
-                                    [day.id]: e.target.value,
-                                  }))
-                                }
-                                placeholder="+ Quick-add checkup title (press Enter to add next)..."
-                                className="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)] focus:outline-none focus:border-[#3B8266]"
                               />
-                              <select
-                                value={taskTypeByDay[day.id] || 'code'}
-                                onChange={(e) =>
-                                  setTaskTypeByDay((prev) => ({
-                                    ...prev,
-                                    [day.id]: e.target.value,
-                                  }))
-                                }
-                                className="px-2.5 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text)]"
+                              <span className="text-xs font-mono px-2 py-0.5 rounded dp-card-alt text-[#52A683] shrink-0">
+                                Day {day.dayNumber}
+                              </span>
+                              <span
+                                className={`text-sm font-semibold break-words ${
+                                  day.isCompleted
+                                    ? 'line-through text-[var(--dp-text-secondary)]'
+                                    : 'text-[var(--dp-text)]'
+                                }`}
                               >
-                                <option value="code">code</option>
-                                <option value="practice">practice</option>
-                                <option value="learn">learn</option>
-                                <option value="study">study</option>
-                                <option value="project">project</option>
-                                <option value="vocab">vocab</option>
-                              </select>
-                              <input
-                                type="number"
-                                min={5}
-                                max={240}
-                                value={taskMinutesByDay[day.id] ?? 25}
-                                onChange={(e) =>
-                                  setTaskMinutesByDay((prev) => ({
-                                    ...prev,
-                                    [day.id]: e.target.value,
-                                  }))
-                                }
-                                className="w-16 px-2 py-1.5 rounded-lg dp-card-alt text-xs font-mono text-[var(--dp-text)]"
-                                title="Estimated minutes"
-                              />
-                              <button
-                                type="submit"
-                                disabled={!(taskTitleByDay[day.id] || '').trim()}
-                                className="px-3 py-1.5 rounded-lg bg-[#3B8266] hover:bg-[#52A683] text-white text-xs font-semibold disabled:opacity-40 cursor-pointer"
-                              >
-                                Add
-                              </button>
+                                {day.title}
+                              </span>
                             </div>
-                            <input
-                              type="text"
-                              value={taskDescByDay[day.id] || ''}
-                              onChange={(e) =>
-                                setTaskDescByDay((prev) => ({
-                                  ...prev,
-                                  [day.id]: e.target.value,
-                                }))
-                              }
-                              placeholder="Optional checkup context / acceptance criteria..."
-                              className="w-full px-3 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text-secondary)] placeholder:text-[var(--dp-text-secondary)]/70 focus:outline-none focus:border-[#3B8266]"
-                            />
-                          </form>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md dp-card-alt text-[var(--dp-text-secondary)]">
+                                {day.tasks.filter((t) => t.isCompleted).length}/
+                                {day.tasks.length} checkups
+                              </span>
+                              {day.isCompleted && day.tasks.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedCompletedDays((prev) => ({
+                                      ...prev,
+                                      [day.id]: !prev[day.id],
+                                    }))
+                                  }
+                                  className="px-2.5 py-1 rounded-lg dp-card-alt text-xs text-[#52A683] hover:underline cursor-pointer"
+                                >
+                                  {showTasks ? 'Hide checkups' : 'Show checkups'}
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleToggleDayAddForm(day.id)}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
+                                  isAddFormOpen
+                                    ? 'bg-[#3B8266]/20 text-[#52A683] border border-[#3B8266]/40'
+                                    : 'dp-card-alt text-[var(--dp-text-secondary)] hover:text-[#52A683]'
+                                }`}
+                              >
+                                <Plus className="w-3.5 h-3.5" /> Add checkup
+                              </button>
+                              <Link
+                                to={`/notes?roadmapId=${roadmap.id}&dayId=${day.id}&new=1&title=${encodeURIComponent(day.title)}`}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg dp-card-alt text-xs text-[var(--dp-text-secondary)] hover:text-[#52A683]"
+                              >
+                                <FileText className="w-3.5 h-3.5" /> Notes
+                              </Link>
+                            </div>
+                          </div>
+
+                          {(showTasks || isAddFormOpen) && (
+                            <div className="pl-7 space-y-2">
+                              {showTasks && (
+                                <AnimatePresence initial={false}>
+                                  {day.tasks.map((task) => (
+                                    <TaskCheckupRow
+                                      key={task.id}
+                                      task={task}
+                                      showScheduledDate
+                                      onToggle={(clickedTask) =>
+                                        handleToggleTask(day.id, clickedTask)
+                                      }
+                                    />
+                                  ))}
+                                </AnimatePresence>
+                              )}
+
+                              {isAddFormOpen && (
+                                <form
+                                  onSubmit={(e) => handleQuickAddTask(e, day.id)}
+                                  className="dp-card rounded-xl p-2.5 space-y-2"
+                                >
+                                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                                    <input
+                                      ref={(el) => {
+                                        taskInputRefs.current[day.id] = el;
+                                      }}
+                                      type="text"
+                                      value={taskTitleByDay[day.id] || ''}
+                                      onChange={(e) =>
+                                        setTaskTitleByDay((prev) => ({
+                                          ...prev,
+                                          [day.id]: e.target.value,
+                                        }))
+                                      }
+                                      placeholder="+ Quick-add checkup title (press Enter to add next)..."
+                                      className="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)] focus:outline-none focus:border-[#3B8266]"
+                                    />
+                                    <select
+                                      value={taskTypeByDay[day.id] || 'code'}
+                                      onChange={(e) =>
+                                        setTaskTypeByDay((prev) => ({
+                                          ...prev,
+                                          [day.id]: e.target.value,
+                                        }))
+                                      }
+                                      className="px-2.5 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text)]"
+                                    >
+                                      <option value="code">code</option>
+                                      <option value="practice">practice</option>
+                                      <option value="learn">learn</option>
+                                      <option value="study">study</option>
+                                      <option value="project">project</option>
+                                      <option value="vocab">vocab</option>
+                                    </select>
+                                    <input
+                                      type="number"
+                                      min={5}
+                                      max={240}
+                                      value={taskMinutesByDay[day.id] ?? 25}
+                                      onChange={(e) =>
+                                        setTaskMinutesByDay((prev) => ({
+                                          ...prev,
+                                          [day.id]: e.target.value,
+                                        }))
+                                      }
+                                      className="w-16 px-2 py-1.5 rounded-lg dp-card-alt text-xs font-mono text-[var(--dp-text)]"
+                                      title="Estimated minutes"
+                                    />
+                                    <button
+                                      type="submit"
+                                      disabled={!(taskTitleByDay[day.id] || '').trim()}
+                                      className="px-3 py-1.5 rounded-lg bg-[#3B8266] hover:bg-[#52A683] text-white text-xs font-semibold disabled:opacity-40 cursor-pointer"
+                                    >
+                                      Add
+                                    </button>
+                                  </div>
+                                  <input
+                                    type="text"
+                                    value={taskDescByDay[day.id] || ''}
+                                    onChange={(e) =>
+                                      setTaskDescByDay((prev) => ({
+                                        ...prev,
+                                        [day.id]: e.target.value,
+                                      }))
+                                    }
+                                    placeholder="Optional checkup context / acceptance criteria..."
+                                    className="w-full px-3 py-1.5 rounded-lg dp-card-alt text-xs text-[var(--dp-text-secondary)] placeholder:text-[var(--dp-text-secondary)]/70 focus:outline-none focus:border-[#3B8266]"
+                                  />
+                                </form>
+                              )}
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
 
                   {/* Inline Quick-Add Day Bar inside each module */}

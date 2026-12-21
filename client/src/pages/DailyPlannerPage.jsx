@@ -28,6 +28,7 @@ import {
 import useSWRQuery from '../lib/useSWRQuery.js';
 
 export default function DailyPlannerPage() {
+  const todayIST = getClientISTDateString();
   const [selectedDate, setSelectedDate] = useState(getClientISTDateString);
   const { startTaskFocus, linkedTask, isRunning, isPaused } = useTimer();
   const dayOfWeek = getClientISTDayOfWeek(selectedDate);
@@ -39,6 +40,7 @@ export default function DailyPlannerPage() {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [newTaskPriority, setNewTaskPriority] = useState('medium');
   const [rebalancing, setRebalancing] = useState(false);
+  const [showOverdueTasks, setShowOverdueTasks] = useState(false);
 
   // Sunday Assessment form
   const [topic, setTopic] = useState('');
@@ -54,7 +56,7 @@ export default function DailyPlannerPage() {
       return res.data.data;
     });
 
-  const { data: workspace } = useSWRQuery(
+  const { data: workspace, mutate: mutateWorkspace, refetch: refetchWorkspace } = useSWRQuery(
     `/workspace/today?date=${selectedDate}`,
     async () => (await api.get(`/workspace/today?date=${selectedDate}`)).data.data
   );
@@ -68,12 +70,36 @@ export default function DailyPlannerPage() {
   const handleToggleRoadmapTask = async (task) => {
     const nextCompleted = !task.isCompleted;
     const prev = planner;
+    const prevWorkspace = workspace;
     mutatePlanner((curr) =>
       curr
         ? {
             ...curr,
-            roadmapTasks: curr.roadmapTasks.map((t) =>
+            roadmapTasks: (curr.roadmapTasks || []).map((t) =>
               t.id === task.id ? { ...t, isCompleted: nextCompleted } : t
+            ),
+            overdueTasks: (curr.overdueTasks || []).map((t) =>
+              t.id === task.id ? { ...t, isCompleted: nextCompleted } : t
+            ),
+          }
+        : curr
+    );
+    mutateWorkspace((curr) =>
+      curr
+        ? {
+            ...curr,
+            activeRoadmaps: (curr.activeRoadmaps || []).map((rm) =>
+              rm.nextDay
+                ? {
+                    ...rm,
+                    nextDay: {
+                      ...rm.nextDay,
+                      tasks: (rm.nextDay.tasks || []).map((t) =>
+                        t.id === task.id ? { ...t, isCompleted: nextCompleted } : t
+                      ),
+                    },
+                  }
+                : rm
             ),
           }
         : curr
@@ -84,8 +110,10 @@ export default function DailyPlannerPage() {
         isCompleted: nextCompleted,
       });
       refetchPlanner();
+      refetchWorkspace();
     } catch (err) {
       mutatePlanner(prev);
+      mutateWorkspace(prevWorkspace);
       toastBus.emit({
         type: 'error',
         title: 'Toggle Failed',
@@ -96,11 +124,40 @@ export default function DailyPlannerPage() {
 
   const handlePostponeRoadmapTask = async (task) => {
     const prev = planner;
+    const prevWorkspace = workspace;
     mutatePlanner((curr) =>
       curr
         ? {
             ...curr,
-            roadmapTasks: curr.roadmapTasks.filter((t) => t.id !== task.id),
+            roadmapTasks: (curr.roadmapTasks || []).filter((t) => t.id !== task.id),
+            overdueTasks: (curr.overdueTasks || []).filter((t) => t.id !== task.id),
+          }
+        : curr
+    );
+    mutateWorkspace((curr) =>
+      curr
+        ? {
+            ...curr,
+            activeRoadmaps: (curr.activeRoadmaps || []).map((rm) =>
+              rm.nextDay
+                ? {
+                    ...rm,
+                    nextDay: {
+                      ...rm.nextDay,
+                      isCarriedForward: true,
+                      tasks: (rm.nextDay.tasks || []).map((t) =>
+                        t.id === task.id
+                          ? {
+                              ...t,
+                              isCarriedForward: true,
+                              carryForwardCount: (t.carryForwardCount || 0) + 1,
+                            }
+                          : t
+                      ),
+                    },
+                  }
+                : rm
+            ),
           }
         : curr
     );
@@ -108,6 +165,7 @@ export default function DailyPlannerPage() {
     try {
       await api.post(`/tasks/${task.id}/postpone`, {});
       refetchPlanner();
+      refetchWorkspace();
       toastBus.emit({
         type: 'info',
         title: 'Task Postponed',
@@ -115,6 +173,7 @@ export default function DailyPlannerPage() {
       });
     } catch (err) {
       mutatePlanner(prev);
+      mutateWorkspace(prevWorkspace);
       toastBus.emit({
         type: 'error',
         title: 'Postpone Failed',
@@ -279,7 +338,22 @@ export default function DailyPlannerPage() {
   const roadmapTasks = planner?.roadmapTasks ?? [];
   const personalTasks = planner?.personalTasks ?? [];
   const overdueCount = planner?.overdueCount ?? 0;
+  const overdueTasks = planner?.overdueTasks ?? [];
   const displayWeekKey = weekendData?.weekKey || fallbackWeekKey;
+  const activeProgressionTasks =
+    selectedDate === todayIST
+      ? (workspace?.activeRoadmaps || []).flatMap((rm) =>
+          (rm.nextDay?.tasks || []).map((t) => ({
+            ...t,
+            roadmap: { id: rm.id, title: rm.title },
+            roadmapDay: {
+              id: rm.nextDay.id,
+              dayNumber: rm.nextDay.dayNumber,
+              title: rm.nextDay.title,
+            },
+          }))
+        )
+      : [];
 
   return (
     <div className="space-y-6">
@@ -352,7 +426,7 @@ export default function DailyPlannerPage() {
             <RefreshCw className={`w-3.5 h-3.5 ${rebalancing ? 'animate-spin' : ''}`} />
             Rebalance Overdue Queue
             {overdueCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 rounded-full bg-black/25 font-mono text-[10px]">
+              <span className="ml-1 px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/25 font-mono text-[11px] font-bold">
                 {overdueCount}
               </span>
             )}
@@ -469,21 +543,25 @@ export default function DailyPlannerPage() {
             onSubmit={handleSubmitAssessment}
             className="dp-card rounded-2xl p-6 space-y-4 border-[#3B8266]/40"
           >
-            <div className="flex flex-wrap items-center gap-2.5">
-              <CalendarCheck2 className="w-5 h-5 text-[#52A683]" />
-              <h2 className="text-base font-bold text-[var(--dp-text)]">
-                Sunday Topic Self-Assessment
-              </h2>
-              {displayWeekKey && (
-                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full dp-card-alt text-[#52A683] border border-[#3B8266]/30">
-                  {displayWeekKey}
-                </span>
-              )}
-              {(weekendData?.assessments?.length ?? 0) > 0 && (
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#3B8266]/15 text-[#52A683]">
-                  {weekendData.assessments.length} logged
-                </span>
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <CalendarCheck2 className="w-5 h-5 text-[#52A683] shrink-0" />
+                <h2 className="text-base font-bold text-[var(--dp-text)]">
+                  Sunday Topic Self-Assessment
+                </h2>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                {displayWeekKey && (
+                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full dp-card-alt text-[#52A683] border border-[#3B8266]/30 whitespace-nowrap">
+                    {displayWeekKey}
+                  </span>
+                )}
+                {(weekendData?.assessments?.length ?? 0) > 0 && (
+                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#3B8266]/15 border border-[#3B8266]/30 text-[#52A683] whitespace-nowrap">
+                    {weekendData.assessments.length} logged
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -586,20 +664,58 @@ export default function DailyPlannerPage() {
       {/* Main Queue + Personal Tasks (Always accessible) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="dp-card rounded-2xl p-5 space-y-4 min-w-0">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-[var(--dp-text)]">
               Scheduled Roadmap Tasks ({roadmapTasks.length})
             </h2>
             {overdueCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-xs font-mono text-[#D46A5E]">
-                <ShieldAlert className="w-3.5 h-3.5" /> {overdueCount} overdue
-              </span>
+              <button
+                type="button"
+                onClick={() => setShowOverdueTasks((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D46A5E]/15 border border-[#D46A5E]/35 text-xs font-mono font-semibold text-[#D46A5E] hover:bg-[#D46A5E]/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                title="View carried/overdue tasks"
+              >
+                <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                {overdueCount} overdue
+              </button>
             )}
           </div>
 
           {roadmapTasks.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[var(--dp-text-secondary)]">
-              No roadmap tasks scheduled specifically for {selectedDate}.
+            <div className="space-y-4">
+              {activeProgressionTasks.length > 0 ? (
+                <div className="space-y-2.5">
+                  <p className="text-xs text-[var(--dp-text-secondary)]">
+                    No tasks dated specifically for {selectedDate}. Showing Today&apos;s Active Progression Queue:
+                  </p>
+                  {activeProgressionTasks.map((task) => (
+                    <TaskCheckupRow
+                      key={task.id}
+                      task={task}
+                      subtitleMeta={`${task.roadmap?.title} • Day ${task.roadmapDay?.dayNumber}`}
+                      isFocusing={(isRunning || isPaused) && linkedTask?.id === task.id}
+                      onFocus={(clickedTask) =>
+                        startTaskFocus(
+                          {
+                            id: clickedTask.id,
+                            title: clickedTask.title,
+                            roadmapId: clickedTask.roadmapId || clickedTask.roadmap?.id || null,
+                            roadmapTitle: clickedTask.roadmap?.title || null,
+                            taskSource: 'roadmap',
+                          },
+                          25
+                        )
+                      }
+                      onToggle={handleToggleRoadmapTask}
+                      onPostpone={handlePostponeRoadmapTask}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="py-6 text-center text-xs text-[var(--dp-text-secondary)]">
+                  No roadmap tasks scheduled specifically for {selectedDate}.
+                </div>
+              )}
             </div>
           ) : (
             <div className="space-y-2.5">
@@ -625,6 +741,35 @@ export default function DailyPlannerPage() {
                   onPostpone={handlePostponeRoadmapTask}
                 />
               ))}
+            </div>
+          )}
+
+          {overdueCount > 0 && showOverdueTasks && overdueTasks.length > 0 && (
+            <div className="pt-3 border-t border-[var(--dp-border)] space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[#D46A5E]">
+                  Overdue Queue Preview ({overdueTasks.length} of {overdueCount})
+                </p>
+                <button
+                  type="button"
+                  onClick={handleRebalance}
+                  disabled={rebalancing}
+                  className="text-xs font-semibold text-[#52A683] hover:underline cursor-pointer disabled:opacity-50"
+                >
+                  Rebalance all →
+                </button>
+              </div>
+              <div className="space-y-2 max-h-72 overflow-y-auto">
+                {overdueTasks.map((task) => (
+                  <TaskCheckupRow
+                    key={task.id}
+                    task={task}
+                    subtitleMeta={`${task.roadmap?.title} • Day ${task.roadmapDay?.dayNumber} • ${task.scheduledDate}`}
+                    onToggle={handleToggleRoadmapTask}
+                    onPostpone={handlePostponeRoadmapTask}
+                  />
+                ))}
+              </div>
             </div>
           )}
         </div>

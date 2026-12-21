@@ -119,14 +119,17 @@ export default function AnalyticsPage() {
             {summary.dsaSolved ?? 0}
           </p>
         </div>
-        <div className="dp-card rounded-2xl p-4 flex items-center justify-between">
-          <div>
+        <div className="dp-card rounded-2xl p-4 flex items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
             <p className="text-xs text-[var(--dp-text-secondary)]">Streak & Freezes</p>
-            <p className="text-lg font-bold font-mono text-[var(--dp-text)] mt-1">
-              {streak.currentStreak}d • {streak.freezes?.used ?? 0} used / {streak.freezes?.remaining ?? 4} left
+            <p className="text-base sm:text-lg font-bold font-mono text-[var(--dp-text)] mt-1 flex flex-wrap items-baseline gap-x-1.5">
+              <span className="whitespace-nowrap">{streak.currentStreak}d</span>
+              <span className="text-xs sm:text-sm text-[#52A683] whitespace-nowrap">
+                {streak.freezes?.used ?? 0} used / {streak.freezes?.remaining ?? 4} left
+              </span>
             </p>
           </div>
-          <div className="flex flex-col items-end gap-1 text-[#52A683]">
+          <div className="flex flex-col items-end gap-1 text-[#52A683] shrink-0">
             <Flame className="w-4 h-4" />
             <ShieldCheck className="w-4 h-4" />
           </div>

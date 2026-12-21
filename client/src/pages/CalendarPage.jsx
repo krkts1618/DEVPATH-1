@@ -55,17 +55,26 @@ export default function CalendarPage() {
   const [selectedDay, setSelectedDay] = useState(todayIST);
 
   const monthKey = anchorDate.slice(0, 7);
-  const bounds = useMemo(() => {
-    return viewMode === 'month'
-      ? getMonthCalendarBounds(monthKey)
-      : getWeekBounds(anchorDate);
-  }, [viewMode, monthKey, anchorDate]);
+  const monthBounds = useMemo(() => getMonthCalendarBounds(monthKey), [monthKey]);
+  const weekBounds = useMemo(() => getWeekBounds(anchorDate), [anchorDate]);
+
+  const bounds = viewMode === 'month' ? monthBounds : weekBounds;
+
+  // Always cover at least the active month bounds so switching Month <-> Week
+  // reuses identical data with zero flash or count discrepancy.
+  const fetchBounds = useMemo(() => {
+    const start =
+      bounds.start < monthBounds.start ? bounds.start : monthBounds.start;
+    const end = bounds.end > monthBounds.end ? bounds.end : monthBounds.end;
+    return { start, end };
+  }, [bounds.start, bounds.end, monthBounds.start, monthBounds.end]);
 
   const { data, isLoading } = useSWRQuery(
-    `/calendar?start=${bounds.start}&end=${bounds.end}`,
+    `/calendar?start=${fetchBounds.start}&end=${fetchBounds.end}`,
     async () =>
-      (await api.get(`/calendar?start=${bounds.start}&end=${bounds.end}`)).data
-        .data
+      (await api.get(`/calendar?start=${fetchBounds.start}&end=${fetchBounds.end}`))
+        .data.data,
+    { keepPreviousData: true }
   );
 
   const byDate = useMemo(() => {
@@ -99,6 +108,7 @@ export default function CalendarPage() {
   const handleNavigate = (dir) => {
     if (viewMode === 'week') {
       setAnchorDate((d) => addClientISTDays(d, dir * 7));
+      setSelectedDay((d) => addClientISTDays(d, dir * 7));
     } else {
       const [y, m] = monthKey.split('-').map(Number);
       const next = new Date(Date.UTC(y, m - 1 + dir, 1));
@@ -145,7 +155,12 @@ export default function CalendarPage() {
               <button
                 key={mode}
                 type="button"
-                onClick={() => setViewMode(mode)}
+                onClick={() => {
+                  if (mode === 'week' && selectedDay) {
+                    setAnchorDate(selectedDay);
+                  }
+                  setViewMode(mode);
+                }}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize cursor-pointer ${
                   viewMode === mode
                     ? 'bg-[#3B8266] text-white'
@@ -308,9 +323,11 @@ export default function CalendarPage() {
 
           <div className="space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--dp-text-secondary)]">
-              Scheduled Roadmap Tasks ({selectedBucket.roadmapTasks.length})
+              Scheduled Roadmap Tasks ({isLoading && !data ? '…' : selectedBucket.roadmapTasks.length})
             </h3>
-            {selectedBucket.roadmapTasks.length === 0 ? (
+            {isLoading && !data ? (
+              <div className="h-24 rounded-xl dp-card-alt animate-pulse" />
+            ) : selectedBucket.roadmapTasks.length === 0 ? (
               <p className="text-xs text-[var(--dp-text-secondary)]">
                 None scheduled.
               </p>

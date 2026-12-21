@@ -495,7 +495,7 @@ export default function ProjectDetailPage() {
               onClick={(e) => e.stopPropagation()}
               onChange={(e) => handleAssignTaskMilestone(task.id, e.target.value)}
               title="Assign task to milestone"
-              className="hidden md:block max-w-[140px] px-2 py-1 rounded-lg dp-card-alt text-[11px] text-[var(--dp-text-secondary)] truncate cursor-pointer"
+              className="hidden md:block w-[168px] shrink-0 whitespace-nowrap overflow-hidden text-ellipsis px-2.5 py-1 rounded-lg dp-card-alt text-[11px] text-[var(--dp-text-secondary)] cursor-pointer"
             >
               <option value="">General</option>
               {milestones.map((m) => (

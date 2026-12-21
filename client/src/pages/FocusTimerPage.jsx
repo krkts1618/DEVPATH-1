@@ -443,6 +443,19 @@ export default function FocusTimerPage() {
             >
               <option value="">General Focus (Unbound)</option>
               <option value="__custom__">Custom Topic (Off-Roadmap)...</option>
+              {linkedTask?.id && !todayTasks.some((t) => t.id === linkedTask.id) && (
+                <option value={`task:${linkedTask.id}`}>
+                  {linkedTask.title}
+                  {linkedTask.roadmapTitle ? ` (${linkedTask.roadmapTitle})` : ''}
+                </option>
+              )}
+              {!linkedTask?.id &&
+                timer.roadmapId &&
+                !roadmaps.some((rm) => rm.id === timer.roadmapId) && (
+                  <option value={`roadmap:${timer.roadmapId}`}>
+                    {timer.roadmapTitle || 'Active Roadmap'}
+                  </option>
+                )}
               {todayTasks.length > 0 && (
                 <optgroup label="Today's Learning Queue">
                   {todayTasks.map((t) => (
@@ -646,11 +659,12 @@ export default function FocusTimerPage() {
 
         {/* Today's Focus Sessions Log */}
         <div className="lg:col-span-5 dp-card rounded-2xl p-5 space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-[var(--dp-text)]">
-              Today&apos;s Focus Sessions ({istDate})
+              Today&apos;s Focus Sessions{' '}
+              <span className="whitespace-nowrap">({istDate})</span>
             </h2>
-            <span className="text-xs font-mono text-[#52A683]">
+            <span className="text-xs font-mono text-[#52A683] whitespace-nowrap shrink-0">
               {Math.round(
                 sessions
                   .filter((s) => s.status === 'completed')

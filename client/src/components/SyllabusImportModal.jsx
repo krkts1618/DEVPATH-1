@@ -212,6 +212,9 @@ export default function SyllabusImportModal({
           onClick={onClose}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="syllabus-import-modal-title"
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
@@ -221,7 +224,10 @@ export default function SyllabusImportModal({
           >
             <div className="px-6 py-4 border-b border-[var(--dp-border)] flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-[var(--dp-text)]">
+                <h2
+                  id="syllabus-import-modal-title"
+                  className="text-lg font-bold text-[var(--dp-text)]"
+                >
                   Create New Roadmap
                 </h2>
                 <p className="text-xs text-[var(--dp-text-secondary)]">
