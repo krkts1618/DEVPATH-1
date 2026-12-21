@@ -3,13 +3,16 @@ import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
+  Check,
   ChevronDown,
   ChevronRight,
   ChevronsDownUp,
   ChevronsUpDown,
   FileText,
   FolderPlus,
+  Pencil,
   Plus,
+  X,
 } from 'lucide-react';
 import {
   AnimatedCheckbox,
@@ -26,6 +29,9 @@ export default function RoadmapDetailPage() {
   const [expandedCompletedDays, setExpandedCompletedDays] = useState({});
   const [openAddTaskDays, setOpenAddTaskDays] = useState({});
   const initializedRoadmapIdRef = useRef(null);
+  const [editingTitle, setEditingTitle] = useState(false);
+  const [titleDraft, setTitleDraft] = useState('');
+  const [savingTitle, setSavingTitle] = useState(false);
 
   // Quick-Add Module state
   const [newModuleTitle, setNewModuleTitle] = useState('');
@@ -48,9 +54,15 @@ export default function RoadmapDetailPage() {
     async () => (await api.get(`/roadmaps/${id}`)).data.data
   );
 
+  // Reset inline title editor when navigating between roadmaps
+  useEffect(() => {
+    setEditingTitle(false);
+    setTitleDraft('');
+  }, [id]);
+
   // Collapse large roadmaps cleanly: auto-expand only the active/first module once per roadmap load
   useEffect(() => {
-    if (!roadmap?.id || !Array.isArray(roadmap.modules)) return;
+    if (!roadmap?.id || !Array.isArray(roadmap.modules) || roadmap.modules.length === 0) return;
     if (initializedRoadmapIdRef.current === roadmap.id) return;
     initializedRoadmapIdRef.current = roadmap.id;
 
@@ -62,6 +74,49 @@ export default function RoadmapDetailPage() {
     setExpandedCompletedDays({});
     setOpenAddTaskDays({});
   }, [roadmap]);
+
+  const handleStartEditTitle = () => {
+    setTitleDraft(roadmap?.title || '');
+    setEditingTitle(true);
+  };
+
+  const handleCancelEditTitle = () => {
+    if (savingTitle) return;
+    setEditingTitle(false);
+    setTitleDraft(roadmap?.title || '');
+  };
+
+  const handleSaveTitle = async (e) => {
+    e?.preventDefault();
+    if (!roadmap?.id || savingTitle) return;
+    const trimmed = titleDraft.trim();
+    if (!trimmed) {
+      toastBus.emit('Roadmap title cannot be empty.', 'error');
+      return;
+    }
+    if (trimmed === roadmap.title) {
+      setEditingTitle(false);
+      return;
+    }
+
+    const previousTitle = roadmap.title;
+    setSavingTitle(true);
+    mutate((prev) => (prev ? { ...prev, title: trimmed } : prev), false);
+
+    try {
+      const res = await api.patch(`/roadmaps/${id}`, { title: trimmed });
+      const updatedTitle = res.data?.data?.title || trimmed;
+      mutate((prev) => (prev ? { ...prev, title: updatedTitle } : prev), false);
+      setEditingTitle(false);
+      toastBus.emit('Roadmap renamed.', 'success');
+      refetch();
+    } catch (err) {
+      mutate((prev) => (prev ? { ...prev, title: previousTitle } : prev), false);
+      toastBus.emit(extractErrorMessage(err), 'error');
+    } finally {
+      setSavingTitle(false);
+    }
+  };
 
   const toggleModuleExpand = (moduleId) => {
     setExpandedModules((prev) => ({
@@ -307,8 +362,8 @@ export default function RoadmapDetailPage() {
         </Link>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
+          <div className="space-y-1.5 flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs px-2.5 py-0.5 rounded-full dp-card-alt text-[#52A683]">
                 {roadmap.category?.name}
               </span>
@@ -316,9 +371,64 @@ export default function RoadmapDetailPage() {
                 {roadmap.durationDays} days • {roadmap.dailyTargetMinutes}m/day
               </span>
             </div>
-            <h1 className="text-2xl font-bold text-[var(--dp-text)]">
-              {roadmap.title}
-            </h1>
+            {editingTitle ? (
+              <form
+                onSubmit={handleSaveTitle}
+                className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-0.5"
+              >
+                <input
+                  type="text"
+                  value={titleDraft}
+                  onChange={(e) => setTitleDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      e.preventDefault();
+                      handleCancelEditTitle();
+                    }
+                  }}
+                  maxLength={200}
+                  autoFocus
+                  disabled={savingTitle}
+                  aria-label="Roadmap title"
+                  placeholder="Enter roadmap title..."
+                  className="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl dp-card-alt border border-[#3B8266]/60 text-xl font-bold text-[var(--dp-text)] placeholder:text-[var(--dp-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#52A683]/40"
+                />
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="submit"
+                    disabled={savingTitle || !titleDraft.trim()}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#3B8266] hover:bg-[#52A683] text-white text-xs font-semibold transition-colors disabled:opacity-45 cursor-pointer"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    {savingTitle ? 'Saving...' : 'Save'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCancelEditTitle}
+                    disabled={savingTitle}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl dp-card-alt text-xs font-medium text-[var(--dp-text-secondary)] hover:text-[var(--dp-text)] transition-colors disabled:opacity-45 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" /> Cancel
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div className="flex items-center gap-2 group">
+                <h1 className="text-2xl font-bold text-[var(--dp-text)] break-words">
+                  {roadmap.title}
+                </h1>
+                <button
+                  type="button"
+                  onClick={handleStartEditTitle}
+                  aria-label="Rename roadmap"
+                  title="Rename roadmap"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg dp-card-alt text-[var(--dp-text-secondary)] hover:text-[#52A683] hover:border-[#3B8266]/50 transition-colors cursor-pointer shrink-0"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                  <span className="text-[11px] font-medium hidden sm:inline">Rename</span>
+                </button>
+              </div>
+            )}
             {roadmap.description && (
               <p className="text-sm text-[var(--dp-text-secondary)]">
                 {roadmap.description}

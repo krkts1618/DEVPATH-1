@@ -1,0 +1,1450 @@
+{
+  "title": "Devops",
+  "categoryName": "Developer Tools",
+  "description": "56-day 8-week college & industry DevOps track covering SDLC, Linux & Networking, Git/SonarQube, Jenkins CI, Docker & Compose, Ansible, Kubernetes & OpenShift, AWS/Terraform/Nginx, and Prometheus/Grafana observability.",
+  "durationDays": 56,
+  "dailyTargetMinutes": 60,
+  "status": "active",
+  "modules": [
+    {
+      "title": "Week 1 – Introduction to DevOps + Linux + Networking (College Unit 1)",
+      "days": [
+        {
+          "dayNumber": 1,
+          "title": "SDLC and DevOps",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study SDLC, Waterfall, Agile, Dev vs Ops, and DevOps definition",
+              "description": "Compare how Waterfall, Agile, and DevOps structure requirements, handoffs, feedback loops, and release cadence.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Draw SDLC and compare traditional development with DevOps",
+              "description": "Sketch the traditional SDLC alongside a DevOps flow, highlighting how wall-of-confusion silos disappear.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Summarize DevOps goals, bottlenecks, and key takeaways",
+              "description": "Write short interview-ready notes on why DevOps exists and how it shortens deployment lead time.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "title": "Agile Model",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn Agile principles, iterative sprints, Scrum, and Kanban",
+              "description": "Understand iterative delivery, sprint ceremonies, WIP limits, and flow metrics across Scrum and Kanban.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Create a Kanban board for a MERN project",
+              "description": "Set up Backlog, To Do, In Progress, and Done columns with concrete MERN user stories and WIP limits.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review Scrum vs Kanban trade-offs and capture notes",
+              "description": "Identify when teams choose time-boxed Scrum sprints versus continuous Kanban flow.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "title": "DevOps Architecture",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study DevOps features, architecture, workflow, and collaboration",
+              "description": "Map how SCM, CI build servers, artifact registries, config management, containers, and monitoring connect.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Draw a DevOps architecture and trace code movement",
+              "description": "Diagram how a commit moves from developer workstation to build, test, artifact storage, and production servers.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify stage ownership and write architecture summary",
+              "description": "Explain the core DevOps principles (CALMS: Culture, Automation, Lean, Measurement, Sharing) in your notes.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "title": "DevOps Lifecycle",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn the 8 DevOps lifecycle phases and continuous feedback",
+              "description": "Cover Plan, Code, Build, Test, Release, Deploy, Operate, Monitor, and how production telemetry feeds back into Plan.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Create a DevOps lifecycle diagram for your application",
+              "description": "Map actual tools (Git, Jest/SonarQube, Jenkins, Docker, Kubernetes/Nginx, Prometheus) onto your app's lifecycle.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review continuous feedback loops and update lifecycle notes",
+              "description": "Check how alerts and error logs trigger rapid hotfixes and backlog items.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "title": "CI/CD Fundamentals",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study build, delivery, deployment automation & release quality",
+              "description": "Distinguish Continuous Integration, Continuous Delivery, and Continuous Deployment alongside release gating.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Draw a CI/CD pipeline and identify three bottlenecks",
+              "description": "Trace commit-to-production stages and document 3 bottlenecks (slow tests, manual approvals, flaky environments).",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Document mitigation strategies for pipeline bottlenecks",
+              "description": "Note how caching, parallel stages, and automated quality gates speed up safe delivery.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "title": "Linux Fundamentals",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Linux architecture, distros, shell, and FHS filesystem",
+              "description": "Cover kernel vs shell, common server distros (Ubuntu/RHEL), and key directories (/etc, /var, /home, /usr).",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Set up Ubuntu (WSL2/VM) & practise core file commands",
+              "description": "Run pwd, ls -la, cd, mkdir -p, cp -r, mv, and rm cleanly inside Ubuntu terminal.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Build a quick Linux filesystem & command cheat sheet",
+              "description": "Record common flags (-la, -rf, -p) and safe file manipulation habits.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "title": "Linux and Networking",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn users, permissions, processes, SSH, IP, DNS, HTTP/S, ports",
+              "description": "Understand rwx octal permissions (755/644), PIDs, SSH key auth, DNS resolution, TLS, and well-known ports.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Practise chmod, ps, curl, ping, ss & inspect SSH connections",
+              "description": "Check listening sockets with ss -tulpn, processes with ps aux, HTTP headers with curl -I, and test SSH keys.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Complete Week 1 deliverable pack & troubleshooting recall",
+              "description": "Consolidate your DevOps lifecycle diagram, Linux command practice sheet, and Agile Kanban board.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 2 – Git, GitHub and Code Quality (College Unit 2)",
+      "days": [
+        {
+          "dayNumber": 8,
+          "title": "Source Code Management",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study source control history, team roles, SCM systems & migrations",
+              "description": "Learn why version control prevents overwrites, preserves audit trails, and supports repository migrations.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Compare centralized (CVCS) and distributed (DVCS) version control",
+              "description": "Create a side-by-side comparison covering offline commits, single point of failure, branching speed, and sync.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review team SCM workflows & permissions notes",
+              "description": "Summarize code owner roles, protected branches, and migration considerations.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 9,
+          "title": "Git Fundamentals",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Understand Git three-tree architecture and commit object model",
+              "description": "Cover working directory, staging area (index), local .git repository, snapshots, and SHA-1 commit hashes.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Install Git, configure identity, and create your first repo",
+              "description": "Set user.name/user.email, initialize a repository, stage files, and inspect your first commit.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Recall state transitions across Working -> Staging -> Repo",
+              "description": "Verify how modified, staged, and committed states behave in your local sandbox.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 10,
+          "title": "Git Commands",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Master init, add, commit, status, log, diff, and .gitignore",
+              "description": "Learn staged vs unstaged diffs, compact log flags (--oneline --graph), and ignoring node_modules/.env.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Track iterative changes in a sample Node.js application",
+              "description": "Create a Node.js app with proper .gitignore, make 3 clean commits, and inspect git diff/git log.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Audit commit hygiene and .gitignore edge cases",
+              "description": "Ensure secrets and build artifacts are excluded cleanly from tracked Git history.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 11,
+          "title": "Git Workflow",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn remotes, push, pull, clone, fetch, and GitHub collaboration",
+              "description": "Understand origin remotes, upstream tracking (-u), fetch vs pull, forks, and pull request workflows.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Create a GitHub repository and push your Node.js project",
+              "description": "Connect local origin remote, push main, clone to a second test directory, and test fetch/pull sync.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review safe remote sync habits & authentication notes",
+              "description": "Document differences between git fetch + merge vs git pull and HTTPS/SSH remote auth.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 12,
+          "title": "Git Branching",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study branching internals, fast-forward vs 3-way merge, conflicts",
+              "description": "Understand HEAD pointers, topic branches, merge conflict markers (<<<< ==== >>>>), and staging resolution.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Create feature branches, trigger and resolve a merge conflict",
+              "description": "Modify the same lines on two branches, merge them, manually resolve conflict markers, and commit.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify git log --graph & write branching cheat sheet",
+              "description": "Summarize GitHub Flow and clean conflict resolution rules.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 13,
+          "title": "Unit Testing",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn unit testing, JUnit, NUnit, Jest, assertions & coverage",
+              "description": "Understand AAA (Arrange-Act-Assert), test isolation, mocking, code coverage metrics, and JUnit/NUnit roles.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write Jest unit tests for your Node.js API & check coverage",
+              "description": "Test happy paths and validation error cases using Jest assertions and generate a coverage summary.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Compare Jest, JUnit, and NUnit test lifecycle annotations",
+              "description": "Note setup/teardown patterns and why automated unit tests gate CI builds.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 14,
+          "title": "SonarQube",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study static code analysis, quality gates, bugs, smells & CVEs",
+              "description": "Cover SAST concepts, technical debt, cognitive complexity, duplicated blocks, and strict quality gate thresholds.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Run a sample project through SonarQube & inspect quality report",
+              "description": "Execute SonarScanner (or Docker SonarQube local setup) and review Bugs, Vulnerabilities, Code Smells, and Coverage.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Complete Week 2 deliverable review & fix 1 code smell",
+              "description": "Consolidate GitHub repo, branching proof, Jest tests, and SonarQube quality report.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 3 – Jenkins and Build Automation (College Unit 3)",
+      "days": [
+        {
+          "dayNumber": 15,
+          "title": "Build Automation",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study build process, CI necessity, and Node.js/Java build tools",
+              "description": "Understand dependency resolution, linting, compilation/bundling, testing, and artifact packaging (npm/Maven/Gradle).",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Draw a build automation workflow for a Node.js project",
+              "description": "Map npm ci, eslint, Jest tests, Vite/server build, and failure notification triggers.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Document repeatable builds & clean-workspace principles",
+              "description": "Summarize why deterministic builds require lockfiles and isolated CI workspaces.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 16,
+          "title": "Jenkins Introduction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn Jenkins architecture, installation, dashboard & plugins",
+              "description": "Understand Jenkins WAR/Docker setup, JENKINS_HOME directory, plugin ecosystem, and global tool config.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Install Jenkins locally and explore its dashboard & plugins",
+              "description": "Start Jenkins (Docker or local service), unlock admin setup, inspect Manage Jenkins -> Plugins and Credentials.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Note essential Jenkins plugins (Git, Pipeline, NodeJS, Docker)",
+              "description": "Record how JENKINS_HOME stores jobs, plugins, and build history.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 17,
+          "title": "Jenkins Architecture",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Jenkins controller, agents, executors & distributed builds",
+              "description": "Cover controller-agent (SSH/JNLP inbound) communication, labels, node executors, and why builds run off-controller.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Configure a local Jenkins agent node & verify executors",
+              "description": "Attach a local build agent (or labeled container/node) to the controller and run a test echo job on its label.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review security & scaling benefits of isolated build agents",
+              "description": "Summarize workspace isolation, concurrent executors, and OS-targeted labels.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 18,
+          "title": "Jenkins Jobs",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Freestyle projects, SCM integration, triggers & build steps",
+              "description": "Cover Git SCM polling/webhooks, build triggers, shell execution steps, and post-build actions.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Create a Freestyle Jenkins project connected to GitHub",
+              "description": "Link your Node.js GitHub repo, install dependencies, and execute npm test in the build step.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Inspect workspace artifacts & compare Freestyle vs Pipeline jobs",
+              "description": "Note limitations of GUI-only Freestyle configuration versus Pipeline-as-Code.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 19,
+          "title": "Jenkins Pipeline",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn Pipeline concepts, Jenkinsfile & Declarative Pipeline DSL",
+              "description": "Cover pipeline { agent any; stages { stage(...) { steps { ... } } } post { ... } } syntax.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write a Jenkinsfile with Checkout, Install, and Test stages",
+              "description": "Commit a Declarative Jenkinsfile to your repo and run a Pipeline job reading directly from GitHub SCM.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review stage visualization, post blocks, and fail-fast behavior",
+              "description": "Verify always/success/failure post handlers and environment credential bindings.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 20,
+          "title": "Jenkins Build Management",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study build history, logs, user permissions & cron build triggers",
+              "description": "Learn Matrix-based security, cron syntax (H/15 * * * *), log retention policies, and artifact archiving.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Schedule an automated build and inspect console output logs",
+              "description": "Add a build trigger schedule/poll, run multiple builds, inspect Blue Ocean/Console output, and discard old builds.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Document role-based access & secret masking best practices",
+              "description": "Verify credentials never echo in plaintext inside Jenkins build logs.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 21,
+          "title": "Jenkins Agents and Pipelines",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study multi-stage execution, targeted agents & troubleshooting",
+              "description": "Cover per-stage agent labels, parallel stages, timeouts, and diagnosing failed steps from stack traces.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Execute a multi-stage Jenkins pipeline on your labeled agent",
+              "description": "Run Checkout -> Install -> Lint/Test -> Package stages on a specific agent and verify pass/fail reporting.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Complete Week 3 CI pipeline deliverable & troubleshooting notes",
+              "description": "Confirm your Jenkins CI pipeline fetches GitHub code and runs automated tests reliably.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 4 – Docker and Continuous Delivery (College Unit 4)",
+      "days": [
+        {
+          "dayNumber": 22,
+          "title": "Continuous Delivery",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Continuous Delivery vs Deployment & release pipelines",
+              "description": "Compare manual release approval gates vs full automation, blue-green/canary rollouts, and immutable artifacts.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Draw a complete Continuous Delivery workflow diagram",
+              "description": "Trace CI test -> container image build -> registry push -> staging verification -> approval -> prod release.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Summarize rollback strategies & artifact immutability",
+              "description": "Explain why building once and promoting exact tagged artifacts eliminates drift.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 23,
+          "title": "Docker Introduction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn containerization, namespaces, cgroups & Docker Engine",
+              "description": "Compare VMs (guest OS + hypervisor) with lightweight containers sharing the host Linux kernel.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Install Docker Desktop/Engine and run your first container",
+              "description": "Verify docker version, docker info, and execute docker run hello-world cleanly.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review Docker Client <-> dockerd daemon <-> containerd architecture",
+              "description": "Write clear notes comparing images, containers, and VM resource footprints.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 24,
+          "title": "Docker Commands",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study docker pull, run, ps, stop, start, rm, logs, and exec",
+              "description": "Learn detached mode (-d), interactive shell (-it), container naming (--name), and log tailing (-f).",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Run and manage Nginx and Node.js containers via CLI",
+              "description": "Pull nginx and node:alpine, inspect docker ps -a, exec sh inside a container, tail logs, stop, and clean up.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Build a personal Docker CLI lifecycle quick-reference",
+              "description": "Note cleanup commands (docker rm, docker rmi, docker system prune) and troubleshooting steps.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 25,
+          "title": "Docker Images and Dockerfile",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn image layers, union FS, build context & Dockerfile keywords",
+              "description": "Cover FROM, WORKDIR, COPY, RUN, EXPOSE, ENV, CMD vs ENTRYPOINT, .dockerignore, and layer caching.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write an optimized Dockerfile for your Express application",
+              "description": "Copy package*.json before source code to cache npm install, add .dockerignore, and build the image.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Inspect image layers with docker history & test multi-stage size",
+              "description": "Verify node_modules and .env are excluded via .dockerignore and check final image size.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 26,
+          "title": "Running Containers",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study ports, env vars, volumes, bridge networks & container lifecycle",
+              "description": "Understand host:container port publishing (-p), named volumes vs bind mounts, and user-defined Docker networks.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Run your Express backend with -p port mapping, --env & volume",
+              "description": "Start your containerized API passing runtime env vars and mounting persistent logs/data storage.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Test container restart persistence & network DNS resolution",
+              "description": "Confirm data inside named volumes survives container removal and recreation.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 27,
+          "title": "Docker Hub and Compose",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn Docker Hub, semver tags, registries & Docker Compose YAML",
+              "description": "Understand docker tag/push, image versioning, Compose services, networks, depends_on, and volumes.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Push image to Docker Hub & run backend + MongoDB with Compose",
+              "description": "Write docker-compose.yml for Node backend + MongoDB with persistent volume, bring stack up, and push tagged image.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify compose logs, service discovery by container name & cleanup",
+              "description": "Confirm backend reaches mongodb://mongo:27017 seamlessly over Compose network.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 28,
+          "title": "Testing Automation",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Selenium architecture, WebDriver & JS browser/unit tests",
+              "description": "Cover Selenium client bindings, W3C WebDriver protocol, browser drivers, waits, and automated E2E vs unit tests.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write a simple Selenium browser test and run JS unit tests",
+              "description": "Automate opening your app page, asserting title/heading with WebDriver, alongside npm test suite.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Complete Week 4 Dockerized MERN + Compose + Test deliverable",
+              "description": "Review testing pyramid placement and finalize Week 4 artifacts.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 5 – Ansible and Configuration Management (College Unit 5 – Part 1)",
+      "days": [
+        {
+          "dayNumber": 29,
+          "title": "Configuration Management",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study configuration management, desired state, idempotency & drift",
+              "description": "Understand why manual SSH server setups cause snowflake servers and configuration drift.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Draw how configuration management keeps servers in desired state",
+              "description": "Diagram central config definitions pushing or pulling consistent packages/configs across dev, staging, and prod.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Contrast push vs pull architectures & idempotent runs",
+              "description": "Note why running the same config script 10 times must produce the exact same state without breaking.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 30,
+          "title": "Ansible Introduction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn agentless Ansible architecture, control node, inventory & SSH",
+              "description": "Cover agentless push over SSH + Python, INI/YAML inventories, host groups, and ansible.cfg.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Install Ansible in WSL2/Linux & configure a local inventory",
+              "description": "Set up an inventory file (localhost or test VM) and run ansible all -m ping cleanly.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Test ad-hoc Ansible commands & gather host facts",
+              "description": "Inspect setup module facts and review SSH passwordless key requirements.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 31,
+          "title": "Ansible Tasks",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study playbooks, YAML syntax, modules, tasks & handlers",
+              "description": "Learn plays, become: yes, apt/package/service/copy modules, notify triggers, and idempotent handler restarts.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write an Ansible playbook to install and start Nginx",
+              "description": "Execute ansible-playbook locally/VM with --check dry-run first, then apply and verify Nginx serves 200 OK.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Re-run playbook to confirm idempotency (changed=0)",
+              "description": "Inspect ok vs changed output counts and confirm handlers only fire on config changes.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 32,
+          "title": "Ansible Roles",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn role directory structure (tasks, handlers, defaults, vars)",
+              "description": "Cover ansible-galaxy init layout, variable precedence (defaults vs vars), and clean modular reuse.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Refactor your Nginx playbook into a reusable Ansible role",
+              "description": "Split tasks/main.yml, handlers/main.yml, and defaults/main.yml inside roles/nginx and call it from site.yml.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify role invocation & document variable override hierarchy",
+              "description": "Test overriding a default port or package setting from playbook vars cleanly.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 33,
+          "title": "Jinja Templates and Vault",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Jinja2 templating, loops/conditionals & Ansible Vault",
+              "description": "Cover .j2 template rendering via template module and encrypting/decrypting sensitive files with ansible-vault.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Render Nginx config from Jinja2 template & encrypt a secret",
+              "description": "Build nginx.conf.j2 with dynamic server_name/upstream port and encrypt a sample secrets.yml with Ansible Vault.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Test --ask-vault-pass / --vault-password-file execution safely",
+              "description": "Confirm vaulted values decrypt in memory during playbook run without committing plaintext secrets.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 34,
+          "title": "Ansible Deployments",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study server provisioning, Node.js runtime setup & systemd units",
+              "description": "Learn installing Node.js, creating app user, writing .env templates, npm ci, and managing systemd services.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write a playbook to configure a server for your Node.js app",
+              "description": "Author tasks for Node setup, app directory sync, systemd service unit template, and health-check verification.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Trace zero-downtime restart handlers & deployment checklist",
+              "description": "Document safe service reloads and rollback steps inside your deployment notes.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 35,
+          "title": "Puppet and Chef + AWS Introduction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Compare Ansible, Puppet Master & Chef + learn AWS IAM & EC2 basics",
+              "description": "Cover Puppet declarative manifests (agent/master), Chef Ruby cookbooks, IaaS fundamentals, and AWS IAM/EC2 roles.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Build comparison matrix & explore AWS IAM and EC2 console",
+              "description": "Tabulate Ansible vs Puppet vs Chef (push/pull, agent, DSL) and locate IAM users/roles and EC2 launch wizard.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify Week 5 deliverable pack (playbook, role, Jinja2, Vault)",
+              "description": "Consolidate all Ansible artifacts and security best practices (root account MFA + least privilege IAM).",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 6 – Kubernetes and OpenShift (College Unit 5 – Part 2)",
+      "days": [
+        {
+          "dayNumber": 36,
+          "title": "Kubernetes Introduction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn container orchestration, control plane & worker components",
+              "description": "Understand API server, etcd, scheduler, controller-manager, kubelet, kube-proxy, and container runtime.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Install Minikube or Kind & inspect cluster nodes/pods",
+              "description": "Boot a local single-node cluster and run kubectl cluster-info, kubectl get nodes, and kubectl get pods -A.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Map how kubectl communicates with kube-apiserver cleanly",
+              "description": "Document declarative YAML reconciliation loop (desired state vs current state).",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 37,
+          "title": "Kubernetes Namespaces",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Namespaces, Pods, resource requests/limits, labels & selectors",
+              "description": "Learn logical cluster isolation via namespaces, multi-container Pods, key-value labels, and label selectors.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Create a custom namespace and deploy a labeled test Pod",
+              "description": "Run kubectl apply on a Pod YAML with app=demo labels inside devpath-ns and inspect kubectl describe pod.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Practise kubectl logs, exec, label queries (-l), and pod cleanup",
+              "description": "Verify namespace resource isolation and troubleshooting commands for CrashLoopBackOff.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 38,
+          "title": "Kubernetes Deployments",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Deployment, ReplicaSet, scaling & rolling update strategies",
+              "description": "Cover self-healing replica counts, rolling updates (maxSurge/maxUnavailable), and instant rollout undo.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Deploy your Node.js app using a Kubernetes Deployment manifest",
+              "description": "Apply deployment.yaml with replicas: 2, readinessProbe/livenessProbe, test pod deletion self-healing, and scale.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Test kubectl rollout status, history, and rollback command",
+              "description": "Document how Deployments manage ReplicaSets during zero-downtime image upgrades.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 39,
+          "title": "Kubernetes Services",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn ClusterIP, NodePort, LoadBalancer & CoreDNS discovery",
+              "description": "Understand why ephemeral Pod IPs need stable Service endpoints via label selectors and cluster DNS names.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Expose your Node.js Deployment using a Kubernetes Service",
+              "description": "Create a Service YAML matching your Deployment labels, check kubectl get endpoints, and hit the endpoint via curl.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Compare ClusterIP vs NodePort vs LoadBalancer vs Ingress",
+              "description": "Note when internal east-west traffic uses ClusterIP versus external north-south Ingress/LoadBalancer.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 40,
+          "title": "ConfigMaps and Secrets",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study externalized config via ConfigMaps & Secrets",
+              "description": "Learn envFrom, valueFrom, volume mounts, base64 encoding vs encryption at rest, and decoupling config from images.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Inject settings & secrets into your Deployment via ConfigMap/Secret",
+              "description": "Create a ConfigMap (PORT/NODE_ENV) and Secret (APP_ACCESS_SECRET), mount into Deployment, and verify inside Pod.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review Kubernetes Secret base64 caveats & external secret stores",
+              "description": "Understand why base64 is encoding (not encryption) and why secrets need RBAC restrictions.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 41,
+          "title": "OpenShift Introduction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Red Hat OpenShift (OCP), Projects, BuildConfig & DeploymentConfig",
+              "description": "Learn OpenShift vs vanilla Kubernetes: oc CLI, Projects, Routes, S2I BuildConfig, ImageStreams, DeploymentConfig.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Map Kubernetes primitives to OpenShift equivalents in a chart",
+              "description": "Compare kubectl vs oc, Ingress vs Route, Deployment vs DeploymentConfig, and enterprise RBAC/security defaults.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review Source-to-Image (S2I) workflow & enterprise OCP benefits",
+              "description": "Capture clear exam/interview notes comparing vanilla Kubernetes flexibility with OpenShift PaaS features.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 42,
+          "title": "OpenShift Deployment",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study OCP container pods, CI/CD triggers, BuildConfig & DeploymentConfig",
+              "description": "Trace how Git webhooks trigger OCP ImageStream updates and automatic DeploymentConfig rollouts.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Practise OCP deployment (or diagram + inspect OCP manifests)",
+              "description": "Deploy on an OpenShift sandbox if available, or inspect/validate sample BuildConfig + DeploymentConfig + Route YAMLs.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Complete Week 6 Kubernetes & OpenShift deliverable pack",
+              "description": "Verify Deployment, Service, ConfigMap, Secret manifests and summarize OpenShift architecture.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 7 – Cloud Computing, Terraform and Nginx (Industry Additions)",
+      "days": [
+        {
+          "dayNumber": 43,
+          "title": "Cloud Fundamentals",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study cloud computing models (IaaS, PaaS, SaaS) & AWS/Azure/GCP",
+              "description": "Compare shared responsibility models, public/private/hybrid cloud, and compute/database/storage services.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Compare AWS, Azure, and GCP and map MERN stack cloud services",
+              "description": "Choose managed compute (EC2/ECS/App Service/Cloud Run), database, DNS, and CDN options for a MERN app.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review cloud cost drivers (egress, compute hours, idle DBs)",
+              "description": "Summarize Free Tier limits and cost-awareness rules for student/personal projects.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 44,
+          "title": "AWS IAM and EC2",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn IAM policies/roles, EC2 instances, AMIs, SSH & Security Groups",
+              "description": "Understand least-privilege JSON IAM policies, stateful Security Groups, key pairs (.pem), and EC2 sizing.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Create a secure IAM setup & explore EC2 instance configuration",
+              "description": "Enable MFA/non-root IAM admin user, review EC2 AMI + security group inbound rules (SSH 22, HTTP 80, HTTPS 443).",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Audit security group & SSH key permissions checklist",
+              "description": "Remember chmod 400 on .pem keys and never opening port 22 or DB ports to 0.0.0.0/0 in production.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 45,
+          "title": "AWS Networking and Storage",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study VPCs, public/private subnets, route tables, IGW & S3 buckets",
+              "description": "Cover CIDR blocks, Internet Gateway vs NAT Gateway, NACL vs Security Groups, and S3 object storage.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Draw a VPC architecture & design S3 bucket storage layout",
+              "description": "Diagram public subnets (Nginx/LB) + private subnets (Node/DB) and design S3 static assets + backup buckets.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review S3 bucket policies, block-public-access & lifecycle rules",
+              "description": "Document how private app instances reach S3 or Internet safely without exposing backend ports.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 46,
+          "title": "Terraform Introduction",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn Infrastructure as Code (IaC), HCL, providers & resources",
+              "description": "Understand declarative IaC vs imperative scripts, provider plugins, resource blocks, and dependency graphs.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Install Terraform & write a local provider HCL configuration",
+              "description": "Create main.tf using hashicorp/local provider (local_file resource) to verify CLI and syntax cleanly.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review declarative drift detection & IaC benefits",
+              "description": "Note how Terraform tracks managed infrastructure inside state instead of guessing server history.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 47,
+          "title": "Terraform Workflow",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Master terraform init, plan, apply, destroy, vars, outputs & state",
+              "description": "Cover .terraform lockfile, variables.tf, outputs.tf, terraform.tfstate structure, and safe plan review.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Run full local Terraform workflow & inspect terraform.tfstate",
+              "description": "Add input variables and outputs to your local_file example, run init -> plan -> apply -> modify -> destroy.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Understand remote state backends (S3 + locking) & state sensitivity",
+              "description": "Record why terraform.tfstate must stay out of Git and use encrypted remote state in teams.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 48,
+          "title": "AWS Terraform",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn AWS provider, aws_instance, aws_security_group & vars",
+              "description": "Structure multi-file Terraform (providers.tf, variables.tf, main.tf, outputs.tf) for AWS compute + firewall rules.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Write, format, validate & plan an AWS EC2 Terraform config",
+              "description": "Author EC2 + security group HCL, run terraform fmt, terraform validate, and inspect terraform plan without billing.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Review resource tagging, AMIs, and variable validation rules",
+              "description": "Check zero hardcoded AWS keys in .tf files (always use env vars or AWS CLI profiles).",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 49,
+          "title": "Nginx and Deployment",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study Nginx reverse proxy, upstream, load balancing, DNS & SSL/TLS",
+              "description": "Understand proxy_pass, X-Forwarded-For headers, round-robin upstreams, static caching, and TLS termination.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Configure Nginx to proxy traffic to a local Node.js backend",
+              "description": "Write an Nginx server block proxying localhost:80 -> Node port 5000, validate with nginx -t, and test via curl.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Complete Week 7 Terraform, Cloud diagram & Nginx deliverable pack",
+              "description": "Verify headers, gzip/HTTP basics, and summarize reverse proxy vs load balancer roles.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Week 8 – Monitoring, Security and Final DevOps Project (Final Integration)",
+      "days": [
+        {
+          "dayNumber": 50,
+          "title": "Monitoring Fundamentals",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study monitoring vs observability, metrics, logs, traces & health",
+              "description": "Cover the Three Pillars (Metrics, Logs, Traces), Four Golden Signals (Latency, Traffic, Errors, Saturation), SLIs/SLOs.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Add/verify a /health endpoint in your Node.js backend",
+              "description": "Return uptime, status, timestamp, and DB readiness check from GET /api/health and verify status codes via curl.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Compare liveness vs readiness probes & blackbox uptime checks",
+              "description": "Document why /health checks drive load balancers and Kubernetes self-healing.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 51,
+          "title": "Prometheus",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn pull-based metrics, exporters, scrape targets & PromQL basics",
+              "description": "Cover counters/gauges/histograms, prometheus.yml scrape_configs, node_exporter, and rate()/increase() PromQL.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Run Prometheus locally & configure a metrics scrape target",
+              "description": "Start Prometheus (Docker or local), expose /metrics (or node_exporter/self), and query metrics in Prometheus UI.",
+              "taskType": "code",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify Target UP status & test 3 basic PromQL expressions",
+              "description": "Practise rate(http_requests_total[5m]) and process memory queries cleanly.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 52,
+          "title": "Grafana",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Learn Grafana dashboards, data sources, panels & alert rules",
+              "description": "Understand connecting Prometheus as a data source, time-series vs stat panels, variables, and alert thresholds.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Connect Grafana to Prometheus and build a monitoring dashboard",
+              "description": "Create panels for CPU/memory, request rate, error rate, and p95 response latency with a sample alert rule.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Document alert fatigue prevention & dashboard layout practices",
+              "description": "Export dashboard JSON and verify actionable alert thresholds.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 53,
+          "title": "Logging and Security",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Study centralized logging (ELK/Loki), secrets, CVE scanning & DevSecOps",
+              "description": "Understand structured JSON logs, correlation/request IDs, Trivy/npm audit image scanning, and secret hygiene.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Audit app logs & strip sensitive tokens/passwords/PII",
+              "description": "Review request/error loggers, ensure JWTs/DB URLs/secrets are redacted, and run dependency vulnerability scan.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Document DevSecOps shift-left checklist across Git -> Docker",
+              "description": "Capture .gitignore rules, SonarQube SAST, non-root Dockerfile USER, and secret vault practices.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 54,
+          "title": "CI/CD Integration",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Design end-to-end GitHub -> Jenkins -> Tests -> Docker -> Deploy flow",
+              "description": "Combine Version Control, Automated Unit Tests, Quality Analysis, Docker Build/Push, and deployment triggers.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Wire GitHub repo, Jenkins pipeline, Jest tests & Docker image build",
+              "description": "Extend your Jenkinsfile to checkout code, run Jest tests, build Docker image, and tag by build number/SHA.",
+              "taskType": "project",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Verify build failure stops image push & test clean console run",
+              "description": "Confirm failing a test aborts container publishing as a safe quality gate.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 55,
+          "title": "Infrastructure and Deployment Review",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Review AWS, Terraform, Ansible, Nginx & Kubernetes architecture",
+              "description": "Trace how IaC (Terraform), config (Ansible), proxy (Nginx), and orchestration (K8s) work together cleanly.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Break and troubleshoot a local service end-to-end",
+              "description": "Simulate a broken env var, bad Nginx upstream port, or failing Pod probe, then diagnose with logs/ss/kubectl.",
+              "taskType": "practice",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Document your systematic DevOps troubleshooting playbook",
+              "description": "Write a 5-step triage flow: Health Check -> Logs -> Network/Ports -> Env/Secrets -> Recent Deploy.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        },
+        {
+          "dayNumber": 56,
+          "title": "Final Project Demonstration",
+          "estimatedMinutes": 60,
+          "tasks": [
+            {
+              "title": "Review complete DevOps lifecycle, pipeline, monitoring & docs",
+              "description": "Rehearse explaining your full workflow from commit and CI tests to containers, Nginx/K8s, and Grafana metrics.",
+              "taskType": "study",
+              "estimatedMinutes": 25
+            },
+            {
+              "title": "Prepare architecture diagram, runbook & comprehensive GitHub README",
+              "description": "Document prerequisites, Docker Compose/K8s commands, Jenkins pipeline stages, and observability screenshots.",
+              "taskType": "project",
+              "estimatedMinutes": 20
+            },
+            {
+              "title": "Run final live walkthrough & interview Q&A self-check",
+              "description": "Present your project end-to-end and verify every deliverable from Weeks 1–8 is complete.",
+              "taskType": "learn",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

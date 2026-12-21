@@ -249,6 +249,7 @@ async function main() {
     'cs-integrated-revision-7.json',
     'git-github-docker-28.json',
     'aptitude-logical-reasoning-84.json',
+    'devops-56.json',
   ];
 
   console.log(
